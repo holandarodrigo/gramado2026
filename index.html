@@ -133,9 +133,9 @@ main{padding:12px 12px 4px;max-width:720px;margin:0 auto}
 .chip.rec{background:transparent;color:var(--muted);border:1px dashed var(--muted)}
 .chip.bad{background:var(--badbg);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad);font-weight:700}
 .chip.maybe{background:var(--warnbg);color:var(--warn)}
-.codeline{display:flex;align-items:center;gap:8px;margin-top:10px}
+.codeline{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:10px}
 .codeline label{font-size:12px;color:var(--muted);white-space:nowrap}
-.codein{flex:1;min-width:0;border:1.5px dashed var(--line);background:var(--field);border-radius:8px;padding:6px 9px;font-weight:700;letter-spacing:.5px}
+.codein{display:block;width:100%;min-width:0;box-sizing:border-box;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;border:1.5px dashed var(--line);background:var(--field);border-radius:8px;padding:6px 9px;font-weight:700;letter-spacing:.5px}
 .codein:focus{border-style:solid;border-color:var(--c);outline:none}
 
 /* hierarquia */
@@ -987,7 +987,8 @@ function codeHTML(a){
   const show = a.buy!=='na' || a.sched==='date' || a.sched==='time' || ['voo','carro','hotel'].includes(a.cat);
   if(!show) return '';
   const lbl=CODELBL[a.cat]||'Código';
-  return `<div class="codeline"><label>${lbl}</label><input class="codein" data-bind="acts.${a.id}.code" value="${esc(a.code)}" placeholder="${a.cat==='voo'?'ABC123':'preencher'}" autocomplete="off"></div>`;
+  const cv=String(a.code||''); const rows=Math.max(1,cv.split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/26)),0));
+  return `<div class="codeline"><label>${lbl}</label><textarea class="codein" rows="${rows}" data-bind="acts.${a.id}.code" placeholder="${a.cat==='voo'?'ABC123':'preencher (vários códigos: um por linha)'}" autocomplete="off" spellcheck="false">${esc(cv)}</textarea></div>`;
 }
 function cardHTML(pid,p,i,list){
   const a=S.acts[p.act]; const cat=CAT[a.cat]||CAT.outro; const open=UI.open.has(pid);
@@ -1284,7 +1285,7 @@ function editSheet(pid,newDay){
      <div class="help">Combine à vontade: comprado com horário (Mundo a Vapor), comprado sem horário (Bondinhos), horário sem compra (restaurante).</div></div>
    <div class="field"><label><input type="checkbox" name="schedDone" ${a.schedDone?'checked':''}> Data ou horário já marcado</label></div>
    <div class="two"><div class="field"><label>Data marcada</label><input type="date" name="schedDate" value="${esc(a.schedDate)}"></div><div class="field"><label>Hora marcada</label><input type="time" name="schedTime" value="${esc(a.schedTime)}"></div></div>
-   <div class="two"><div class="field"><label>${CODELBL[a.cat]||'Código'}</label><input type="text" name="code" value="${esc(a.code)}"></div><div class="field"><label>Valor pago</label><input type="text" name="paid" value="${esc(a.paid)}" placeholder="R$"></div></div>
+   <div class="field"><label>${CODELBL[a.cat]||'Código'} (vários: um por linha)</label><textarea name="code" rows="3" style="min-height:70px" spellcheck="false">${esc(a.code)}</textarea></div><div class="field"><label>Valor pago</label><input type="text" name="paid" value="${esc(a.paid)}" placeholder="R$"></div>
    <div class="field"><label>Importância da reserva</label>${sel('req',a.req||'must',[['must','Obrigatória ou esgota'],['rec','Recomendada'] ])}</div>
    <div class="field"><label>Aviso curto (aparece em destaque)</label><input type="text" name="hint" value="${esc(a.hint)}"></div></div>
   <div class="fgroup"><h4>Funcionamento</h4><div class="field"><label>Dias em que abre (nenhum marcado = sem restrição conhecida)</label><div class="cbx">${WD.map((n,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${wd.includes(i)?'checked':''}>${n}</label>`).join('')}</div></div></div>
@@ -1392,7 +1393,7 @@ document.addEventListener('change',e=>{
   const val= el.type==='checkbox'? el.checked : el.value;
   commit({[b]:val},true);
 });
-document.addEventListener('input',e=>{ if(e.target.id==='sq'){ const q=e.target.value; clearTimeout(window.__sq); window.__sq=setTimeout(()=>{ searchSheet(q); const i=$('#sq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); return; } if(e.target.id==='addq'){ const day=e.target.dataset.day; const q=e.target.value; clearTimeout(window.__aq); window.__aq=setTimeout(()=>{ addSheet(day,'all',q); const i=$('#addq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); } });
+document.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('codein')){ const t=e.target; t.style.height='auto'; t.style.height=t.scrollHeight+'px'; } if(e.target.id==='sq'){ const q=e.target.value; clearTimeout(window.__sq); window.__sq=setTimeout(()=>{ searchSheet(q); const i=$('#sq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); return; } if(e.target.id==='addq'){ const day=e.target.dataset.day; const q=e.target.value; clearTimeout(window.__aq); window.__aq=setTimeout(()=>{ addSheet(day,'all',q); const i=$('#addq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); } });
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ---------- Atualização de roteiro (v2) ---------- */
