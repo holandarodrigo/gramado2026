@@ -440,41 +440,26 @@ window.buildSeed = function(){
     d:['Data: sex 11/12','Saída: 19:55, Porto Alegre (POA)','Chegada: 21:50, Santos Dumont (SDU)','Duração: 1h55 min, sem escalas','Emissões: média','Tarifa: mesma compra da ida (R$ 1.321 ida e volta por pessoa)','Deslocamento: POA fica a ~120 km de Gramado; sair de Gramado por volta das 14h','Janela de sexta: termina por volta das 14h']});
 
   /* ---------- CARRO ---------- */
-  A('carro','carro','Aluguel do carro',{cover:null,cost:null,repeat:true,mapq:'-',buy:'todo',
-    f:{company:'',model:'',pickup:'',dropoff:'',plate:'',phone:''},
-    hint:'Detalhes da locadora ainda a preencher (use Editar).',
-    d:['Retirada: sáb 5/12, após o voo (chega em POA às 08:30). Local e horário: preencher','Devolução: sex 11/12, antes do voo das 19:55. Sair de Gramado por volta das 14h','Percurso: POA fica a ~120 km de Gramado','Uso na viagem: Canela (seg 7 e qua 9), Mini Mundo, Expogramado (Desfile), Serra Park (Nativitaten), Snowland','Estacionamento: Gramado é difícil na alta temporada; o hotel tem estacionamento pago (valor a confirmar)','Lembrete: Samuel (4 anos) precisa de cadeirinha. Confirmar se a locadora inclui ou cobra à parte']});
+  A('carro','carro','Aluguel do carro (Movida, Aeroporto de Porto Alegre)',{cover:null,cost:null,repeat:true,mapq:'Movida Aeroporto Porto Alegre',buy:'todo',
+    f:{company:'Movida',model:'VW Tera',price:'R$ 1.111,13 · PAGAR NA RETIRADA (ainda não pago)',pickup:'',dropoff:'',plate:'',phone:''},
+    hint:'💳 PAGAR NA RETIRADA: R$ 1.111,13 (valor do aluguel; ainda não pago). Devolução em 11/12: chegar até 17h (limite 17:30h).',
+    d:['💳 PAGAR NA RETIRADA: R$ 1.111,13 (valor do aluguel). Ainda NÃO pago: o pagamento é feito no balcão, no dia 05/12','Retirada: sáb 5/12, após o voo (chega em POA às 08:30)','Devolução: sex 11/12, antes do voo das 19:55. Sair de Gramado por volta das 14h','Percurso: POA fica a ~120 km de Gramado','Uso na viagem: Canela (seg 7), Mini Mundo, Expogramado (Desfile), Serra Park (Nativitaten), Snowland','Estacionamento: Gramado é difícil na alta temporada; o Airbnb tem garagem coberta privativa, 1 vaga, gratuita','Lembrete: Samuel (4 anos) precisa de cadeirinha. Confirmar se a locadora inclui ou cobra à parte']});
 
   /* ---------- HOTEL ---------- */
-  A('hotel','hotel','Hotel Laghetto Stilo Borges',{cover:null,cost:null,repeat:true,mapq:'Hotel Laghetto Stilo Borges Gramado',buy:'todo',
-    f:{address:'Rua Senador Salgado Filho, 181, Centro, Gramado (esquina com a Av. Borges de Medeiros)',checkin:'a partir das 14h',checkout:'até 12h',room:'Stilo Borges ou Upper Stilo (máx. 3 pessoas)',phone:''},
-    hint:'Escolhido, mas a reserva ainda não está confirmada. Simular as datas exatas com 2 adultos + 1 criança de 4 anos e conferir se a tarifa muda com a criança. Depois de comprar, pedir check-in antecipado por e-mail (sujeito a disponibilidade, pode ter custo).',
-    d:['Categoria: 4 estrelas, rede Laghetto. Hotel urbano e o mais novo dos Stilo no centro; um fórum o aponta como o melhor da rede para crianças. Fica ao lado da Praça das Crianças',
-      'Avaliações: ~9,0 a 9,1 em listas do Natal Luz, 8,5 no sistema da rede, 8,4 no café (Booking), +1.680 no Tripadvisor. Faixa de preço $$$',
-      'Distâncias: Rua Coberta 0,3 km (3 a 5 min a pé) · Av. Borges 0,1 km · Parque das Orquídeas 0,1 km · Palácio dos Festivais 0,3 km · Igreja São Pedro 0,4 km · Vila do Papai Noel 0,6 km · Snowland ~3 km de carro · Mirante do Belvedere 0,5 km (confirmar se é o do roteiro)',
-      'A pé: Brûlée Bistrô (1 min), McDonald\'s (2 min), Casa Bauducco (2 min), Casa da Velha Bruxa (3 min), Johnny Rockets (3 min)',
-      'Quartos: tipos Stilo Borges e Upper Stilo, ambos até 3 pessoas (confirmar se o 3º lugar é cama extra, sofá-cama ou tripla). TV LED 40", ar-condicionado, aquecimento grátis, secador, Wi-Fi. Metragem: confirmar (um anúncio cita 57 a 62 m², com 1 dormitório). Ponto negativo citado: o chuveiro espalha a água',
-      'Criança: piscina aquecida interna, espaço kids/kids club, playground, sala de jogos, bilhar e tênis de mesa. Horários e regras: confirmar',
-      'Outras comodidades: academia grátis, sauna seca, banho turco, jacuzzi, spa e massagem, restaurante Nostri Nonni (brasileira e italiana), room service, recepção 24h, lavanderia',
-      'Não encontrado: cozinha ou copa no quarto, berço ou cama infantil, copa baby',
-      'Café da manhã: incluído, buffet, diário. Horário não encontrado (na irmã Stilo Centro é 6h30 às 10h30). Elogiado pela variedade e frescor. No Natal há café com personagens. O Samuel acorda entre 8h e 9h, então confira o horário de fim',
-      'Estacionamento: garagem do hotel, coberta e com segurança, com manobrista. Custa ~R$ 40 a 45 por dia, cobrado na conta do hotel (fontes de reservas: R$ 40; informação do usuário: R$ 45); não precisa reservar vaga. Em 6 diárias: ~R$ 240 a 270',
-      'Políticas: check-in a partir das 14h, check-out até 12h. Menores de 18 só com responsável. Política de criança de 4 anos e de cancelamento: não encontradas, confirmar',
-      'Elogios mais repetidos: localização (tudo a pé), atendimento, café, limpeza, piscina, estacionamento, gestos com crianças',
-      'Críticas: vendedores de cotas abordam hóspedes logo após o café da manhã (aparece em mais de uma avaliação); chuveiro espalha água; em hotéis irmãos, elevador único demorado e paredes que não isolam som',
-      'Preço: não achei para 5 a 11/12/2026 (a consulta mostrou sem quartos para a data testada). No Natal Luz as diárias costumam ser bem mais altas que a de baixa temporada. Perguntar valor final com taxas e estacionamento',
-      'Encaixe no roteiro: Rua Coberta a pé no sábado e na terça; Casa da Velha Bruxa a 3 min; piscina aquecida e kids club servem de plano B de chuva sem ingresso',
-      'Perguntar ao hotel: quarto para 3 e cama do Samuel, estacionamento, piscina, kids club, café, check-in antecipado no sábado, guarda-bagagem na sexta, cancelamento, abordagem de venda de cotas']});
+  A('hotel','hotel','AIRBNB - Storia Gramado',{cover:null,cost:null,repeat:true,mapq:'Rua Senador Salgado Filho 463 Gramado, Centro',buy:'todo',
+    f:{address:'Rua Senador Salgado Filho, 463, Centro, Gramado',checkin:'a partir das 14h',checkout:'até 11h',room:'Apto inteiro (1 suíte + sofá-cama)'},
+    hint:'Passar a placa do carro ao anfitrião assim que possível',
+    d:['Apto inteiro no Centro, a ~400 m da Rua Coberta e a ~5 min a pé do Palácio dos Festivais','1 suíte (cama queen) + sofá-cama na sala. Até 4 hóspedes','Garagem coberta privativa, 1 vaga, gratuita','Cozinha completa, churrasqueira, Wi-Fi, Smart TV, elevador','Condomínio com reconhecimento facial: pede foto de documento + placa do carro ~2 dias antes (por volta de 3/12)','Cancelamento grátis até 30/11','Ferro e secador 220V']});
 
   /* ---------- ATRAÇÕES ---------- */
   A('rua_coberta','atracao','Rua Coberta (palco de Natal)',{cover:'c',openWd:[2,3,4,5,6,0],
-    mapq:'Rua Coberta Gramado RS',f:{hours:'Palco 18h30 (sáb e dom também 11h30)',openDays:'Terça a domingo (palco)',price:'Gratuito',address:'3 a 5 min a pé do hotel'},
+    mapq:'Rua Coberta Gramado RS',f:{hours:'Palco 18h30 (sáb e dom também 11h30)',openDays:'Terça a domingo (palco)',price:'Gratuito',address:'~5 min a pé do Airbnb'},
     d:['Horário confirmado no site oficial. Blogs que citam 11h e 17h estão desatualizados','A rua em si pode ser visitada a qualquer hora; o horário vale para o palco','Sábado 5: ida depois do Brilho; o palco das 18h30 já terá começado, então vale mais pela rua e pelo jantar. Quarta 9 às 18h30 também cabe']});
   A('parada_natal','atracao','Parada de Natal',{cover:'a',mapq:'Avenida Borges de Medeiros Gramado RS',openWd:[5,6,0],
     f:{hours:'15h (uma fonte cita 16h)',openDays:'Sexta a domingo',price:'Gratuito'},
     d:['Só vale se o Samuel acordar da soneca a tempo (sábado)','Agendamento: não precisa'],notes:''});
   A('vila_natal','atracao','Vila de Natal + Casa do Papai Noel (Gramado)',{cover:'p',openWd:ALL,mapq:'Praça das Etnias Gramado RS',
-    f:{hours:'9h às 21h',openDays:'Diário até 10/1',price:'Gratuito',address:'Praça das Etnias (Vila do Papai Noel a 0,6 km do hotel)'},
+    f:{hours:'9h às 21h',openDays:'Diário até 10/1',price:'Gratuito',address:'Praça das Etnias (~10 a 12 min a pé do Airbnb, estimativa)'},
     d:['Horário do Papai Noel na casa varia e se vê na hora; não é crítico, porque ele aparece no Desfile','Agendamento: não precisa'],notes:'Roteiro: serve de opcional em vários dias. Substitui o Pedalinho no Lago Negro.'});
   A('mini_mundo','atracao','Mini Mundo',{cover:'p',cost:'paid',openWd:ALL,buy:'todo',req:'rec',
     f:{hours:'9h às 17h',openDays:'Diário',price:'Adulto ~R$ 98; 3 a 15 anos ~R$ 58 (2025)'},hint:'Online recomendado, não obrigatório.',
@@ -482,7 +467,7 @@ window.buildSeed = function(){
   A('desfile','atracao','Grande Desfile de Natal',{cover:'c',mapq:'Expogramado Gramado RS',cost:'paid',openWd:[3,5,0],buy:'todo',sched:'date',schedDate:D6,
     f:{hours:'20h, ~60 min · portões 18h30',openDays:'Quarta, sexta e domingo',price:'Inteira ~R$ 420 + 12% de taxa (~R$ 462). Meia a partir de 5 anos',address:'Expogramado (pavilhão coberto)'},
     hint:'Ingresso por data. Esgota. Plano B: quarta 9, às 20h.',
-    d:['Samuel: até 4 anos completos não paga se ficar no colo, sem assento. Com assento próprio precisa de ingresso. A meia só começa aos 5 anos: confirmar o valor para 4 anos','Estimativa: ~R$ 940 (2 inteiras, arquibancada, com taxa). Decisão: Samuel no colo, sem assento (o que também melhora a visão dele)','Exige: documento do Samuel (certidão ou RG) na entrada','Sono: meta de estar no hotel por volta das 22h','Plano B: o Desfile também acontece às quartas, às 20h']});
+    d:['Samuel: até 4 anos completos não paga se ficar no colo, sem assento. Com assento próprio precisa de ingresso. A meia só começa aos 5 anos: confirmar o valor para 4 anos','Estimativa: ~R$ 940 (2 inteiras, arquibancada, com taxa). Decisão: Samuel no colo, sem assento (o que também melhora a visão dele)','Exige: documento do Samuel (certidão ou RG) na entrada','Sono: meta de estar no Airbnb por volta das 22h','Plano B: o Desfile também acontece às quartas, às 20h']});
   A('mundo_vapor','atracao','Mundo a Vapor',{city:'Canela',cover:'p',cost:'paid',openWd:[4,5,6,0,1,2],buy:'todo',sched:'open',req:'rec',
     f:{hours:'A partir das 9h; fecha entre 17h e 18h30 conforme a temporada (uma fonte diz até 20h)',openDays:'Quinta a terça; fecha na quarta (uma fonte cita exceção em jul, nov e dez)',price:'Adulto R$ 149,90; meia R$ 89 a 99; 0 a 3 anos grátis (2026)',address:'Av. Dom Luiz Guanella, 1247, Canela (RS-235)'},
     hint:'Ingresso do site vale 1 ano, sem data (exceto promocional com data). Chegar na abertura: o primeiro tour é o mais tranquilo.',
@@ -490,6 +475,10 @@ window.buildSeed = function(){
   A('castelinho','atracao','Castelinho Caracol (café e museu)',{city:'Canela',cover:'p',cost:'paid',openWd:ALL,
     f:{hours:'9h30 às 13h e 14h20 às 17h30',openDays:'Diário',price:'R$ 20; até 10 anos não pagam (2025)'},
     d:['Fecha para almoço das 13h às 14h20','O café e o strudel fazem parte da atração e podem ser o almoço leve','Samuel não paga (até 10 anos). Estimativa: ~R$ 40 para 2 adultos (2025)']});
+  A('jardim_secreto','atracao','Jardim Secreto do Capitão',{cover:'a',cost:'paid',openWd:ALL,buy:'todo',req:'rec',mapq:'Jardim Secreto do Capitão Estrada Parque dos Pinheiros Gramado',
+    f:{hours:'9h às 17h',openDays:'Diário',price:'Adulto R$ 89,90 online (R$ 199,00 na bilheteria); sênior R$ 85; 6 a 12 anos R$ 35; até 5 anos grátis',address:'Estrada Parque dos Pinheiros, Mato Queimado, Gramado (acesso pela lateral do Mundo Gelado do Capitão)'},
+    hint:'Opção de 07/12, ao lado do Castelinho Caracol: dá para ir na pausa de almoço dele (13h às 14h20). Online sai bem mais barato que na bilheteria.',
+    d:['Exposição ao ar livre com cerca de 40 aeronaves e viaturas militares em tamanho real','Samuel (4 anos): não paga (até 5 anos grátis). Estimativa: 2 adultos × R$ 89,90 = R$ 179,80','Não inclui a exposição de miniaturas (Hotminis), que fica no Mundo Gelado do Capitão, com entrada separada','Combo Mundo do Capitão: a partir de R$ 149,90 por adulto, com 7 atrações (Jardim Secreto, Hotminis, Caverna de Gelo, Gigantes da Era do Gelo, Casa do Capitão Jack, Espaço Militar e IceBar com drinks inclusos)','Sem cobertura (ao ar livre). Dados informados pelo usuário em 15/11/2026']});
   A('catedral','atracao','Centro de Canela e Catedral de Pedra',{cover:'a',mapq:'Catedral de Pedra Canela RS',city:'Canela',openWd:ALL,
     f:{hours:'8h às 18h',openDays:'Diário',price:'Gratuito'},d:['Última atração obrigatória da segunda','Agendamento: não precisa']});
   A('show_catedral','atracao','Show de luzes da Catedral',{active:false,cover:'a',mapq:'Catedral de Pedra Canela RS',city:'Canela',openWd:ALL,
@@ -525,15 +514,15 @@ window.buildSeed = function(){
   A('snowland','atracao','Snowland',{cover:'c',cost:'paid',openWd:ALL,buy:'todo',sched:'date',schedDate:D9,
     f:{hours:'10h às 17h (atrações até 16h30)',openDays:'Diário em nov e dez',price:'Adulto a partir de R$ 199,90; 4 a 17 anos a partir de R$ 129,50 (alta temporada ~R$ 185)'},
     hint:'Quarta 9, com tempo à vontade. Funciona todos os dias em dezembro. Data marcada, esgota rápido. Reagendar só até 48h antes.',
-    d:['Samuel paga ingresso infantil (4 a 17 anos); só até 3 anos e 11 meses é grátis. Precisa de comprovação de idade','Estimativa: ~R$ 530 a 600 (2 adultos + 1 infantil, a partir de)','Preço depende de a data cair em média ou alta temporada','Distância: ~3 km do hotel, de carro','Coberto: bom também como plano de chuva','Funciona todos os dias em dezembro (confirmado pelo usuário em 10/11/2026). Em baixa temporada algumas fontes dizem que fecha às quartas']});
+    d:['Samuel paga ingresso infantil (4 a 17 anos); só até 3 anos e 11 meses é grátis. Precisa de comprovação de idade','Estimativa: ~R$ 530 a 600 (2 adultos + 1 infantil, a partir de)','Preço depende de a data cair em média ou alta temporada','Distância: ~7 km do centro (RS-235, saída para Nova Petrópolis), 10 a 15 min de carro do Airbnb','Coberto: bom também como plano de chuva','Funciona todos os dias em dezembro (confirmado pelo usuário em 10/11/2026). Em baixa temporada algumas fontes dizem que fecha às quartas']});
   A('nativitaten','atracao','Nativitaten (Show do Lago)',{cover:'p',cost:'paid',openWd:[4,6],buy:'todo',sched:'date',schedDate:D10,mapq:'Serra Park Gramado RS',
     f:{hours:'20h (portões 18h30), ~60 min',openDays:'Quintas e sábados (25 datas na temporada)',price:'Inteira: Prata R$ 360 · Ouro R$ 420 · VIP R$ 520 (+ ~12% de taxa)',sector:'Ouro: central, lugares não numerados',address:'Centro de Eventos Serra Park, Gramado'},
     hint:'Comprar setor Ouro para qui 10, 20h (sessão confirmada). Sem lugar marcado: chegar na abertura dos portões (18h30) para pegar lugar central.',
-    d:['Samuel (4 anos e 4 meses): não paga. Regra oficial: até 4 anos não paga, sem direito a assento (no colo), com documento. A idade conta na data do show','Estimativa: 2 × R$ 420 = R$ 840 + taxa ≈ R$ 940. Decisão: Samuel no colo, sem assento','Setores: Prata e Ouro sem lugar marcado (Ouro mais central em relação aos fogos e às projeções); VIP numerado, sobre as águas','Cobertura: fontes divergem. Uma revenda diz que só o VIP é descoberto; outra, que os setores são cobertos. O palco é o lago, ao ar livre, e o show pode ser cancelado em chuva intensa','Frio e chuva: show ao ar livre à noite. Leve gorro, casaco e capa de chuva','Exige: documento do Samuel na entrada','Estacionamento do Serra Park é pago, à parte']});
+    d:['Samuel (4 anos): não paga. Regra oficial: até 4 anos não paga, sem direito a assento (no colo), com documento. A idade conta na data do show','Estimativa: 2 × R$ 420 = R$ 840 + taxa ≈ R$ 940. Decisão: Samuel no colo, sem assento','Setores: Prata e Ouro sem lugar marcado (Ouro mais central em relação aos fogos e às projeções); VIP numerado, sobre as águas','Cobertura: fontes divergem. Uma revenda diz que só o VIP é descoberto; outra, que os setores são cobertos. O palco é o lago, ao ar livre, e o show pode ser cancelado em chuva intensa','Frio e chuva: show ao ar livre à noite. Leve gorro, casaco e capa de chuva','Exige: documento do Samuel na entrada','Estacionamento do Serra Park é pago, à parte']});
   A('brilho_natal','atracao','O Brilho do Natal (LightWire)',{cover:'c',cost:'paid',openWd:[4,5,6,0],warnWd:[4],buy:'todo',sched:'time',schedDate:D5,schedTime:'18:00',mapq:'Palácio dos Festivais Gramado RS',
-    f:{hours:'Sessão escolhida: sáb 5 às 18h (acesso abre 17h) · 50 min',openDays:'Datas selecionadas, 15h e/ou 18h',price:'Inteira: Mezanino R$ 120 · Lateral R$ 240 · Central R$ 300 · VIP R$ 380 (+ ~12% de taxa)',sector:'Plateia Lateral (alas do térreo)',address:'Palácio dos Festivais, Av. Borges de Medeiros, 2697 (0,3 km do hotel)'},
-    hint:'Comprar Plateia Lateral para sáb 5, 18h (venda confirmada). Não entra depois do início.',
-    d:['Estimativa: 2 × R$ 240 = R$ 480 + taxa ≈ R$ 540. Decisão: Samuel no colo, sem assento (não paga)','Samuel: até 4 anos não paga se não ocupar assento (no colo), com documento de identidade','Espetáculo: companhia LightWire (Rock in Rio, Golden Buzzer do America\'s Got Talent). Figurinos com LED e fibra óptica; história da busca pela Estrela Guia','Local: teatro fechado, 800 lugares, assento numerado escolhido na compra. Classificação livre','Regras: acesso 1h antes; proibido gravar; sem entrada após o início','Atenção: parte do show é no escuro. Prefira cadeira de corredor para sair se o Samuel não aguentar','Sono: depois da soneca de sábado; termina por volta de 18h50']});
+    f:{hours:'Sessão escolhida: sáb 5 às 18h (acesso abre 17h) · 50 min',openDays:'Datas selecionadas, 15h e/ou 18h',price:'R$ 336 por ingresso (Central R$ 300 + taxa R$ 36) · total R$ 672',sector:'Plateia Central, fila L, assentos 13 e 14',address:'Palácio dos Festivais, Av. Borges de Medeiros, 2697 (~5 min a pé do Airbnb)'},
+    hint:'Plateia Central, fila L, assentos 13 e 14 (comprado). Não entra depois do início.',
+    d:['Compra: 2 × R$ 336 (Central R$ 300 + taxa R$ 36) = R$ 672. Escolha: Plateia Central pela melhor visão. Samuel no colo, sem assento (não paga)','Samuel: até 4 anos não paga se não ocupar assento (no colo), com documento de identidade','Espetáculo: companhia LightWire (Rock in Rio, Golden Buzzer do America\'s Got Talent). Figurinos com LED e fibra óptica; história da busca pela Estrela Guia','Local: teatro fechado, 800 lugares, assento numerado escolhido na compra. Classificação livre','Regras: acesso 1h antes; proibido gravar; sem entrada após o início','Atenção: parte do show é no escuro e o ingresso alerta para luz estroboscópica','Sono: depois da soneca de sábado; termina por volta de 18h50']});
   A('quilombo','atracao','Vale do Quilombo (belvedere)',{cover:'a',mapq:'Vale do Quilombo Gramado RS',openWd:ALL,
     f:{hours:'Sem horário · 1 a 2 horas',openDays:'Sem restrição',price:'Gratuito'},d:['Estacionamento ruim (dado de 2025)']});
   A('vila_monica','atracao','Vila da Mônica',{cover:'c',cost:'paid',openWd:ALL,warnWd:[2],buy:'todo',sched:'date',req:'rec',
@@ -546,7 +535,7 @@ window.buildSeed = function(){
 
   /* Fora do roteiro (desativadas) */
   [['concert','Natal Luz in Concert'],['pedalinho','Pedalinho no Lago Negro'],['criamigos','Mundo Criamigos']].forEach(([id,n])=>{
-    A(id,'atracao',n,{active:false,cover:'a',cost:'paid',f:{},d:['Fora do roteiro (decisão da v4)'+(id==='pedalinho'?'. Substituído pela Vila de Natal':'')+(id==='criamigos'?'. A família pode usar pelo hotel':'')]});
+    A(id,'atracao',n,{active:false,cover:'a',cost:'paid',f:{},d:['Fora do roteiro (decisão da v4)'+(id==='pedalinho'?'. Substituído pela Vila de Natal':'')+'']});
   });
 
   A('parque_caracol','atracao','Parque do Caracol (Cascata do Caracol)',{city:'Canela',active:false,cover:'a',cost:'paid',openWd:[4,5,6,0,1],buy:'todo',req:'rec',mapq:'Parque do Caracol Canela RS',
@@ -558,16 +547,13 @@ window.buildSeed = function(){
     hint:'Opção da tarde de segunda. Passaporte infantil é para crianças de 0,80 a 1,30 m.',
     d:['Parque de aventura ao ar livre em 6 hectares de mata','Passaporte infantil (0,80 a 1,30 m): Trenó Alpino, Alpen Car, Cinema 4D e Alpen Kids, à vontade','Atrações radicais (montanha-russa, Turbo Drop, tirolesa) são para crianças maiores; guias o indicam mais para adolescentes','Em 2025 houve Parada de Natal com personagens do Hector, só aos sábados','Ao ar livre: ruim com chuva']});
   A('acendimento','atracao','O Despertar das Luzes (show de acendimento)',{cover:'a',cost:'free',openWd:ALL,mapq:'Palácio dos Festivais Gramado RS',
-    f:{hours:'Todos os dias, 20h',openDays:'Diário',price:'Gratuito',address:'Em frente ao Palácio dos Festivais (0,3 km do hotel)'},
+    f:{hours:'Todos os dias, 20h',openDays:'Diário',price:'Gratuito',address:'Em frente ao Palácio dos Festivais (~5 min a pé do Airbnb)'},
     d:['Show de acendimento das luzes da cidade, novo em 2026, gratuito e diário','Fica ao lado da Rua Coberta e do Palácio dos Festivais, onde vocês estarão no sábado depois do Brilho','Duração curta: ~15 a 20 min de apresentação (informação do usuário)']});
   A('prawer','atracao','Fábrica da Prawer (tour)',{active:false,cover:'c',cost:'paid',openWd:ALL,mapq:'Prawer Chocolates Avenida das Hortênsias 4100 Gramado',
     f:{hours:'Visitas 9h30, 10h10, 10h50, 14h10, 14h50, 15h30 e 16h10',openDays:'Todos os dias (fim de semana sem produção na linha)',price:'R$ 39 a 49; 0 a 4 anos não pagam',address:'Av. das Hortênsias, 4100, Gramado'},
     d:['Substituída pela Fábrica Mágica da Florybal (decisão definitiva de 09/11/2026)','Tour de 30 a 40 min pelos bastidores, com degustação','Reserva pelo site da Prawer. Dados de fonte sem data, conferir']});
 
   /* ---------- REFEIÇÕES ---------- */
-  A('cafe_hotel','refeicao','Café da manhã no hotel',{cover:'c',repeat:true,mapq:'Hotel Laghetto Stilo Borges Gramado',
-    f:{cuisine:'Buffet incluído na diária',rating:'8,4 (Booking)',hours:'Horário não encontrado (irmã Stilo Centro: 6h30 às 10h30)'},
-    d:['Elogiado pela variedade, frescor e temperatura dos pratos','Na época de Natal há café com personagens: confirmar se acontece em 5 a 11/12','Atenção: o café tem horário fixo e o Samuel acorda entre 8h e 9h','Cuidado: vendedores de cotas abordam logo após o café']});
   A('serenissima','refeicao','Sereníssima Panetteria',{cover:'c',f:{cuisine:'Cafeteria e padaria: massas e saladas no almoço, buffet de sopas à noite',rating:'4,8 (384 avaliações)',address:'Centro de Gramado'},d:['Reserva: provavelmente não precisa (não confirmado)']});
   A('casa_pietro','refeicao','Casa Di Pietro',{cover:'c',f:{cuisine:'Buffet de sopas e opções variadas',rating:'4,7 (+5 mil avaliações)',address:'Perto da Rua Coberta'},d:['Reserva: provavelmente não precisa (não confirmado)']});
   A('mamma_mia','refeicao','Mamma Mia',{cover:'c',f:{cuisine:'Rodízio de galeto, refeição farta e informal'},d:['Reserva: provavelmente não precisa (não confirmado)']});
@@ -585,7 +571,7 @@ window.buildSeed = function(){
     d:['Samuel: até 4 anos não pagam (dado de 2025); confirmar','Almoço tardio, vira a refeição principal do dia']});
   A('torre_cafe','refeicao','Torre Café Colonial',{cover:'c',sched:'time',schedDate:D6,req:'rec',
     f:{cuisine:'Café colonial',address:'Centro, perto da Igreja São Pedro'},hint:'Regra de reserva e de criança: confirmar.',d:['Confirmar se um menino de 4 anos paga']});
-  A('velha_bruxa','refeicao','Casa da Velha Bruxa',{cover:'c',f:{cuisine:'Clássico temático (+45 anos): chocolate Prawer, waffle e sorvete no cascão',address:'A 3 min do hotel, perto da Rua Coberta'},d:['É o mais alinhado com o perfil de vocês','Reserva: provavelmente não precisa']});
+  A('velha_bruxa','refeicao','Casa da Velha Bruxa',{cover:'c',f:{cuisine:'Clássico temático (+45 anos): chocolate Prawer, waffle e sorvete no cascão',address:'Perto da Rua Coberta (~5 min a pé do Airbnb)'},d:['É o mais alinhado com o perfil de vocês','Reserva: provavelmente não precisa']});
   A('dom_sucre','refeicao','Dom De Sucre Cafeteria',{cover:'c',f:{cuisine:'Cafeteria',rating:'4,9 (128 avaliações)'},d:['Reserva: provavelmente não precisa']});
   A('capannone','refeicao','Capannone Sud',{cover:'c',f:{cuisine:'Gelateria e cafeteria italiana, doces elaborados'},d:['Reserva: provavelmente não precisa']});
   A('innamorato','refeicao','Innamorato Caffè',{cover:'c',f:{cuisine:'Cafeteria, boa para pausa rápida',address:'Largo da Borges'},d:['Reserva: provavelmente não precisa']});
@@ -641,7 +627,7 @@ window.buildSeed = function(){
   /* ---------- PLANO POR DIA (ordem cronológica) ---------- */
   // Sáb 5
   P(D5,'voo_ida','fixo',{time:'06:30',slot:'desloc'});
-  P(D5,'carro','fixo',{slot:'desloc',tag:'Retirada'});
+  P(D5,'carro','fixo',{slot:'desloc',tag:'Retirada · pagar R$ 1.111,13 no balcão'});
   P(D5,'serenissima','opc',{slot:'almoco'}); P(D5,'casa_pietro','opc',{slot:'almoco'}); P(D5,'mamma_mia','opc',{slot:'almoco'});
   P(D5,'hotel','fixo',{time:'14:00',slot:'tarde',tag:'Check-in'});
   P(D5,'parada_natal','opc',{time:'15:00'});
@@ -651,7 +637,6 @@ window.buildSeed = function(){
   P(D5,'acendimento','sug',{time:'20:00',tag:'Ao lado da Rua Coberta'});
   P(D5,'cantina','sug',{slot:'janta'}); P(D5,'neni','opc',{slot:'janta'}); P(D5,'divino','opc',{slot:'janta'});
   // Dom 6
-  P(D6,'cafe_hotel','opc',{slot:'cafe'});
   P(D6,'mini_mundo','fixo',{slot:'manha'});
   P(D6,'super_carros','sug',{slot:'tarde',tag:'Entre o Mini Mundo e o café colonial'});
   P(D6,'bela_vista','fixo',{slot:'almoco',tag:'Almoço tardio'}); P(D6,'torre_cafe','opc',{slot:'almoco',tag:'Alternativa'});
@@ -660,14 +645,13 @@ window.buildSeed = function(){
   P(D6,'desfile','fixo',{time:'20:00'});
   P(D6,'ceia','opc',{slot:'ceia',tag:'Depois do Desfile'});
   // Seg 7 (Canela)
-  P(D7,'cafe_hotel','opc',{slot:'cafe'});
   P(D7,'bondinhos','fixo',{slot:'manha',time:'09:30',tag:'Chegar cedo'});
   P(D7,'castelinho','fixo',{slot:'manha',time:'12:00',tag:'Antes das 13h (fecha 13h às 14h20)'});
+  P(D7,'jardim_secreto','opc',{slot:'tarde',tag:'Ao lado do Castelinho, na pausa de almoço dele (13h às 14h20)'});
   P(D7,'maison_catedral','opc',{slot:'almoco'}); P(D7,'emporio_canela','opc',{slot:'almoco'}); P(D7,'la_estacion','opc',{slot:'almoco'}); P(D7,'maquinista','opc',{slot:'almoco'}); P(D7,'dal_giorno','opc',{slot:'almoco'});
-  P(D7,'catedral','fixo',{slot:'tarde',time:'15:30',tag:'Última em Canela: sair até 17h30'});
+  P(D7,'catedral','fixo',{slot:'tarde',time:'15:30',tag:'Sair de Canela até 16h45 (limite 17h)'});
   P(D7,'hector','fixo',{time:'18:00',slot:'janta',tag:'Espetáculo 18h'});
   // Ter 8
-  P(D8,'cafe_hotel','opc',{slot:'cafe'});
   P(D8,'fabrica_florybal','fixo',{slot:'manha'});
   P(D8,'zoo','fixo',{slot:'manha',time:'10:30'});
   P(D8,'mamma_mia','opc',{slot:'almoco'}); P(D8,'casa_pietro','opc',{slot:'almoco'}); P(D8,'ferrovia','opc',{slot:'almoco'});
@@ -675,14 +659,12 @@ window.buildSeed = function(){
   P(D8,'caminho_luzes','fixo',{time:'18:30'});
   P(D8,'chalezinho','fixo',{slot:'janta',tag:'Fondue, depois do cortejo'}); P(D8,'les_lys','opc',{slot:'janta',tag:'Fondue (em Canela)'}); P(D8,'le_chalet','opc',{slot:'janta',tag:'Fondue'}); P(D8,'belle_valais','opc',{slot:'janta',tag:'Fondue'}); P(D8,'chez_lys','opc',{slot:'janta',tag:'Em Canela'});
   // Qua 9 (Gramado, a refazer)
-  P(D9,'cafe_hotel','opc',{slot:'cafe'});
   P(D9,'snowland','fixo',{slot:'manha'});
   P(D9,'acquamotion','opc',{slot:'tarde',tag:'Outra opção coberta'}); P(D9,'super_carros','opc',{slot:'tarde'}); P(D9,'reino_choc','opc',{slot:'tarde'}); P(D9,'vila_natal','opc',{slot:'tarde'});
   P(D9,'casa_pietro','opc',{slot:'almoco'}); P(D9,'mamma_mia','opc',{slot:'almoco'}); P(D9,'serenissima','opc',{slot:'almoco'});
   P(D9,'rua_coberta','opc',{time:'18:30',tag:'Antes do jantar'});
   P(D9,'kongo','fixo',{slot:'janta',time:'20:00',tag:'Jantar'});
   // Qui 10
-  P(D10,'cafe_hotel','opc',{slot:'cafe'});
   P(D10,'mundo_vapor','fixo',{slot:'manha',time:'10:00',tag:'Chegar na abertura'});
   P(D10,'serenissima','opc',{slot:'almoco',tag:'Leve e quente'}); P(D10,'casa_pietro','opc',{slot:'almoco',tag:'Sopas'});
   P(D10,'olivas','fixo',{slot:'tarde',tag:'Tarde, antes do lanche'});
@@ -695,15 +677,14 @@ window.buildSeed = function(){
 
   P(D10,'nativitaten','fixo',{time:'20:00'});
   // Sex 11
-  P(D11,'cafe_hotel','opc',{slot:'cafe'});
-  P(D11,'hotel','fixo',{time:'12:00',slot:'manha',tag:'Check-out'});
+  P(D11,'hotel','fixo',{time:'11:00',slot:'manha',tag:'Check-out'});
   P(D11,'quilombo','fixo',{slot:'manha'});
   P(D11,'almoco_quilombo','fixo',{slot:'almoco'});
   P(D11,'saida_poa','fixo',{time:'14:00'});
   P(D11,'carro','fixo',{slot:'tarde',tag:'Devolução'});
   P(D11,'lanche_aeroporto','opc',{slot:'lanche'});
   P(D11,'voo_volta','fixo',{time:'19:55',slot:'desloc'});
-  return {acts,plan,meta:{checks:{},seedV:9}};
+  return {acts,plan,meta:{checks:{},seedV:10}};
 };
 
 (function(){
@@ -728,7 +709,7 @@ const CAT={
 const ico = k => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${(CAT[k]||CAT.outro).svg}"/></svg></span>`;
 const FIELDS={
   voo:[['airline','Companhia'],['from','Origem (aeroporto)'],['to','Destino (aeroporto)'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['flightNo','Nº do voo'],['seats','Assentos']],
-  carro:[['company','Locadora'],['model','Modelo ou categoria'],['pickup','Retirada (local e horário)'],['dropoff','Devolução (local e horário)'],['plate','Placa'],['phone','Telefone da locadora']],
+  carro:[['company','Locadora'],['model','Modelo ou categoria'],['price','Valor do aluguel (pagar na retirada)'],['pickup','Retirada (local e horário)'],['dropoff','Devolução (local e horário)'],['plate','Placa'],['phone','Telefone da locadora']],
   hotel:[['address','Endereço'],['checkin','Check-in'],['checkout','Check-out'],['room','Tipo de quarto'],['phone','Telefone']],
   atracao:[['hours','Horário'],['openDays','Dias de funcionamento'],['price','Preço'],['sector','Setor ou tipo de ingresso'],['address','Endereço ou local']],
   refeicao:[['cuisine','Tipo de comida'],['rating','Avaliação'],['priceRange','Faixa de preço'],['hours','Horário'],['address','Endereço ou local'],['phone','Telefone']],
@@ -741,12 +722,12 @@ const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const DAYS=[['2026-12-05','Chegada e Brilho do Natal'],['2026-12-06','Desfile à noite'],['2026-12-07','Canela e Hector'],['2026-12-08','Gramado e Caminho de Luzes'],['2026-12-09','Coringa: Snowland'],['2026-12-10','Mundo a Vapor, Olivas e Nativitaten'],['2026-12-11','Volta para casa']].map(([iso,title])=>{const d=new Date(iso+'T12:00:00');return {iso,title,wd:d.getDay(),n:d.getDate()};});
 const DAYNOTE={
  '2026-12-05':'Janela livre a partir de ~12h. A soneca provável da tarde é a única da viagem: Vila de Natal e Casa do Papai Noel depois dela, antes do Brilho (18h, acesso 17h, não entra depois do início). Rua Coberta depois do Brilho (~19h), seguida do acendimento das luzes às 20h, ao lado; a janta vem logo depois.',
- '2026-12-06':'A Corrida e Caminhada do Noel larga às 7h30 na Rua Coberta, então pode haver ruas interditadas pela manhã. Super Carros é a sugestão entre o Mini Mundo e o café colonial. Meta: estar no hotel por volta das 22h.',
- '2026-12-07':'Dia de Canela mais leve: Bondinhos cedo, Castelinho antes das 13h e Catedral por volta das 15h30. Sair de Canela até ~17h30 para a Hector, sessão das 18h (Espetáculo, ~140 min, termina ~20h20; chegar até 18h15).',
+ '2026-12-06':'A Corrida e Caminhada do Noel larga às 7h30 na Rua Coberta, então pode haver ruas interditadas pela manhã. Super Carros é a sugestão entre o Mini Mundo e o café colonial. Meta: estar no Airbnb por volta das 22h.',
+ '2026-12-07':'Dia de Canela mais leve: Bondinhos cedo, Castelinho antes das 13h (o Jardim Secreto do Capitão, ao lado, é opcional na pausa de almoço dele) e Catedral por volta das 15h30. Sair de Canela até 16h45 (limite 17h) para a Hector, sessão das 18h: são ~15 min de carro sem trânsito e 25 a 30 min na alta temporada, mais deixar o carro no Airbnb e ir a pé. Espetáculo de ~140 min, termina ~20h20; tolerância até 18h15.',
  '2026-12-08':'Gramado: Fábrica Mágica (coberta), Zoo (aberto, R$ 115 por pessoa a partir de 3 anos) e Caminho de Luzes às 18h30 (só às terças, termina na Rua Coberta). Fondue no Chalezinho depois do cortejo. Chuva forte pode fechar o Zoo.',
  '2026-12-09':'Dia coringa: Snowland com tempo à vontade (ingresso com data, reagendar até 48h antes; leve o documento do Samuel). O resto fica livre, com opções prontas. Jantar: Kongo, reservar pelo site (sessões 17h30, 20h, 21h ou 22h).',
  '2026-12-10':'Dia com 3 fixos: Mundo a Vapor na abertura (ingresso vale 1 ano, sem data), Olivas à tarde e Nativitaten, setor Ouro, sem lugar marcado. Lanche perto do Serra Park entre 17h30 e 18h30, sem pizza: o Ita Caffè fecha às 19h30. Portões às 18h30. Gorro, casaco e capa de chuva.',
- '2026-12-11':'Check-out às 12h (o hotel guarda bagagem). Almoço no Vale do Quilombo, confirmado. Sair de Gramado por volta das 14h para o voo das 19:55 em Porto Alegre.'
+ '2026-12-11':'Check-out até 11h. Almoço no Vale do Quilombo, confirmado. Sair de Gramado por volta das 14h para o voo das 19:55 em Porto Alegre.'
 };
 const wdOf = iso => new Date(iso+'T12:00:00').getDay();
 const fmtDM = iso => iso? iso.slice(8)+'/'+iso.slice(5,7) : '';
@@ -1091,7 +1072,7 @@ function pendView(){
 const CONFIRM={
   t2:['Restaurantes','Hector (segunda 7): comprar a sessão das 18h do Espetáculo, informar o Samuel como não pagante e conferir a confirmação da casa.'],
   c1:['Restaurantes','Chalezinho (terça 8): confirmar a regra de reserva e se o Samuel (4) não paga o rodízio, como na rede.'],
-  h6:['Hotel','Depois de comprar a hospedagem, enviar e-mail pedindo check-in antecipado no sábado (sujeito a disponibilidade, pode ter custo). O hotel guarda bagagem.'],
+  h7:['Hospedagem','Pedir ao anfitrião, pelo app do Airbnb, o check-in antecipado ou a guarda de bagagem no sábado (chegada em Gramado ~11h às 12h).'],
   k1:['Restaurantes','Kongo (quarta 9): reservar a sessão pelo site oficial e informar o Samuel (0 a 4 anos não pagam).']
 };
 function acc(id,title,html){ const o=UI.infoOpen[id]; return `<section class="acc"><button data-act="infoacc" data-v="${id}"><span>${title}</span><span>${o?'−':'＋'}</span></button>${o?`<div class="ab">${html}</div>`:''}</section>`; }
@@ -1103,20 +1084,20 @@ function infoView(){
   const TT=tripExpense();
   let h='<h2 class="sec">Informações gerais</h2>';
   h+='<div id="despesas">'+acc('despesas','💳 Despesas realizadas · '+fmtBRL(TT.total),despesasHTML())+'</div>';
-  h+=acc('resumo','🧭 Resumo da viagem',`<ul><li><b>Quem:</b> 2 adultos e Samuel (4 anos).</li><li><b>Quando:</b> sáb 5 a sex 11/12/2026 (6 diárias).</li><li><b>Estilo:</b> Natal Luz, prioridade em custo (opcionais sem teto fixo se valer a pena), carro alugado, cerca de 2 atrações por dia.</li><li><b>Voos:</b> LATAM, sem escalas. Ida sáb 5, SDU 06:30 → POA 08:30. Volta sex 11, POA 19:55 → SDU 21:50. R$ 1.321 por pessoa (ida e volta).</li><li><b>Hospedagem:</b> Hotel Laghetto Stilo Borges, Gramado (reserva ainda não confirmada).</li><li><b>Legenda de papéis:</b> Fixo é o que entra no dia; Sugestão é a principal de um grupo de escolha; Opção serve para a folga (até 1) ou o dia apertado (até 2).</li></ul>`);
-  h+=acc('samuel','👶 Samuel: sono e regras de ingresso',`<p><b>Sono:</b> não faz mais soneca fixa; só tira se acordar antes das 8h. Dorme entre 22h e 23h, acorda entre 8h e 9h e precisa de ~10h de sono. As manhãs começam por volta de 9h30. Nos dias de espetáculo, a meta é estar no hotel por volta das 22h.</p>
+  h+=acc('resumo','🧭 Resumo da viagem',`<ul><li><b>Quem:</b> 2 adultos e Samuel (4 anos).</li><li><b>Quando:</b> sáb 5 a sex 11/12/2026 (6 diárias).</li><li><b>Estilo:</b> Natal Luz, prioridade em custo (opcionais sem teto fixo se valer a pena), carro alugado, cerca de 2 atrações por dia.</li><li><b>Voos:</b> LATAM, sem escalas. Ida sáb 5, SDU 06:30 → POA 08:30. Volta sex 11, POA 19:55 → SDU 21:50. R$ 1.321 por pessoa (ida e volta).</li><li><b>Hospedagem:</b> Airbnb Storia, Centro de Gramado (reservado; cancelamento grátis até 30/11).</li><li><b>Legenda de papéis:</b> Fixo é o que entra no dia; Sugestão é a principal de um grupo de escolha; Opção serve para a folga (até 1) ou o dia apertado (até 2).</li></ul>`);
+  h+=acc('samuel','👶 Samuel: sono e regras de ingresso',`<p><b>Sono:</b> não faz mais soneca fixa; só tira se acordar antes das 8h. Dorme entre 22h e 23h, acorda entre 8h e 9h e precisa de ~10h de sono. As manhãs começam por volta de 9h30. Nos dias de espetáculo, a meta é estar no Airbnb por volta das 22h.</p>
   <p style="margin-top:8px"><b>Leve o documento dele</b> (certidão ou RG): Snowland, Acquamotion, Mundo a Vapor, Desfile e Nativitaten pedem comprovação de idade.</p>
-  <table><tr><th>Atração</th><th>Paga?</th></tr>${rows([['Desfile, Nativitaten e Brilho do Natal','Até 4 anos não paga se ficar no colo, sem assento, com documento (regra oficial). A idade conta na data do show. A meia começa aos 5.'],['Hector','Não paga o rodízio (até 4 anos), mas informe a criança na compra dos adultos.'],['Gramado Zoo','Ingresso único de R$ 115; só menores de 3 anos não pagam, então o Samuel paga.'],['Chalezinho','Na rede, até 5 anos não pagam o rodízio. Confirmar em Gramado.'],['Snowland','Paga infantil (4 a 17 anos). Só até 3a11m é grátis.'],['Acquamotion','Paga infantil (4 a 11 anos).'],['Mundo a Vapor','Paga meia (4 a 12 anos).'],['Bondinhos','Paga R$ 65 (4 a 9 anos).'],['Vila da Mônica','Paga (3 a 14 anos).'],['Reino do Chocolate','Não paga (até 4a11m).'],['Castelinho Caracol','Não paga (até 10 anos) (2025).'],['Kongo','0 a 4 anos não pagam (site oficial).']])}</table>`);
-  h+=acc('alertas','🚨 Alertas de agendamento',`<div class="lblg">🔴 Comprar ou reservar com antecedência</div><table>${rows([['<b>Grande Desfile</b> · dom 6, 20h','Ingresso por data. Portões 18h30.'],['<b>Nativitaten</b> · qui 10, 20h','Setor Ouro, sem lugar marcado: chegar 18h30.'],['<b>O Brilho do Natal</b> · sáb 5, 18h','Plateia Lateral; assento numerado; não entra após o início.'],['<b>Hector</b> · seg 7, 18h','Modalidade Espetáculo (mesa e horário). Informar o Samuel como não pagante na compra. Chegar até 18h15.'],['<b>Snowland</b> · qua 9','Data marcada; esgota; reagendar só até 48h antes.'],['<b>Gramado Zoo</b> · ter 8','Ingresso por data, online (mínimo 1h antes).'],['<b>Café colonial</b> · dom 6','Bela Vista pede reserva antecipada pelo site.'],['<b>Cantina Pastasciutta</b> · sáb 5','Vive cheia: reservar.'],['<b>Kongo</b> · qua 9, 20h','Reserva pelo site; sessões 17h30, 20h, 21h e 22h.'],['<b>Chalezinho</b> · ter 8, depois do cortejo','Reservar; regra de reserva não encontrada.']])}</table>
-  <div class="lblg">🟡 Online recomendado, não obrigatório</div><p>Bondinhos (voucher vale 90 dias), Mundo a Vapor (ingresso do site vale 1 ano, sem data), Olivas (visitantes limitados por dia), Mini Mundo, Super Carros, Fondue e Kongo.</p>
+  <table><tr><th>Atração</th><th>Paga?</th></tr>${rows([['Desfile, Nativitaten e Brilho do Natal','Até 4 anos não paga se ficar no colo, sem assento, com documento (regra oficial). A idade conta na data do show. A meia começa aos 5.'],['Hector','Não paga o rodízio (até 4 anos), mas informe a criança na compra dos adultos.'],['Gramado Zoo','Ingresso único de R$ 115; só menores de 3 anos não pagam, então o Samuel paga.'],['Chalezinho','Na rede, até 5 anos não pagam o rodízio. Confirmar em Gramado.'],['Snowland','Paga infantil (4 a 17 anos). Só até 3a11m é grátis.'],['Acquamotion','Paga infantil (4 a 11 anos).'],['Mundo a Vapor','Paga meia (4 a 12 anos).'],['Bondinhos','Paga R$ 65 (4 a 9 anos).'],['Vila da Mônica','Paga (3 a 14 anos).'],['Reino do Chocolate','Não paga (até 4a11m).'],['Castelinho Caracol','Não paga (até 10 anos) (2025).'],['Jardim Secreto do Capitão','Não paga (até 5 anos); 6 a 12 anos R$ 35.'],['Kongo','0 a 4 anos não pagam (site oficial).']])}</table>`);
+  h+=acc('alertas','🚨 Alertas de agendamento',`<div class="lblg">🔴 Comprar ou reservar com antecedência</div><table>${rows([['<b>Grande Desfile</b> · dom 6, 20h','Ingresso por data. Portões 18h30.'],['<b>Nativitaten</b> · qui 10, 20h','Setor Ouro, sem lugar marcado: chegar 18h30.'],['<b>O Brilho do Natal</b> · sáb 5, 18h','Plateia Central, fila L, assentos 13 e 14 (comprado); não entra após o início.'],['<b>Hector</b> · seg 7, 18h','Modalidade Espetáculo (mesa e horário). Informar o Samuel como não pagante na compra. Chegar até 18h15.'],['<b>Snowland</b> · qua 9','Data marcada; esgota; reagendar só até 48h antes.'],['<b>Gramado Zoo</b> · ter 8','Ingresso por data, online (mínimo 1h antes).'],['<b>Café colonial</b> · dom 6','Bela Vista pede reserva antecipada pelo site.'],['<b>Cantina Pastasciutta</b> · sáb 5','Vive cheia: reservar.'],['<b>Kongo</b> · qua 9, 20h','Reserva pelo site; sessões 17h30, 20h, 21h e 22h.'],['<b>Chalezinho</b> · ter 8, depois do cortejo','Reservar; regra de reserva não encontrada.']])}</table>
+  <div class="lblg">🟡 Online recomendado, não obrigatório</div><p>Bondinhos (voucher vale 90 dias), Mundo a Vapor (ingresso do site vale 1 ano, sem data), Olivas (visitantes limitados por dia), Mini Mundo, Super Carros, Jardim Secreto do Capitão (online R$ 89,90; bilheteria R$ 199), Fondue e Kongo.</p>
   <div class="lblg">🟡 Plano de chuva exige ingresso com data</div><p>Acquamotion e Vila da Mônica vendem por data (reagendamento da Vila da Mônica até 48h antes). Duas saídas: comprar para o dia previsto e reagendar, ou comprar na véspera com a previsão do tempo.</p>
   <div class="lblg">🟢 Sem agendamento</div><p>Rua Coberta, Parada de Natal, Vila de Natal, Casa do Papai Noel (Gramado), Caminho de Luzes, Despertar das Luzes, Catedral de Pedra, Vale do Quilombo, Fábrica Mágica da Florybal, Reino do Chocolate, Castelinho Caracol.</p>`);
-  h+=acc('chuva','☔ Reserva de chuva',`<ul><li><b>Vila da Mônica:</b> 3 a 5 horas.</li><li><b>Acquamotion:</b> 3 a 4 horas.</li><li><b>Reino do Chocolate:</b> 20 a 25 min, sem agendamento.</li><li><b>Snowland:</b> já é fixo na quinta.</li><li>O Desfile é coberto. O Nativitaten é ao ar livre: leve capa de chuva.</li><li>No hotel: piscina aquecida e kids club servem de plano B parcial sem pagar ingresso (confirmar horários).</li></ul><p>Use o botão <b>Modo chuva</b> dentro de cada dia.</p>`);
-  h+=acc('decisoes','✅ Decisões já tomadas',`<ul><li>Espetáculos pagos: Brilho do Natal (sáb 5, 18h, Plateia Lateral), Desfile (dom 6) e Nativitaten (qui 10, setor Ouro).</li><li>Hector: segunda 7, sessão das 18h do Espetáculo. Samuel no colo nos espetáculos (não paga). Kongo na quarta 9, Chalezinho (fondue) na terça 8 e almoço no Vale do Quilombo na sexta, confirmado.</li><li>Canela concentrada na segunda 7. O Mundo a Vapor foi para a quinta 10 (fecha às quartas).</li><li>Olivas na quinta 10. Caminho de Luzes fixo na terça. Super Carros sugerido no domingo. Vila de Natal e Rua Coberta fixas no sábado, com o Despertar das Luzes como sugestão.</li><li>Fábrica Mágica da Florybal no lugar da Prawer (definitivo).</li><li>Desativadas (aba Mais): Prawer, Parque do Caracol, Alpen Park, show de luzes da Catedral, Casa do Papai Noel de Canela (decadente), Vale dos Dinossauros (já visitaram algo parecido), Natal Luz in Concert, Pedalinho e Mundo Criamigos. Excluídos: Big Land e Descida do Papai Noel.</li></ul>`);
-  h+=acc('custos','💰 Estimativa dos ingressos fixos',`<p>Ordem de grandeza para 2 adultos + Samuel, sem opcionais, refeições e estacionamento. Espetáculos com o setor escolhido e taxa de ~12%.</p><table>${rows([['Grande Desfile (arquibancada, Samuel no colo)','~R$ 940'],['Nativitaten (Ouro, Samuel no colo)','~R$ 940'],['O Brilho do Natal (Plateia Lateral, Samuel no colo)','~R$ 540'],['Snowland','~R$ 530 a 600'],['Mundo a Vapor','~R$ 390 a 400'],['Bondinhos','~R$ 325'],['Mini Mundo (2025)','~R$ 255'],['Gramado Zoo (3 ingressos de R$ 115)','~R$ 345'],['Café colonial (2025)','~R$ 230 a 260'],['Castelinho (2025)','~R$ 40'],['<b>Total aproximado</b>','<b>~R$ 4.500 a 4.650</b>']])}</table><p style="margin-top:8px">Os três espetáculos somam ~R$ 2.420, cerca de 52% a 55% do total. Fora da conta: passagens (~R$ 3.963 se os 3 pagarem a mesma tarifa), hotel, carro, Hector e demais refeições.</p>`);
-  h+=acc('atencao','🔎 Revisão: conflitos e pontos de atenção',`<ul><li><b>Quarta 9:</b> dia coringa, com o Snowland à vontade. Funciona todos os dias em dezembro.</li><li><b>Quinta 10 virou dia de 3 fixos:</b> Mundo a Vapor na abertura, Olivas à tarde e Nativitaten à noite (termina ~21h15). O Mundo a Vapor e o Olivas fecham às quartas, por isso não cabem no dia mais vazio.</li><li><b>Segunda 7:</b> Hector às 18h exige sair de Canela até ~17h30; por isso a Catedral foi para as 15h30.</li><li><b>Terça 8:</b> Zoo e Caminho de Luzes ao ar livre; chuva forte pode fechar o Zoo e o cortejo só existe às terças.</li><li><b>Terça 8:</b> fondue no Chalezinho, em Gramado, depois do Caminho de Luzes. Reserve; a regra de reserva não foi encontrada.</li><li><b>Estacionamento do hotel:</b> ~R$ 40 a 45 por dia (6 diárias: ~R$ 240 a 270), em garagem coberta com manobrista. Vale a pena: a alternativa é procurar vaga em Gramado na alta temporada.</li><li><b>Sábado 5:</b> o palco da Rua Coberta (18h30) já terá começado quando o Brilho acabar (~18h50).</li><li><b>Opcionais:</b> marcar uma opção como feita esconde as cópias dela nos outros dias (exceto café da manhã, hotel e carro).</li></ul>`);
+  h+=acc('chuva','☔ Reserva de chuva',`<ul><li><b>Vila da Mônica:</b> 3 a 5 horas.</li><li><b>Acquamotion:</b> 3 a 4 horas.</li><li><b>Reino do Chocolate:</b> 20 a 25 min, sem agendamento.</li><li><b>Snowland:</b> já é fixo na quinta.</li><li>O Desfile é coberto. O Nativitaten é ao ar livre: leve capa de chuva.</li><li>Mundo Lugano (parque indoor no centro) fica em Desativadas, na aba Mais, como opção de chuva.</li></ul><p>Use o botão <b>Modo chuva</b> dentro de cada dia.</p>`);
+  h+=acc('decisoes','✅ Decisões já tomadas',`<ul><li>Espetáculos pagos: Brilho do Natal (sáb 5, 18h, Plateia Central), Desfile (dom 6) e Nativitaten (qui 10, setor Ouro).</li><li>Hector: segunda 7, sessão das 18h do Espetáculo. Samuel no colo nos espetáculos (não paga). Kongo na quarta 9, Chalezinho (fondue) na terça 8 e almoço no Vale do Quilombo na sexta, confirmado.</li><li>Canela concentrada na segunda 7. O Mundo a Vapor foi para a quinta 10 (fecha às quartas).</li><li>Olivas na quinta 10. Caminho de Luzes fixo na terça. Super Carros sugerido no domingo. Vila de Natal e Rua Coberta fixas no sábado, com o Despertar das Luzes como sugestão.</li><li>Fábrica Mágica da Florybal no lugar da Prawer (definitivo).</li><li>Desativadas (aba Mais): Prawer, Parque do Caracol, Alpen Park, show de luzes da Catedral, Casa do Papai Noel de Canela (decadente), Vale dos Dinossauros (já visitaram algo parecido), Natal Luz in Concert, Pedalinho e Mundo Criamigos. Excluídos: Big Land e Descida do Papai Noel.</li></ul>`);
+  h+=acc('custos','💰 Estimativa dos ingressos fixos',`<p>Ordem de grandeza para 2 adultos + Samuel, sem opcionais, refeições e estacionamento. Espetáculos com o setor escolhido e taxa de ~12%.</p><table>${rows([['Grande Desfile (arquibancada, Samuel no colo)','~R$ 940'],['Nativitaten (Ouro, Samuel no colo)','~R$ 940'],['O Brilho do Natal (Plateia Central, Samuel no colo)','R$ 672'],['Snowland','~R$ 530 a 600'],['Mundo a Vapor','~R$ 390 a 400'],['Bondinhos','~R$ 325'],['Mini Mundo (2025)','~R$ 255'],['Gramado Zoo (3 ingressos de R$ 115)','~R$ 345'],['Café colonial (2025)','~R$ 230 a 260'],['Castelinho (2025)','~R$ 40'],['<b>Total aproximado</b>','<b>~R$ 4.630 a 4.780</b>']])}</table><p style="margin-top:8px">Os três espetáculos somam ~R$ 2.550, cerca de 53% a 55% do total. Fora da conta: passagens (~R$ 3.963 se os 3 pagarem a mesma tarifa), hotel, carro, Hector e demais refeições.</p>`);
+  h+=acc('atencao','🔎 Revisão: conflitos e pontos de atenção',`<ul><li><b>Quarta 9:</b> dia coringa, com o Snowland à vontade. Funciona todos os dias em dezembro.</li><li><b>Quinta 10 virou dia de 3 fixos:</b> Mundo a Vapor na abertura, Olivas à tarde e Nativitaten à noite (termina ~21h15). O Mundo a Vapor e o Olivas fecham às quartas, por isso não cabem no dia mais vazio.</li><li><b>Segunda 7:</b> Hector às 18h exige sair de Canela até 16h45 (limite 17h); por isso a Catedral foi para as 15h30.</li><li><b>Terça 8:</b> Zoo e Caminho de Luzes ao ar livre; chuva forte pode fechar o Zoo e o cortejo só existe às terças.</li><li><b>Terça 8:</b> fondue no Chalezinho, em Gramado, depois do Caminho de Luzes. Reserve; a regra de reserva não foi encontrada.</li><li><b>Estacionamento:</b> o Airbnb tem garagem coberta privativa, 1 vaga, gratuita. Passar a placa do carro ao anfitrião e ao condomínio (por volta de 3/12).</li><li><b>Sábado 5:</b> o palco da Rua Coberta (18h30) já terá começado quando o Brilho acabar (~18h50).</li><li><b>Opcionais:</b> marcar uma opção como feita esconde as cópias dela nos outros dias (exceto hotel e carro).</li></ul>`);
   h+=acc('confirmar','❓ A confirmar (lista compartilhada)',confHTML);
-  h+=acc('fontes','📚 Fontes',`<p>Compilado dos arquivos do projeto: roteiro v4, roteiro gastronômico, ficha do Hotel Laghetto Stilo Borges e dados da passagem. Consultas de 09/11/2026 (Tripadvisor, guias, páginas oficiais e de reserva). Notas e preços mudam: confira antes de comprar ou reservar. Dado de 2025 está sinalizado nos textos.</p>`);
+  h+=acc('fontes','📚 Fontes',`<p>Compilado dos arquivos do projeto: roteiro v4, roteiro gastronômico, dados da reserva do Airbnb e da passagem. Consultas de 09/11/2026 (Tripadvisor, guias, páginas oficiais e de reserva). Notas e preços mudam: confira antes de comprar ou reservar. Dado de 2025 está sinalizado nos textos.</p>`);
   return h;
 }
 
@@ -1552,9 +1533,80 @@ function migrateV9(upd){
   if(S.plan.p_osteria_09) upd['plan.p_osteria_09']=DEL;
   upd['meta.seedV']=9; return upd;
 }
+/* v10 (15/11/2026): correções pontuais. Só mexe nos campos citados; não reaplica o seed, então suas edições ficam. */
+function migrateV10(upd){
+  const get=id=>{ const u=upd['acts.'+id]; return (u&&u!==DEL)?u:S.acts[id]; };
+  const patch=(id,fn)=>{ const b=get(id); if(!b) return; const m=clean(b); fn(m); upd['acts.'+id]=m; };
+  const rpl=(t,a,b)=> typeof t==='string'? t.split(a).join(b) : t;
+  const addr=(m,a,b)=>{ if(m.f) m.f.address=rpl(m.f.address,a,b); };
+  const det=(m,a,b)=>{ (m.details||[]).forEach(d=>{ d.v=rpl(d.v,a,b); d.k=rpl(d.k,a,b); }); };
+  /* 1) café da manhã no hotel: sai de vez (atração e posições) */
+  if(S.acts.cafe_hotel) upd['acts.cafe_hotel']=DEL;
+  Object.entries(S.plan).forEach(([pid,pl])=>{ if(pl.act==='cafe_hotel') upd['plan.'+pid]=DEL; });
+  /* 2) Airbnb: check-out às 11h */
+  if(S.plan.p_hotel_11) upd['plan.p_hotel_11.time']='11:00';
+  /* 3) Carro: data da retirada, NÃO pago, valor em destaque */
+  patch('carro',m=>{
+    if(m.schedDate==='2026-11-05') m.schedDate='2026-12-05';
+    m.paid='';
+    m.f=Object.assign({},m.f,{price:'R$ 1.111,13 · PAGAR NA RETIRADA (ainda não pago)'});
+    m.hint='💳 PAGAR NA RETIRADA: R$ 1.111,13 (valor do aluguel; ainda não pago). Devolução em 11/12: chegar até 17h (limite 17:30h).';
+    m.details=m.details||[];
+    det(m,'Resevado','Reservado'); det(m,'Canela (seg 7 e qua 9)','Canela (seg 7)');
+    if(!m.details.some(d=>String(d.k||'').indexOf('PAGAR NA RETIRADA')>=0)) m.details.unshift({k:'💳 PAGAR NA RETIRADA',v:'R$ 1.111,13 (valor do aluguel). Ainda NÃO pago: o pagamento é feito no balcão da Movida, no dia 05/12.'});
+  });
+  if(S.plan.p_carro_05) upd['plan.p_carro_05.tag']='Retirada · pagar R$ 1.111,13 no balcão';
+  /* 4) Valores exatos dos ingressos */
+  patch('desfile',m=>{ m.paid='940,80'; m.f=Object.assign({},m.f,{price:'R$ 470,40 por ingresso (grátis até 5 anos, no colo)'}); });
+  patch('nativitaten',m=>{ m.paid='940,80'; m.f=Object.assign({},m.f,{price:'Ouro: R$ 470,40 por ingresso'}); });
+  /* 5) Brilho do Natal: assentos e bloco de compra */
+  patch('brilho_natal',m=>{
+    const codes=String(m.code||'').split(/[;,]\s*/).map(x=>x.trim()).filter(Boolean);
+    m.f=Object.assign({},m.f,{sector:'Plateia Central, fila L, assentos 13 e 14',price:'R$ 336 por ingresso (R$ 300 + taxa R$ 36) · total R$ 672'});
+    addr(m,'(300m de caminhada do Airbnb)','(~5 min a pé do Airbnb)');
+    m.details=m.details||[];
+    if(!m.details.some(d=>d.v==='INGRESSOS')){
+      const blk=[{k:'',v:'INGRESSOS'},{k:'- Setor',v:'Plateia Central, fila L, assentos 013 e 014 (lado a lado)'}];
+      codes.forEach((c,i)=>blk.push({k:'- Nº '+(i+1),v:c}));
+      blk.push({k:'- Pago',v:'R$ 336,00 cada (R$ 300,00 + taxa R$ 36,00, 12%)'},{k:'- Total',v:'R$ 672,00 · Desconto: R$ 0'},{k:'- Samuel',v:'no colo, sem assento, com documento'},{k:'',v:'AVISO'},{k:'- Luz',v:'o ingresso alerta para luz estroboscópica e partes no escuro'},{k:'',v:'O SHOW'});
+      m.details=blk.concat(m.details);
+    }
+  });
+  /* 6) Hector: janela de saída de Canela */
+  patch('hector',m=>det(m,'sair de Canela até ~17h30 (15 min de carro)','sair de Canela até 16h45 (limite 17h): ~15 min de carro sem trânsito, 25 a 30 min na alta temporada, mais deixar o carro no Airbnb e ir a pé'));
+  if(S.plan.p_catedral_07) upd['plan.p_catedral_07.tag']='Sair de Canela até 16h45 (limite 17h)';
+  /* 7) Mundo Lugano: só em Desativadas, como opção de chuva */
+  if(S.plan.p_xmwasz9l6qu5x_08) upd['plan.p_xmwasz9l6qu5x_08']=DEL;
+  patch('xmwasz9l6qu5x',m=>{ m.active=false; if(!m.hint) m.hint='Opção de chuva: parque indoor no centro. Fora do roteiro principal.'; });
+  /* 8) Distâncias a partir do Airbnb (Rua Senador Salgado Filho, 463) */
+  patch('rua_coberta',m=>addr(m,'3 a 5 min a pé do hotel','~5 min a pé do Airbnb'));
+  patch('acendimento',m=>addr(m,'(0,3 km do hotel)','(~5 min a pé do Airbnb)'));
+  patch('vila_natal',m=>addr(m,'(Vila do Papai Noel a 0,6 km do hotel)','(~10 a 12 min a pé do Airbnb, estimativa)'));
+  patch('velha_bruxa',m=>addr(m,'A 3 min do hotel, perto da Rua Coberta','Perto da Rua Coberta (~5 min a pé do Airbnb)'));
+  patch('snowland',m=>det(m,'~3 km do hotel, de carro','~7 km do centro (RS-235, saída para Nova Petrópolis): 10 a 15 min de carro do Airbnb'));
+  patch('criamigos',m=>det(m,'. A família pode usar pelo hotel',''));
+  /* 9) Textos soltos: "no hotel" -> Airbnb; idade do Samuel sem meses */
+  Object.keys(S.acts).forEach(id=>{
+    if(id==='cafe_hotel') return;
+    const b=get(id); if(!b) return; const raw=JSON.stringify(b);
+    if(!/estar no hotel|Samuel \(4 anos e \d+ meses?\)/.test(raw)) return;
+    patch(id,m=>{
+      const fix=t=> typeof t==='string'? t.split('estar no hotel').join('estar no Airbnb').replace(/Samuel \(4 anos e \d+ meses?\)/g,'Samuel (4 anos)') : t;
+      m.hint=fix(m.hint); m.notes=fix(m.notes);
+      (m.details||[]).forEach(d=>{ d.v=fix(d.v); d.k=fix(d.k); });
+      if(m.f) Object.keys(m.f).forEach(k=>{ m.f[k]=fix(m.f[k]); });
+    });
+  });
+  /* 10) Nova atração: Jardim Secreto do Capitão (opção de 07/12, ao lado do Castelinho) */
+  if(!S.acts.jardim_secreto){
+    const sa=window.buildSeed().acts.jardim_secreto; if(sa) upd['acts.jardim_secreto']=sa;
+    upd['plan.p_jardim_secreto_07']={act:'jardim_secreto',day:'2026-12-07',order:35,role:'opc',slot:'tarde',time:'',tag:'Ao lado do Castelinho, na pausa de almoço dele (13h às 14h20)',done:false};
+  }
+  upd['meta.seedV']=10; return upd;
+}
 function maybeMigrate(){
   const v=(S.meta&&S.meta.seedV)||1;
-  if(migrating || v>=9) return;
+  if(migrating || v>=10) return;
   migrating=true;
   let upd = v<2 ? migrateUpd() : {};
   if(v<3) upd = migrateV3(upd);
@@ -1563,8 +1615,9 @@ function maybeMigrate(){
   if(v<6) upd = migrateV6(upd);
   if(v<7) upd = migrateV7(upd);
   if(v<8) upd = migrateV8(upd);
-  upd = migrateV9(upd);
-  commit(normalizeUpd(upd)); toast('Roteiro atualizado (v9). Suas marcações e números foram mantidos.');
+  if(v<9) upd = migrateV9(upd);
+  upd = migrateV10(upd);
+  commit(normalizeUpd(upd)); toast('Roteiro atualizado (v10). Suas marcações e números foram mantidos.');
 }
 
 /* ---------- Boot: Firebase ou local ---------- */
