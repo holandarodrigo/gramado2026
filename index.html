@@ -1024,19 +1024,6 @@ function cardStatus(a,p){
   if(a.buy==='done' || ((a.sched==='date'||a.sched==='time')&&a.schedDone)) return 'ok';
   return 'none';
 }
-/* Card fechado: só alertas, o status mais urgente e a cobertura (para chuva) */
-function closedChipsHTML(a,p){
-  const c=[]; const av=avail(a,p.day);
-  if(av==='closed') c.push('<span class="chip bad">⛔ Fechado neste dia</span>');
-  if(av==='maybe') c.push('<span class="chip maybe">❓ Confirmar funcionamento</span>');
-  if((a.sched==='date'||a.sched==='time')&&a.schedDone&&a.schedDate&&a.schedDate!==p.day) c.push(`<span class="chip bad">⚠ Marcado para ${fmtDM(a.schedDate)}</span>`);
-  const rank={todo:0,rec:1,ok:2,info:3,mute:4};
-  const b=badges(a,p).sort((x,y)=>(rank[x.c]??9)-(rank[y.c]??9));
-  const pend=b.filter(x=>x.c==='todo'||x.c==='rec');
-  (pend.length? pend : b.slice(0,1)).forEach(x=>c.push(`<span class="chip ${x.c}">${esc(x.t)}</span>`));
-  if(a.cover && (a.cat==='atracao'||a.cat==='outro')){ const cv=COVER[a.cover]; c.push(`<span class="chip ${cv[2]}" title="${cv[1]}">${cv[0]}</span>`); }
-  return c.length?`<div class="chips">${c.join('')}</div>`:'';
-}
 function chipsHTML(a,p){
   const c=[];
   if(a.cover && (a.cat==='atracao'||a.cat==='outro')){ const cv=COVER[a.cover]; c.push(`<span class="chip ${cv[2]}">${cv[0]} ${cv[1]}</span>`); }
@@ -1078,8 +1065,8 @@ function cardHTML(pid,p,i,list){
   const sib = p.role!=='fixo' && a.cat==='refeicao' && !p.done && p.slot && list.some(([id,o])=>id!==pid&&o.done&&o.slot===p.slot&&S.acts[o.act].cat==='refeicao'&&o.day===p.day);
   const rainA = UI.rain && !p.done && a.cat==='atracao' && a.cover==='a';
   let h=`<article class="card cat-${a.cat} role-${p.role} st-${cardStatus(a,p)} ${p.done?'done':''} ${sib?'sibdone':''} ${rainA?'rain-a':''}" style="--c:${cat.color}" data-pid="${pid}">
-  <div class="chead">${ico(a.cat)}<span>${p.tag?esc(p.tag):cat.label}</span><span class="grow"></span><span class="pill ${p.role}">${ROLE[p.role]||''}</span></div>
-  <div class="cbody" data-act="toggle" data-pid="${pid}"><div class="main"><h3 class="cname">${esc(a.name)}</h3>${durHTML(a)}${subHTML(a,p)}${closedChipsHTML(a,p)}</div>
+  <div class="chead">${ico(a.cat)}<span>${cat.label}${p.tag?` · ${esc(p.tag)}`:''}</span><span class="grow"></span><span class="pill ${p.role}">${ROLE[p.role]||''}</span>${p.time?`<span class="time">${esc(p.time)}</span>`:''}</div>
+  <div class="cbody" data-act="toggle" data-pid="${pid}"><div class="main"><h3 class="cname">${esc(a.name)}</h3>${durHTML(a)}${subHTML(a,p)}${chipsHTML(a,p)}${spendHTML(a,p)}${a.cat==='voo'?'':codeHTML(a)}</div>
   <div class="side"><button class="chk" data-act="done" data-pid="${pid}" aria-label="${p.done?'Desmarcar':'Concluir'}">✓</button><button class="kebab" data-act="menu" data-pid="${pid}" aria-label="Mais ações">⋮</button>${mapsURL(a)?`<a class="mapb" href="${mapsURL(a)}" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">📍</a>`:''}</div></div>${a.cat==='voo'?`<div class="vstub">${codeHTML(a)}</div>`:''}`;
   if(UI.organize) h+=`<div class="org"><button data-act="up" data-pid="${pid}" ${i===0?'disabled':''}>▲ Subir</button><button data-act="down" data-pid="${pid}" ${i===list.length-1?'disabled':''}>▼ Descer</button></div>`;
   if(open) h+=expandHTML(pid,p,a);
@@ -1110,8 +1097,6 @@ function expandHTML(pid,p,a){
     h+=`<div class="prow"><label>${a.cat==='refeicao'?'Mesa':'Agenda'}</label><div class="seg"><button class="${!a.schedDone?'on r':''}" data-act="setstatus" data-id="${a.id}" data-field="schedDone" data-v="0">Pendente</button><button class="${a.schedDone?'on g':''}" data-act="setstatus" data-id="${a.id}" data-field="schedDone" data-v="1">${a.sched==='time'?'Horário marcado':'Data marcada'}</button></div></div>
     <div class="prow"><label>Data</label><input class="fi" type="date" data-bind="acts.${a.id}.schedDate" value="${esc(a.schedDate)}">${a.sched==='time'?`<input class="fi" type="time" data-bind="acts.${a.id}.schedTime" value="${esc(a.schedTime)}">`:''}</div>`; }
   if(hasBook) h+=`<div class="prow"><label>Valor gasto</label><input class="fi" type="text" inputmode="decimal" placeholder="R$" data-bind="acts.${a.id}.paid" value="${esc(a.paid)}"></div>`;
-  if(a.cat!=='voo') h+=codeHTML(a);
-  if(!hasBook) h+=spendHTML(a,p);
   h+='</div></div>';
   // 6. detalhes e observações
   if(a.details&&a.details.length) h+=`<div class="xsec"><h4>Detalhes</h4><ul class="detlist">${a.details.map(d=>`<li>${d.k?`<b>${esc(d.k)}:</b> `:''}${esc(d.v)}</li>`).join('')}</ul></div>`;
