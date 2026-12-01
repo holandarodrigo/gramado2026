@@ -107,6 +107,24 @@ main{padding:12px 12px 4px;max-width:720px;margin:0 auto}
 .chead .ci{font-size:15px}
 .chead .grow{flex:1}
 .chead .time{font-weight:700;font-variant-numeric:tabular-nums}
+.card.st-todo::before,.card.st-rec::before,.card.st-ok::before,.card.st-bad::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;z-index:3}
+.card.st-todo::before{background:var(--bad)}
+.card.st-rec::before{background:var(--warn)}
+.card.st-ok::before{background:var(--okfill)}
+.card.st-bad::before{background:repeating-linear-gradient(180deg,var(--bad) 0 8px,transparent 8px 12px)}
+.card.done::before{display:none}
+.hero .hrow{display:flex;align-items:flex-start;gap:8px}
+.hero .hrow h2{flex:1}
+.hedit{font-size:15px;padding:4px 6px;border-radius:8px;opacity:.75}
+.md p+*,.md *+p,.md ul+*,.md table+*{margin-top:8px}
+.md ul{margin:4px 0;padding-left:18px}
+.note .md table{width:100%;border-collapse:collapse;font-size:13px}
+.xhint{background:var(--warnbg);border-radius:10px;padding:8px 10px;margin-bottom:10px;color:var(--noteink);font-weight:600}
+.xquick{margin:0 0 10px}
+.xweek summary{list-style:none;cursor:pointer}
+.xweek summary::-webkit-details-marker{display:none}
+.xweek summary h4:after{content:' ＋';color:var(--muted)}
+.xweek[open] summary h4:after{content:' −'}
 .pill{border-radius:20px;padding:2px 9px;font-size:11.5px;font-weight:700}
 .pill.fixo{background:var(--c);color:var(--onc)}
 .pill.sug{border:1.5px solid var(--c);color:color-mix(in srgb,var(--c) 70%,var(--ink));background:transparent}
@@ -737,14 +755,36 @@ const SLOTS=[['cafe','Café da manhã',510],['manha','Manhã',600],['almoco','Al
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const DAYS=[['2026-12-05','Chegada, Vila de Natal e Brilho'],['2026-12-06','Mini Mundo, Parada de Natal e Desfile'],['2026-12-07','Canela: Bondinhos, Space Adventure e Hector'],['2026-12-08','Reino do Chocolate, Zoo e Jardim Secreto'],['2026-12-09','Manhã livre e Snowland'],['2026-12-10','Mundo a Vapor, Olivas e Nativitaten'],['2026-12-11','Volta para casa']].map(([iso,title])=>{const d=new Date(iso+'T12:00:00');return {iso,title,wd:d.getDay(),n:d.getDate()};});
 const DAYNOTE={
- '2026-12-05':'Janela livre a partir de ~12h. A soneca provável da tarde é a única da viagem. Logo depois do check-in (14h), Vila de Natal e Casa do Papai Noel (em 2025 ele recebia das 14h às 18h; conferir 2026). Brilho do Natal às 18h, acesso a partir das 17h, sem entrada depois do início. Rua Coberta depois (~19h), com o Despertar das Luzes às 20h ao lado; a janta vem em seguida.',
- '2026-12-06':'A Corrida e Caminhada do Noel larga às 7h30 na Rua Coberta, então pode haver ruas interditadas pela manhã. Mini Mundo de manhã e café colonial no Bela Vista como almoço tardio: comece por volta de 13h para chegar à Parada de Natal, às 16h, na Av. Borges de Medeiros. Desfile às 20h, portões 18h30. Meta: estar no Airbnb por volta das 22h.',
- '2026-12-07':'Dia de Canela, indo primeiro para lá e voltando em direção a Gramado: Bondinhos cedo (9h30), almoço em Canela e Space Adventure à tarde (2h30 a 3h; o estacionamento de R$ 30 cobre 2h30). Sair de Canela até 16h45 (limite 17h) para a Hector, sessão das 18h: são ~15 min de carro sem trânsito e 25 a 30 min na alta temporada, mais deixar o carro no Airbnb e ir a pé. Espetáculo de ~140 min, termina ~20h20; tolerância até 18h15. Se o dia apertar, o Bondinhos cai primeiro (o ingresso tem data marcada, mas horário livre das 9h às 17h).',
- '2026-12-08':'Reino do Chocolate de manhã (abre às 9h, 45 min a 1h30), Gramado Zoo às 10h30 (~2h, R$ 115 por pessoa a partir de 3 anos; chuva forte pode fechar) e Jardim Secreto do Capitão à tarde (ao ar livre, até as 17h). À noite, opcionais: Caminho de Luzes às 18h30 (só às terças; é uma caminhada e pode não servir a uma criança de 4 anos), Rua Coberta e Despertar das Luzes às 20h. Fondue no Chalezinho por volta das 20h30.',
- '2026-12-09':'Manhã livre. Almoço antes das ~11h30 (ou lanche dentro do parque) e Snowland das 12h às 17h (ingresso com data, reagendar até 48h antes; leve o documento do Samuel). O resto fica livre, com opções prontas. Jantar: Kongo, reservar pelo site (sessões 17h30, 20h, 21h ou 22h).',
- '2026-12-10':'Dia com 3 fixos: Mundo a Vapor na abertura (9h; ingresso vale 1 ano, sem data), Olivas com entrada até 13h (lote de R$ 89), almoço na Trattoria ao chegar e saída até 17h, e Nativitaten, setor Ouro, sem lugar marcado (portões 18h30, show 20h). Passar no Airbnb para trocar de roupa e comer. Gorro, casaco e capa de chuva.',
- '2026-12-11':'Check-out até 11h. Almoço no Vale do Quilombo, confirmado. Sair de Gramado por volta das 14h para o voo das 19:55 em Porto Alegre.'
+ '2026-12-05':'Janela livre a partir de ~12h: almoço no Divino Italy antes do check-in (Plano B: Nonno Mio). A soneca provável da tarde é a única da viagem. Logo depois do check-in (14h), Vila de Natal e Casa do Papai Noel (em 2025 ele recebia das 14h às 18h; conferir 2026). Brilho do Natal às 18h, acesso a partir das 17h, sem entrada depois do início. Rua Coberta depois (~19h), com o Despertar das Luzes às 20h ao lado; a janta vem em seguida (NENI ~20h30; Plano B: Pastasciutta).',
+ '2026-12-06':'A Corrida e Caminhada do Noel larga às 7h30 na Rua Coberta, então pode haver ruas interditadas pela manhã. Café colonial no Bela Vista às 10h (abertura), Mini Mundo em seguida e almoço no Josephina por volta de 13h15 (Plano B: Di Pietro). Parada de Natal às 16h, na Av. Borges de Medeiros, e lanche na Casa da Velha Bruxa antes do Desfile. Desfile às 20h, portões 18h30. Jantar no MLBK por volta de 21h20 (Plano B: Di Pietro; Plano C: Estação do Crepe, no caminho de volta).',
+ '2026-12-07':'Dia de Canela, indo primeiro para lá e voltando em direção a Gramado: Bondinhos cedo (9h30), almoço em Canela (Maison Catedral; Plano B: La Estación) e Space Adventure à tarde (2h30 a 3h; o estacionamento de R$ 30 cobre 2h30). Sair de Canela até 16h45 (limite 17h) para a Hector, sessão das 18h: são ~15 min de carro sem trânsito e 25 a 30 min na alta temporada, mais deixar o carro no Airbnb e ir a pé. Espetáculo de ~140 min, termina ~20h20; tolerância até 18h15. Se o dia apertar, o Bondinhos cai primeiro (o ingresso tem data marcada, mas horário livre das 9h às 17h).',
+ '2026-12-08':'Reino do Chocolate de manhã (abre às 9h, 45 min a 1h30), Gramado Zoo às 10h30 (~2h, R$ 115 por pessoa a partir de 3 anos; chuva forte pode fechar), almoço no El Fuego por volta de 13h (Plano B: Galeto Mamma Mia) e Jardim Secreto do Capitão à tarde (ao ar livre, até as 17h). À noite, Ferrovia Secreta às 19h45 (chegar 15 min antes), no lugar do Caminho de Luzes. Rua Coberta (18h30) e Despertar das Luzes (20h) ficam como opcionais.',
+ '2026-12-09':'Manhã livre, com café da manhã tardio no Airbnb. Snowland das 12h às 17h (ingresso com data, reagendar até 48h antes; leve o documento do Samuel). Jantar de fondue no Chalezinho por volta de 20h30 (Plano B: Catherine).',
+ '2026-12-10':'Dia com 3 fixos: Mundo a Vapor na abertura (9h; ingresso vale 1 ano, sem data), Olivas com entrada até 13h (lote de R$ 89), almoço na Trattoria ao chegar (~12h30) e saída até 17h, e Nativitaten, setor Ouro, sem lugar marcado (portões 18h30, show 20h). Passar no Airbnb para trocar de roupa e jantar cedo antes dos portões (Pinolo; Plano B: Saint Honoré). Gorro, casaco e capa de chuva.',
+ '2026-12-11':'Check-out até 11h. Vale do Quilombo e almoço livre: repetir o restaurante favorito da viagem. Sair de Gramado por volta das 14h para o voo das 19:55 em Porto Alegre.'
 };
+/* Textos editáveis: o padrão fica aqui; o que for editado no app vai para S.meta e tem prioridade. */
+function dayTitle(d){ const o=((S.meta&&S.meta.days)||{})[dayKey(d.iso)]; return (o&&o.title)||d.title; }
+function dayNote(iso){ const o=((S.meta&&S.meta.days)||{})[dayKey(iso)]; return (o&&typeof o.note==='string')? o.note : (DAYNOTE[iso]||''); }
+/* Markdown simples: "## " subtítulo, "- " lista, "a | b" tabela (linha "--- | ---" marca cabeçalho), **negrito** */
+function md(src){
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const L=String(src||'').replace(/\r/g,'').split('\n'); const isLi=t=>/^[-•] /.test(t), isTb=t=>t.includes(' | ');
+  let out='',i=0;
+  while(i<L.length){
+    const l=L[i].trim();
+    if(!l){i++;continue;}
+    if(l.startsWith('## ')){ out+=`<div class="lblg">${inl(l.slice(3))}</div>`; i++; continue; }
+    if(isLi(l)){ let li=''; while(i<L.length&&isLi(L[i].trim())){ li+=`<li>${inl(L[i].trim().slice(2))}</li>`; i++; } out+=`<ul>${li}</ul>`; continue; }
+    if(isTb(l)){ let rows=[]; while(i<L.length&&isTb(L[i])){ rows.push(L[i].trim()); i++; }
+      let head=null; if(rows.length>1&&/^-{3,}(\s*\|\s*-{3,})*$/.test(rows[1])){ head=rows[0]; rows=rows.slice(2); }
+      const cells=r=>r.split(' | ');
+      out+='<table>'+(head?'<tr>'+cells(head).map(c=>`<th>${inl(c)}</th>`).join('')+'</tr>':'')+rows.map(r=>'<tr>'+cells(r).map(c=>`<td>${inl(c)}</td>`).join('')+'</tr>').join('')+'</table>'; continue; }
+    const p=[]; while(i<L.length&&L[i].trim()&&!L[i].trim().startsWith('## ')&&!isLi(L[i].trim())&&!isTb(L[i])){ p.push(inl(L[i].trim())); i++; }
+    out+=`<p>${p.join('<br>')}</p>`;
+  }
+  return `<div class="md">${out}</div>`;
+}
 const wdOf = iso => new Date(iso+'T12:00:00').getDay();
 const fmtDM = iso => iso? iso.slice(8)+'/'+iso.slice(5,7) : '';
 const dayShort = iso => { const d=DAYS.find(x=>x.iso===iso); return d? WD[d.wd]+' '+d.n : fmtDM(iso); };
@@ -933,11 +973,11 @@ function diasView(){
   const opcDone=list.filter(([,p])=>p.role!=='fixo'&&p.done).length;
   const pendN=list.filter(([,p])=>p.role!=='opc'&&!p.done&&pendInfo(S.acts[p.act]).any).length;
   const pct=fx.length? Math.round(fd/fx.length*100):0;
-  let h=nextHTML(d.iso,list)+`<section class="hero"><h2>${WD[d.wd]} ${d.n} de dezembro · ${esc(d.title)}</h2>
+  let h=nextHTML(d.iso,list)+`<section class="hero"><div class="hrow"><h2>${WD[d.wd]} ${d.n} de dezembro · ${esc(dayTitle(d))}</h2><button class="hedit" data-act="editday" data-day="${d.iso}" aria-label="Editar título e nota do dia">✏️</button></div>
    ${fx.length?`<div class="segbar" aria-hidden="true">${fx.map(([,p])=>`<i class="${p.done?'on':''}" style="--c:${(CAT[S.acts[p.act].cat]||CAT.outro).color}"></i>`).join('')}</div>`:''}
    <div class="prog">${fd} de ${fx.length} fixos concluídos${opcDone?` · ${opcDone} opcional(is) feito(s)`:''}${pendN?` · <b style="color:var(--warn)">${pendN} com compra ou reserva pendente</b>`:''}</div>
    ${dayExpHTML(d.iso)}
-   ${DAYNOTE[d.iso]?`<div class="note">${esc(DAYNOTE[d.iso])}</div>`:''}</section>
+   ${dayNote(d.iso)?`<div class="note">${md(dayNote(d.iso))}</div>`:''}</section>
    <div class="tools"><button class="tbtn ${UI.rain?'on':''}" data-act="rain">☔ Modo chuva</button><button class="tbtn ${UI.organize?'on':''}" data-act="organize">⇅ Organizar</button><button class="tbtn" data-act="search">🔍 Buscar</button><button class="tbtn gold" data-act="openadd">＋ Adicionar</button></div>`;
   if(UI.organize) h+=`<div class="tools"><button class="tbtn" data-act="sortbytime">Ordenar por horário</button></div>`;
   if(UI.rain) h+=rainPanel(d.iso);
@@ -975,6 +1015,15 @@ function durHTML(a){
   if(!a.dur||['refeicao','voo','hotel','carro'].includes(a.cat)) return '';
   return `<div class="dur"><span aria-hidden="true">⏱</span><span class="dl">${EVT_DUR.has(a.id)?'Duração':'Visita'}</span><b>${esc(a.dur)}</b>${a.durEst?'<i>estimativa</i>':''}</div>`;
 }
+function cardStatus(a,p){
+  const av=avail(a,p.day);
+  if(av==='closed' || ((a.sched==='date'||a.sched==='time')&&a.schedDone&&a.schedDate&&a.schedDate!==p.day)) return 'bad';
+  if(p.role==='opc' || p.done) return 'none';
+  const pi=pendInfo(a);
+  if(pi.any) return a.req==='rec'?'rec':'todo';
+  if(a.buy==='done' || ((a.sched==='date'||a.sched==='time')&&a.schedDone)) return 'ok';
+  return 'none';
+}
 function chipsHTML(a,p){
   const c=[];
   if(a.cover && (a.cat==='atracao'||a.cat==='outro')){ const cv=COVER[a.cover]; c.push(`<span class="chip ${cv[2]}">${cv[0]} ${cv[1]}</span>`); }
@@ -991,7 +1040,7 @@ function subHTML(a,p){
   if(a.cat==='voo') return `<div class="route"><div><b>${esc(f.from||'?')}</b><span>${esc(f.dep||'')}</span></div><div class="ln">${esc(f.dur||'')}</div><div style="text-align:right"><b>${esc(f.to||'?')}</b><span>${esc(f.arr||'')}</span></div></div>`;
   let parts=[];
   if(a.cat==='carro'){ const ret=(p.tag||'').startsWith('Dev'); parts=[[f.company||'Locadora a definir',f.model||''].filter(Boolean).join(' · '), (ret?f.dropoff:f.pickup)||(ret?'Local de devolução a definir':'Local de retirada a definir')]; }
-  else if(a.cat==='hotel'){ const out=(p.tag||'').startsWith('Check-out'); parts=['4★ · '+(out?'Check-out '+(f.checkout||''):'Check-in '+(f.checkin||'')),'Centro de Gramado']; }
+  else if(a.cat==='hotel'){ const out=(p.tag||'').startsWith('Check-out'); parts=[(out?'Check-out '+(f.checkout||''):'Check-in '+(f.checkin||'')), f.room||'']; }
   else if(a.cat==='refeicao') parts=[f.cuisine, [f.rating?'★ '+f.rating:'',f.priceRange].filter(Boolean).join(' · '), f.hours];
   else parts=[f.hours, f.sector?'Setor: '+f.sector:''];
   parts=parts.filter(Boolean);
@@ -1015,7 +1064,7 @@ function cardHTML(pid,p,i,list){
   const a=S.acts[p.act]; const cat=CAT[a.cat]||CAT.outro; const open=UI.open.has(pid);
   const sib = p.role!=='fixo' && a.cat==='refeicao' && !p.done && p.slot && list.some(([id,o])=>id!==pid&&o.done&&o.slot===p.slot&&S.acts[o.act].cat==='refeicao'&&o.day===p.day);
   const rainA = UI.rain && !p.done && a.cat==='atracao' && a.cover==='a';
-  let h=`<article class="card cat-${a.cat} role-${p.role} ${p.done?'done':''} ${sib?'sibdone':''} ${rainA?'rain-a':''}" style="--c:${cat.color}" data-pid="${pid}">
+  let h=`<article class="card cat-${a.cat} role-${p.role} st-${cardStatus(a,p)} ${p.done?'done':''} ${sib?'sibdone':''} ${rainA?'rain-a':''}" style="--c:${cat.color}" data-pid="${pid}">
   <div class="chead">${ico(a.cat)}<span>${cat.label}${p.tag?` · ${esc(p.tag)}`:''}</span><span class="grow"></span><span class="pill ${p.role}">${ROLE[p.role]||''}</span>${p.time?`<span class="time">${esc(p.time)}</span>`:''}</div>
   <div class="cbody" data-act="toggle" data-pid="${pid}"><div class="main"><h3 class="cname">${esc(a.name)}</h3>${durHTML(a)}${subHTML(a,p)}${chipsHTML(a,p)}${spendHTML(a,p)}${a.cat==='voo'?'':codeHTML(a)}</div>
   <div class="side"><button class="chk" data-act="done" data-pid="${pid}" aria-label="${p.done?'Desmarcar':'Concluir'}">✓</button><button class="kebab" data-act="menu" data-pid="${pid}" aria-label="Mais ações">⋮</button>${mapsURL(a)?`<a class="mapb" href="${mapsURL(a)}" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">📍</a>`:''}</div></div>${a.cat==='voo'?`<div class="vstub">${codeHTML(a)}</div>`:''}`;
@@ -1025,17 +1074,23 @@ function cardHTML(pid,p,i,list){
 }
 function expandHTML(pid,p,a){
   const f=a.f||{}; let h='<div class="xbody">';
-  const skip=a.cat==='voo'?[]:[];
+  const mu=mapsURL(a);
+  // 1. o que fazer
+  if(a.hint) h+=`<div class="note xhint">${esc(a.hint)}</div>`;
+  // 2. ações rápidas
+  const tel=String(f.phone||'').replace(/[^\d+]/g,'');
+  const qa=[mu?`<a class="btn" target="_blank" rel="noopener" href="${mu}">📍 Maps</a>`:'', tel?`<a class="btn" href="tel:${tel}">📞 Ligar</a>`:'', a.code?`<button class="btn" data-act="copycode" data-id="${a.id}">📋 Copiar código</button>`:''].filter(Boolean).join('');
+  if(qa) h+=`<div class="btns xquick">${qa}</div>`;
+  // 3. custo (o status já aparece no card e no painel de reserva)
+  if(a.cost && a.cat==='atracao') h+=`<div class="chips" style="margin:0 0 6px">${a.cost==='free'?'<span class="chip free">🆓 Grátis</span>':'<span class="chip paid">💰 Pago</span>'}</div>`;
+  // 4. informações
   const rows=(FIELDS[a.cat]||[]).filter(([k])=>f[k]).map(([k,l])=>`<div class="xrow"><dt>${l}</dt><dd>${esc(f[k])}</dd></div>`).join('');
-  if(rows) h+=`<dl class="xgrid" style="margin:0 0 10px">${rows}</dl>`;
-  if(a.hint) h+=`<div class="note" style="background:var(--warnbg);border-radius:10px;padding:8px 10px;margin-bottom:10px;color:var(--noteink)">${esc(a.hint)}</div>`;
-  if(a.details&&a.details.length) h+=`<div class="xsec"><h4>Detalhes</h4><ul class="detlist">${a.details.map(d=>`<li>${d.k?`<b>${esc(d.k)}:</b> `:''}${esc(d.v)}</li>`).join('')}</ul></div>`;
-  if(a.notes) h+=`<div class="xsec"><h4>Observações</h4><div class="notes">${esc(a.notes)}</div></div>`;
-  // reservas
+  if(rows) h+=`<dl class="xgrid" style="margin:10px 0">${rows}</dl>`;
+  // 5. compra e reserva (com código e gasto)
   const hasBook=a.buy!=='na'||a.sched!=='none';
   h+='<div class="xsec"><h4>Compra e reserva</h4><div class="panel">';
   if(!hasBook) h+='<div class="help" style="margin:0">Não exige compra antecipada nem agendamento. Se mudar, ative em Editar.</div>';
-  if(a.buy!=='na'){ const [t,d]=buyWords(a.cat);
+  if(a.buy!=='na'){
     h+=`<div class="prow"><label>${a.cat==='voo'||a.cat==='atracao'?'Compra':'Reserva'}</label><div class="seg"><button class="${a.buy==='todo'?'on r':''}" data-act="setstatus" data-id="${a.id}" data-field="buy" data-v="todo">${buySeg(a.cat)[0]}</button><button class="${a.buy==='done'?'on g':''}" data-act="setstatus" data-id="${a.id}" data-field="buy" data-v="done">${buySeg(a.cat)[1]}</button></div></div>`; }
   if(a.sched==='open') h+='<div class="prow"><label>Agenda</label><span>Sem data: vale quando quiser (ver detalhes sobre validade).</span></div>';
   if(a.sched==='date'||a.sched==='time'){
@@ -1043,13 +1098,15 @@ function expandHTML(pid,p,a){
     <div class="prow"><label>Data</label><input class="fi" type="date" data-bind="acts.${a.id}.schedDate" value="${esc(a.schedDate)}">${a.sched==='time'?`<input class="fi" type="time" data-bind="acts.${a.id}.schedTime" value="${esc(a.schedTime)}">`:''}</div>`; }
   if(hasBook) h+=`<div class="prow"><label>Valor gasto</label><input class="fi" type="text" inputmode="decimal" placeholder="R$" data-bind="acts.${a.id}.paid" value="${esc(a.paid)}"></div>`;
   h+='</div></div>';
-  // semana
+  // 6. detalhes e observações
+  if(a.details&&a.details.length) h+=`<div class="xsec"><h4>Detalhes</h4><ul class="detlist">${a.details.map(d=>`<li>${d.k?`<b>${esc(d.k)}:</b> `:''}${esc(d.v)}</li>`).join('')}</ul></div>`;
+  if(a.notes) h+=`<div class="xsec"><h4>Observações</h4><div class="notes">${esc(a.notes)}</div></div>`;
+  // 7. funcionamento na semana (recolhido)
   if(['atracao','refeicao'].includes(a.cat)){
     const known=(a.openWd&&a.openWd.length)||(a.openDates&&a.openDates.length)||(a.warnWd&&a.warnWd.length);
-    h+=`<div class="xsec"><h4>Funcionamento nos dias da viagem</h4><div class="wk">${DAYS.map(d=>{const v=avail(a,d.iso);return `<span class="${v==='unk'?'':v} ${d.iso===p.day?'cur':''}"><b>${d.n}</b>${WD[d.wd]}</span>`}).join('')}</div><div class="help">${known?'Verde abre · amarelo confirmar · vermelho fechado.':'Sem restrição de dias conhecida (use Editar para registrar).'}</div></div>`;
+    h+=`<details class="xsec xweek"><summary><h4>Funcionamento nos dias da viagem</h4></summary><div class="wk">${DAYS.map(d=>{const v=avail(a,d.iso);return `<span class="${v==='unk'?'':v} ${d.iso===p.day?'cur':''}"><b>${d.n}</b>${WD[d.wd]}</span>`}).join('')}</div><div class="help">${known?'Verde abre · amarelo confirmar · vermelho fechado.':'Sem restrição de dias conhecida (use Editar para registrar).'}</div></details>`;
   }
-  const mu=mapsURL(a);
-  h+=`<div class="btns"><button class="btn" data-act="edit" data-pid="${pid}">✏️ Editar</button><button class="btn" data-act="move" data-pid="${pid}">📅 Mover de dia</button>${mu?`<a class="btn" target="_blank" rel="noopener" href="${mu}">📍 Google Maps</a>`:''}</div></div>`;
+  h+=`<div class="btns"><button class="btn" data-act="edit" data-pid="${pid}">✏️ Editar</button><button class="btn" data-act="move" data-pid="${pid}">📅 Mover de dia</button></div></div>`;
   return h;
 }
 
@@ -1080,7 +1137,7 @@ function pendCard(x){
 function pendView(){
   const L=pendList(); const need=L.filter(x=>x.any); const done=L.filter(x=>x.done);
   const ess=need.filter(x=>x.ess&&x.a.req!=='rec'); const essRec=need.filter(x=>x.ess&&x.a.req==='rec'); const opt=need.filter(x=>!x.ess);
-  const conf=Object.keys(CONFIRM).filter(id=>!(S.meta.checks||{})[id]).length;
+  const conf=confirmItems().filter(x=>!(S.meta.checks||{})[x.id]).length;
   let h=`<div class="kpis"><div class="kpi red"><b>${ess.length}</b><span>essenciais a resolver</span></div><div class="kpi"><b>${essRec.length+opt.length}</b><span>recomendados e opcionais</span></div><div class="kpi grn"><b>${done.length}</b><span>resolvidos</span></div></div>
   <button class="mi" data-act="tab" data-v="info" style="border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:6px 0"><span>❓</span><span><b>${conf} itens para confirmar</b><small>Hotel, voo, regras do Samuel e horários. Veja na aba Info.</small></span></button>`;
   h+=`<h2 class="sec">Essenciais <small>a comprar ou reservar</small></h2>`+(ess.length?ess.map(pendCard).join(''):'<div class="empty">Tudo essencial resolvido. 🎉</div>');
@@ -1091,38 +1148,157 @@ function pendView(){
 }
 
 /* ----- Info ----- */
-const CONFIRM={
-  t2:['Restaurantes','Hector (segunda 7): comprar a sessão das 18h do Espetáculo, informar o Samuel como não pagante e conferir a confirmação da casa.'],
-  c1:['Restaurantes','Chalezinho (terça 8): confirmar a regra de reserva e se o Samuel (4) não paga o rodízio, como na rede.'],
-  h7:['Hospedagem','Pedir ao anfitrião, pelo app do Airbnb, o check-in antecipado ou a guarda de bagagem no sábado (chegada em Gramado ~11h às 12h).'],
-  k1:['Restaurantes','Kongo (quarta 9): reservar a sessão pelo site oficial e informar o Samuel (0 a 4 anos não pagam).'],
-  b1:['Atrações','Bondinhos (segunda 7): comprar online escolhendo o dia 7 no calendário. Se o dia apertar, o horário é livre (9h às 17h), então dá para ir mais tarde no mesmo dia; trocar de dia exige remarcar.'],
-  o1:['Atrações','Olivas (quinta 10): comprar o ingresso com entrada até 13h (R$ 89) e conferir a regra do horário.']
-};
+const CONFIRM_DEFAULT=[
+  {id:'t2',g:'Restaurantes',t:'Hector (segunda 7): comprar a sessão das 18h do Espetáculo, informar o Samuel como não pagante e conferir a confirmação da casa.'},
+  {id:'c1',g:'Restaurantes',t:'Chalezinho (quarta 9): confirmar a regra de reserva e se o Samuel (4) não paga o rodízio, como na rede.'},
+  {id:'f1',g:'Restaurantes',t:'Ferrovia Secreta (terça 8): comprar a sessão das 19h45 pelo site e informar o Samuel.'},
+  {id:'h7',g:'Hospedagem',t:'Pedir ao anfitrião, pelo app do Airbnb, o check-in antecipado ou a guarda de bagagem no sábado (chegada em Gramado ~11h às 12h).'},
+  {id:'b1',g:'Atrações',t:'Bondinhos (segunda 7): comprar online escolhendo o dia 7 no calendário. Se o dia apertar, o horário é livre (9h às 17h), então dá para ir mais tarde no mesmo dia; trocar de dia exige remarcar.'},
+  {id:'o1',g:'Atrações',t:'Olivas (quinta 10): comprar o ingresso com entrada até 13h (R$ 89) e conferir a regra do horário.'}
+];
+function confirmItems(){ const c=S.meta&&S.meta.confirm; return Array.isArray(c)? c : CONFIRM_DEFAULT; }
 function acc(id,title,html){ const o=UI.infoOpen[id]; return `<section class="acc"><button data-act="infoacc" data-v="${id}"><span>${title}</span><span>${o?'−':'＋'}</span></button>${o?`<div class="ab">${html}</div>`:''}</section>`; }
+const INFO_DEFAULT=[
+ {id:'resumo',t:'🧭 Resumo da viagem',b:`- **Quem:** 2 adultos e Samuel (4 anos).
+- **Quando:** sáb 5 a sex 11/12/2026 (6 diárias).
+- **Estilo:** Natal Luz, prioridade em custo (opcionais sem teto fixo se valer a pena), carro alugado, cerca de 2 atrações por dia.
+- **Voos:** LATAM, sem escalas. Ida sáb 5, SDU 06:30 → POA 08:30. Volta sex 11, POA 19:55 → SDU 21:50. R$ 1.321 por pessoa (ida e volta).
+- **Hospedagem:** Airbnb Storia, Centro de Gramado (reservado; cancelamento grátis até 30/11).
+- **Restaurantes:** cada refeição tem um Plano A (Fixo) e um Plano B (Opção); domingo à noite tem Plano C. Almoço de sexta livre, para repetir o favorito.
+- **Legenda de papéis:** Fixo é o que entra no dia; Sugestão é a principal de um grupo de escolha; Opção serve para a folga (até 1) ou o dia apertado (até 2).`},
+ {id:'samuel',t:'👶 Samuel: sono e regras de ingresso',b:`**Sono:** não faz mais soneca fixa; só tira se acordar antes das 8h. Dorme entre 22h e 23h, acorda entre 8h e 9h e precisa de ~10h de sono. As manhãs começam por volta de 9h30. Nos dias de espetáculo, a meta é estar no Airbnb por volta das 22h.
+
+**Leve o documento dele** (certidão ou RG): Snowland, Acquamotion, Mundo a Vapor, Reino do Chocolate, Desfile e Nativitaten pedem comprovação de idade.
+
+Atração | Paga?
+--- | ---
+Desfile, Nativitaten e Brilho do Natal | Até 4 anos não paga se ficar no colo, sem assento, com documento (regra oficial). A idade conta na data do show. A meia começa aos 5.
+Hector | Não paga o rodízio (até 4 anos), mas informe a criança na compra dos adultos.
+Ferrovia Secreta | Informar o Samuel na compra; regra de criança a confirmar.
+Gramado Zoo | Ingresso único de R$ 115; só menores de 3 anos não pagam, então o Samuel paga.
+Chalezinho | Na rede, até 5 anos não pagam o rodízio. Confirmar em Gramado.
+Snowland | Paga infantil (4 a 17 anos). Só até 3a11m é grátis.
+Acquamotion | Paga infantil (4 a 11 anos).
+Mundo a Vapor | Até 4 anos não paga, com documento (informação de 15/11/2026). Confirmar se vale até 4a11m; senão, paga meia.
+Bondinhos | Paga R$ 65 (4 a 9 anos).
+Vila da Mônica | Paga (3 a 14 anos).
+Reino do Chocolate | Não paga (até 4a11m), com documento.
+Space Adventure | Paga infantil/meia (valor a confirmar); até 2 anos é grátis.
+Olivas | Não paga (0 a 11 anos).
+Jardim Secreto do Capitão | Não paga (até 5 anos); 6 a 12 anos R$ 35.`},
+ {id:'alertas',t:'🚨 Alertas de agendamento',b:`## 🔴 Comprar ou reservar com antecedência
+**Grande Desfile** · dom 6, 20h | Ingresso por data. Portões 18h30.
+**Nativitaten** · qui 10, 20h | Setor Ouro, sem lugar marcado: chegar 18h30.
+**O Brilho do Natal** · sáb 5, 18h | Plateia Central, fila L, assentos 13 e 14 (comprado); não entra após o início.
+**Hector** · seg 7, 18h | Modalidade Espetáculo (mesa e horário). Informar o Samuel como não pagante na compra. Chegar até 18h15.
+**Ferrovia Secreta** · ter 8, 19h45 | Compra antecipada pelo site; informar o Samuel. Chegar 15 min antes.
+**Snowland** · qua 9 | Data marcada; esgota; reagendar só até 48h antes.
+**Gramado Zoo** · ter 8 | Ingresso por data, online (mínimo 1h antes).
+**Café colonial (Bela Vista)** · dom 6, 10h | Reserva antecipada pelo site.
+**Divino Italy** · sáb 5, almoço | Reserva recomendável. Plano B: Nonno Mio.
+**NENI** · sáb 5, ~20h30 | Regra de reserva a confirmar. Plano B: Pastasciutta (só reserva acima de 12 pessoas).
+**Josephina** · dom 6, ~13h15 | Reservar.
+**MLBK** · dom 6, ~21h20 | Reservar avisando que o Desfile termina ~21h.
+**El Fuego** · ter 8, ~13h | Reservar.
+**Chalezinho** · qua 9, ~20h30 | Reservar. Plano B: Catherine.
+## 🟡 Online recomendado, não obrigatório
+Bondinhos (data marcada, horário livre), Mundo a Vapor (ingresso do site vale 1 ano, sem data), Olivas (visitantes limitados por dia; lote com entrada até 13h), Mini Mundo, Space Adventure e Jardim Secreto do Capitão (online R$ 89,90; bilheteria R$ 199).
+## 🟡 Plano de chuva exige ingresso com data
+Acquamotion e Vila da Mônica vendem por data (reagendamento da Vila da Mônica até 48h antes). Duas saídas: comprar para o dia previsto e reagendar, ou comprar na véspera com a previsão do tempo.
+## 🟢 Sem agendamento
+Rua Coberta, Parada de Natal, Vila de Natal, Casa do Papai Noel (Gramado), Caminho de Luzes, Despertar das Luzes, Vale do Quilombo e Reino do Chocolate.`},
+ {id:'chuva',t:'☔ Reserva de chuva',b:`- **Vila da Mônica:** 3 a 5 horas.
+- **Acquamotion:** 3 a 4 horas.
+- **Já cobertos e fixos:** Reino do Chocolate (terça 8), Space Adventure (segunda 7), Snowland (quarta 9) e Mundo a Vapor (quinta 10, salas fechadas).
+- **Ao ar livre, os primeiros a cair com chuva:** Jardim Secreto (terça 8), Zoo, Olivas e Parada de Natal.
+- O Desfile é coberto. O Nativitaten é ao ar livre: leve capa de chuva.
+- Mundo Lugano (parque indoor no centro) fica em Desativadas, na aba Mais, como opção de chuva.
+
+Use o botão **Modo chuva** dentro de cada dia.`},
+ {id:'decisoes',t:'✅ Decisões já tomadas',b:`- Espetáculos pagos: Brilho do Natal (sáb 5, 18h, Plateia Central), Desfile (dom 6) e Nativitaten (qui 10, setor Ouro).
+- Hector: segunda 7, sessão das 18h do Espetáculo. Samuel no colo nos espetáculos (não paga).
+- Restaurantes (lista de 01/12/2026): Plano A e Plano B em cada refeição. Bela Vista só no domingo, às 10h. Ferrovia Secreta na terça 8, no lugar do Caminho de Luzes. Chalezinho (fondue) na quarta 9, com o Catherine de Plano B. Kongo fora. Quarta: café da manhã tardio no Airbnb. Sexta: almoço livre.
+- Canela concentrada na segunda 7 (Bondinhos e Space Adventure), indo primeiro para Canela e voltando em direção a Gramado. O Mundo a Vapor está na quinta 10 e, em dezembro, abre também às quartas.
+- Parada de Natal fixa no domingo 6, às 16h. Vila de Natal no sábado 5, logo após o check-in. Rua Coberta e Despertar das Luzes ficam fixos no sábado e voltam como opcionais na terça 8 (repetição aceita).
+- Terça 8: Reino do Chocolate (no lugar da Fábrica Mágica da Florybal), Zoo e Jardim Secreto do Capitão (no lugar do Castelinho Caracol; só o Jardim, sem o combo). Quinta 10: Olivas com entrada até 13h e almoço na Trattoria.
+- Cada atração aparece uma só vez; opcionais e itens da reserva voltam por Adicionar ou pelo Modo chuva. Se a segunda apertar, o Bondinhos é o primeiro a cair (voucher de 90 dias, sem data).
+- Desativadas (aba Mais): Castelinho Caracol, Super Carros (pouco valor para 4 anos e caro), Fábrica Mágica da Florybal, Centro de Canela e Catedral de Pedra, Prawer, Parque do Caracol, Alpen Park, show de luzes da Catedral, Casa do Papai Noel de Canela (decadente), Vale dos Dinossauros (já visitaram algo parecido), Natal Luz in Concert, Pedalinho, Mundo Criamigos e os restaurantes fora da lista de 01/12/2026. Excluídos: Big Land e Descida do Papai Noel.`},
+ {id:'custos',t:'💰 Estimativa dos ingressos fixos',b:`Ordem de grandeza para 2 adultos + Samuel, sem opcionais, refeições e estacionamento. Espetáculos já comprados, com o setor escolhido e taxa de ~12%.
+
+Grande Desfile (arquibancada, Samuel no colo) | R$ 940,80 (comprado)
+Nativitaten (Ouro, Samuel no colo) | R$ 940,80 (comprado)
+O Brilho do Natal (Plateia Central, Samuel no colo) | R$ 672 (comprado)
+Snowland | ~R$ 530 a 600
+Space Adventure (Samuel pelo infantil, R$ 65) | ~R$ 325
+Bondinhos | ~R$ 325
+Mundo a Vapor (Samuel isento) | ~R$ 300
+Gramado Zoo (3 ingressos de R$ 115) | ~R$ 345
+Mini Mundo (2025) | ~R$ 255
+Olivas (2 × R$ 89, entrada até 13h) | R$ 178
+Jardim Secreto (2 × R$ 89,90) | ~R$ 180
+Reino do Chocolate (2 × R$ 39,90) | ~R$ 80
+Café colonial (2025) | ~R$ 230 a 260
+**Total aproximado** | **~R$ 5.300 a 5.500**
+
+Os três espetáculos (já comprados) somam R$ 2.553,60, cerca de 46% a 48% do total. Fora da conta: passagens (R$ 4.299,05, pagas), hospedagem (R$ 3.137,55, paga), carro (R$ 1.111,13, a pagar na retirada), Hector, demais refeições e estacionamentos.`},
+ {id:'atencao',t:'🔎 Revisão: conflitos e pontos de atenção',b:`- **Quarta 9:** manhã livre, com café da manhã tardio no Airbnb, e Snowland das 12h às 17h. Funciona todos os dias em dezembro. Jantar no Chalezinho por volta de 20h30 (Plano B: Catherine).
+- **Quinta 10 é dia de 3 fixos:** Mundo a Vapor às 9h, Olivas com entrada até 13h (almoço na Trattoria ao chegar, ~12h30, saída até 17h) e Nativitaten à noite (portões 18h30, termina ~21h15). Entre o Olivas e o show: trocar de roupa no Airbnb e jantar cedo (Pinolo ou Saint Honoré, que fecham às 19h).
+- **Segunda 7:** Bondinhos às 9h30, almoço em Canela e Space Adventure à tarde (o estacionamento de R$ 30 cobre 2h30). Hector às 18h exige sair de Canela até 16h45 (limite 17h). Se apertar, o Bondinhos cai primeiro.
+- **Terça 8:** Zoo e Jardim Secreto ao ar livre; chuva forte pode fechar o Zoo. À noite, Ferrovia Secreta às 19h45 (chegar 15 min antes); Rua Coberta e Despertar das Luzes ficam como opcionais.
+- **Domingo 6:** Bela Vista às 10h (abertura), Mini Mundo em seguida e almoço no Josephina por volta de 13h15, antes da Parada de Natal às 16h. Duas notícias citam a Parada às 15h: confirmar o horário. O jantar no MLBK é depois do Desfile (~21h20).
+- **Estacionamento:** o Airbnb tem garagem coberta privativa, 1 vaga, gratuita. Passar a placa do carro ao anfitrião e ao condomínio (por volta de 3/12).
+- **Sábado 5:** o palco da Rua Coberta (18h30) já terá começado quando o Brilho acabar (~18h50).
+- **Opcionais:** marcar uma opção como feita esconde as cópias dela nos outros dias (exceto hotel e carro).`},
+ {id:'confirmar',t:'❓ A confirmar (lista compartilhada)',b:'',kind:'confirm'},
+ {id:'fontes',t:'📚 Fontes',b:`Compilado dos arquivos do projeto: roteiro v4, roteiro gastronômico, dados da reserva do Airbnb e da passagem. Consultas de 09/11/2026 (Tripadvisor, guias, páginas oficiais e de reserva). Restaurantes: lista de 01/12/2026, verificada online na mesma data. Notas e preços mudam: confira antes de comprar ou reservar. Dado de 2025 está sinalizado nos textos.`}
+];
+function infoSections(all){
+  const ov=(S.meta&&S.meta.info)||{};
+  const L=INFO_DEFAULT.map((d,i)=>{ const o=ov[d.id]||{}; return {id:d.id,t:o.t!=null?o.t:d.t,b:o.b!=null?o.b:d.b,o:o.o!=null?o.o:i*10,kind:d.kind||'',hid:!!o.hid,def:true,edited:o.t!=null||o.b!=null}; });
+  Object.entries(ov).forEach(([id,o])=>{ if(!INFO_DEFAULT.some(d=>d.id===id)&&o&&!o.del) L.push({id,t:o.t||'Nova seção',b:o.b||'',o:o.o!=null?o.o:999,kind:'',hid:!!o.hid,def:false}); });
+  L.sort((a,b)=>a.o-b.o);
+  return all? L : L.filter(x=>!x.hid);
+}
 function infoView(){
   const checks=S.meta.checks||{};
-  const groups={}; Object.entries(CONFIRM).forEach(([id,[g,t]])=>{(groups[g]=groups[g]||[]).push([id,t]);});
-  const confHTML=Object.entries(groups).map(([g,items])=>`<div class="lblg">${g}</div>`+items.map(([id,t])=>`<label class="chkrow ${checks[id]?'is-on':''}"><input type="checkbox" data-bind="meta.checks.${id}" ${checks[id]?'checked':''}><span>${esc(t)}</span></label>`).join('')).join('');
-  const rows=(arr)=>arr.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  const groups={}; confirmItems().forEach(x=>{(groups[x.g]=groups[x.g]||[]).push([x.id,x.t]);});
+  const confHTML=Object.entries(groups).map(([g,items])=>`<div class="lblg">${esc(g)}</div>`+items.map(([id,t])=>`<label class="chkrow ${checks[id]?'is-on':''}"><input type="checkbox" data-bind="meta.checks.${id}" ${checks[id]?'checked':''}><span>${esc(t)}</span></label>`).join('')).join('');
   const TT=tripExpense();
   let h='<h2 class="sec">Informações gerais</h2>';
   h+='<div id="despesas">'+acc('despesas','💳 Despesas realizadas · '+fmtBRL(TT.total),despesasHTML())+'</div>';
-  h+=acc('resumo','🧭 Resumo da viagem',`<ul><li><b>Quem:</b> 2 adultos e Samuel (4 anos).</li><li><b>Quando:</b> sáb 5 a sex 11/12/2026 (6 diárias).</li><li><b>Estilo:</b> Natal Luz, prioridade em custo (opcionais sem teto fixo se valer a pena), carro alugado, cerca de 2 atrações por dia.</li><li><b>Voos:</b> LATAM, sem escalas. Ida sáb 5, SDU 06:30 → POA 08:30. Volta sex 11, POA 19:55 → SDU 21:50. R$ 1.321 por pessoa (ida e volta).</li><li><b>Hospedagem:</b> Airbnb Storia, Centro de Gramado (reservado; cancelamento grátis até 30/11).</li><li><b>Legenda de papéis:</b> Fixo é o que entra no dia; Sugestão é a principal de um grupo de escolha; Opção serve para a folga (até 1) ou o dia apertado (até 2).</li></ul>`);
-  h+=acc('samuel','👶 Samuel: sono e regras de ingresso',`<p><b>Sono:</b> não faz mais soneca fixa; só tira se acordar antes das 8h. Dorme entre 22h e 23h, acorda entre 8h e 9h e precisa de ~10h de sono. As manhãs começam por volta de 9h30. Nos dias de espetáculo, a meta é estar no Airbnb por volta das 22h.</p>
-  <p style="margin-top:8px"><b>Leve o documento dele</b> (certidão ou RG): Snowland, Acquamotion, Mundo a Vapor, Reino do Chocolate, Desfile e Nativitaten pedem comprovação de idade.</p>
-  <table><tr><th>Atração</th><th>Paga?</th></tr>${rows([['Desfile, Nativitaten e Brilho do Natal','Até 4 anos não paga se ficar no colo, sem assento, com documento (regra oficial). A idade conta na data do show. A meia começa aos 5.'],['Hector','Não paga o rodízio (até 4 anos), mas informe a criança na compra dos adultos.'],['Gramado Zoo','Ingresso único de R$ 115; só menores de 3 anos não pagam, então o Samuel paga.'],['Chalezinho','Na rede, até 5 anos não pagam o rodízio. Confirmar em Gramado.'],['Snowland','Paga infantil (4 a 17 anos). Só até 3a11m é grátis.'],['Acquamotion','Paga infantil (4 a 11 anos).'],['Mundo a Vapor','Até 4 anos não paga, com documento (informação de 15/11/2026). Confirmar se vale até 4a11m; senão, paga meia.'],['Bondinhos','Paga R$ 65 (4 a 9 anos).'],['Vila da Mônica','Paga (3 a 14 anos).'],['Reino do Chocolate','Não paga (até 4a11m), com documento.'],['Space Adventure','Paga infantil/meia (valor a confirmar); até 2 anos é grátis.'],['Olivas','Não paga (0 a 11 anos).'],['Jardim Secreto do Capitão','Não paga (até 5 anos); 6 a 12 anos R$ 35.'],['Kongo','0 a 4 anos não pagam (site oficial).']])}</table>`);
-  h+=acc('alertas','🚨 Alertas de agendamento',`<div class="lblg">🔴 Comprar ou reservar com antecedência</div><table>${rows([['<b>Grande Desfile</b> · dom 6, 20h','Ingresso por data. Portões 18h30.'],['<b>Nativitaten</b> · qui 10, 20h','Setor Ouro, sem lugar marcado: chegar 18h30.'],['<b>O Brilho do Natal</b> · sáb 5, 18h','Plateia Central, fila L, assentos 13 e 14 (comprado); não entra após o início.'],['<b>Hector</b> · seg 7, 18h','Modalidade Espetáculo (mesa e horário). Informar o Samuel como não pagante na compra. Chegar até 18h15.'],['<b>Snowland</b> · qua 9','Data marcada; esgota; reagendar só até 48h antes.'],['<b>Gramado Zoo</b> · ter 8','Ingresso por data, online (mínimo 1h antes).'],['<b>Café colonial</b> · dom 6','Bela Vista pede reserva antecipada pelo site.'],['<b>Cantina Pastasciutta</b> · sáb 5','Vive cheia: reservar.'],['<b>Kongo</b> · qua 9, 20h','Reserva pelo site; sessões 17h30, 20h, 21h e 22h.'],['<b>Chalezinho</b> · ter 8, ~20h30','Reservar; regra de reserva não encontrada.']])}</table>
-  <div class="lblg">🟡 Online recomendado, não obrigatório</div><p>Bondinhos (data marcada, horário livre), Mundo a Vapor (ingresso do site vale 1 ano, sem data), Olivas (visitantes limitados por dia; lote com entrada até 13h), Mini Mundo, Space Adventure, Jardim Secreto do Capitão (online R$ 89,90; bilheteria R$ 199), Fondue e Kongo.</p>
-  <div class="lblg">🟡 Plano de chuva exige ingresso com data</div><p>Acquamotion e Vila da Mônica vendem por data (reagendamento da Vila da Mônica até 48h antes). Duas saídas: comprar para o dia previsto e reagendar, ou comprar na véspera com a previsão do tempo.</p>
-  <div class="lblg">🟢 Sem agendamento</div><p>Rua Coberta, Parada de Natal, Vila de Natal, Casa do Papai Noel (Gramado), Caminho de Luzes, Despertar das Luzes, Vale do Quilombo e Reino do Chocolate.</p>`);
-  h+=acc('chuva','☔ Reserva de chuva',`<ul><li><b>Vila da Mônica:</b> 3 a 5 horas.</li><li><b>Acquamotion:</b> 3 a 4 horas.</li><li><b>Já cobertos e fixos:</b> Reino do Chocolate (terça 8), Space Adventure (segunda 7), Snowland (quarta 9) e Mundo a Vapor (quinta 10, salas fechadas).</li><li><b>Ao ar livre, os primeiros a cair com chuva:</b> Jardim Secreto (terça 8), Zoo, Olivas e Parada de Natal.</li><li>O Desfile é coberto. O Nativitaten é ao ar livre: leve capa de chuva.</li><li>Mundo Lugano (parque indoor no centro) fica em Desativadas, na aba Mais, como opção de chuva.</li></ul><p>Use o botão <b>Modo chuva</b> dentro de cada dia.</p>`);
-  h+=acc('decisoes','✅ Decisões já tomadas',`<ul><li>Espetáculos pagos: Brilho do Natal (sáb 5, 18h, Plateia Central), Desfile (dom 6) e Nativitaten (qui 10, setor Ouro).</li><li>Hector: segunda 7, sessão das 18h do Espetáculo. Samuel no colo nos espetáculos (não paga). Kongo na quarta 9, Chalezinho (fondue) na terça 8 e almoço no Vale do Quilombo na sexta, confirmado.</li><li>Canela concentrada na segunda 7 (Bondinhos e Space Adventure), indo primeiro para Canela e voltando em direção a Gramado. O Mundo a Vapor está na quinta 10 e, em dezembro, abre também às quartas.</li><li>Parada de Natal fixa no domingo 6, às 16h. Vila de Natal no sábado 5, logo após o check-in. Rua Coberta e Despertar das Luzes ficam fixos no sábado e voltam como opcionais na terça 8 (repetição aceita). Caminho de Luzes é opcional na terça 8.</li><li>Terça 8: Reino do Chocolate (no lugar da Fábrica Mágica da Florybal), Zoo e Jardim Secreto do Capitão (no lugar do Castelinho Caracol; só o Jardim, sem o combo). Quinta 10: Olivas com entrada até 13h e almoço na Trattoria.</li><li>Cada atração aparece uma só vez; opcionais e itens da reserva voltam por Adicionar ou pelo Modo chuva. Se a segunda apertar, o Bondinhos é o primeiro a cair (voucher de 90 dias, sem data).</li><li>Desativadas (aba Mais): Castelinho Caracol, Super Carros (pouco valor para 4 anos e caro), Fábrica Mágica da Florybal, Centro de Canela e Catedral de Pedra, Prawer, Parque do Caracol, Alpen Park, show de luzes da Catedral, Casa do Papai Noel de Canela (decadente), Vale dos Dinossauros (já visitaram algo parecido), Natal Luz in Concert, Pedalinho e Mundo Criamigos. Excluídos: Big Land e Descida do Papai Noel.</li></ul>`);
-  h+=acc('custos','💰 Estimativa dos ingressos fixos',`<p>Ordem de grandeza para 2 adultos + Samuel, sem opcionais, refeições e estacionamento. Espetáculos já comprados, com o setor escolhido e taxa de ~12%.</p><table>${rows([['Grande Desfile (arquibancada, Samuel no colo)','R$ 940,80 (comprado)'],['Nativitaten (Ouro, Samuel no colo)','R$ 940,80 (comprado)'],['O Brilho do Natal (Plateia Central, Samuel no colo)','R$ 672 (comprado)'],['Snowland','~R$ 530 a 600'],['Space Adventure (Samuel pelo infantil, R$ 65)','~R$ 325'],['Bondinhos','~R$ 325'],['Mundo a Vapor (Samuel isento)','~R$ 300'],['Gramado Zoo (3 ingressos de R$ 115)','~R$ 345'],['Mini Mundo (2025)','~R$ 255'],['Olivas (2 × R$ 89, entrada até 13h)','R$ 178'],['Jardim Secreto (2 × R$ 89,90)','~R$ 180'],['Reino do Chocolate (2 × R$ 39,90)','~R$ 80'],['Café colonial (2025)','~R$ 230 a 260'],['<b>Total aproximado</b>','<b>~R$ 5.300 a 5.500</b>']])}</table><p style="margin-top:8px">Os três espetáculos (já comprados) somam R$ 2.553,60, cerca de 46% a 48% do total. Fora da conta: passagens (R$ 4.299,05, pagas), hospedagem (R$ 3.137,55, paga), carro (R$ 1.111,13, a pagar na retirada), Hector, demais refeições e estacionamentos.</p>`);
-  h+=acc('atencao','🔎 Revisão: conflitos e pontos de atenção',`<ul><li><b>Quarta 9:</b> manhã livre e Snowland das 12h às 17h. O almoço sai antes (~11h30) ou vira lanche no parque. Funciona todos os dias em dezembro.</li><li><b>Quinta 10 é dia de 3 fixos:</b> Mundo a Vapor às 9h, Olivas com entrada até 13h (almoço na Trattoria ao chegar, saída até 17h) e Nativitaten à noite (portões 18h30, termina ~21h15). Entre o Olivas e o show: trocar de roupa e comer no Airbnb.</li><li><b>Segunda 7:</b> Bondinhos às 9h30, almoço em Canela e Space Adventure à tarde (o estacionamento de R$ 30 cobre 2h30). Hector às 18h exige sair de Canela até 16h45 (limite 17h). Se apertar, o Bondinhos cai primeiro.</li><li><b>Terça 8:</b> Zoo e Jardim Secreto ao ar livre; chuva forte pode fechar o Zoo. O Caminho de Luzes (opcional) só acontece às terças.</li><li><b>Terça 8:</b> fondue no Chalezinho, em Gramado, por volta das 20h30. Reserve; a regra de reserva não foi encontrada.</li><li><b>Domingo 6:</b> o café colonial (Bela Vista) precisa começar por volta de 13h para a Parada de Natal às 16h. Duas notícias citam a Parada às 15h: confirmar o horário.</li><li><b>Estacionamento:</b> o Airbnb tem garagem coberta privativa, 1 vaga, gratuita. Passar a placa do carro ao anfitrião e ao condomínio (por volta de 3/12).</li><li><b>Sábado 5:</b> o palco da Rua Coberta (18h30) já terá começado quando o Brilho acabar (~18h50).</li><li><b>Opcionais:</b> marcar uma opção como feita esconde as cópias dela nos outros dias (exceto hotel e carro).</li></ul>`);
-  h+=acc('confirmar','❓ A confirmar (lista compartilhada)',confHTML);
-  h+=acc('fontes','📚 Fontes',`<p>Compilado dos arquivos do projeto: roteiro v4, roteiro gastronômico, dados da reserva do Airbnb e da passagem. Consultas de 09/11/2026 (Tripadvisor, guias, páginas oficiais e de reserva). Notas e preços mudam: confira antes de comprar ou reservar. Dado de 2025 está sinalizado nos textos.</p>`);
+  infoSections().forEach(x=>{
+    const body = x.kind==='confirm'
+      ? confHTML+`<div class="btns"><button class="btn" data-act="editconfirm">✏️ Editar lista</button></div>`
+      : md(x.b)+`<div class="btns"><button class="btn" data-act="editinfo" data-v="${esc(x.id)}">✏️ Editar seção</button></div>`;
+    h+=acc(x.id,esc(x.t),body);
+  });
+  const hidden=infoSections(true).filter(x=>x.hid);
+  h+=`<div class="btns" style="margin:4px 0 12px"><button class="btn" data-act="newinfo">＋ Nova seção</button></div>`;
+  if(hidden.length) h+=`<div class="help" style="margin-bottom:12px">Seções ocultas: ${hidden.map(x=>`<button class="btn" style="margin:4px 4px 0 0" data-act="showinfo" data-v="${esc(x.id)}">↺ ${esc(x.t)}</button>`).join('')}</div>`;
   return h;
+}
+function editDaySheet(iso){
+  const d=DAYS.find(x=>x.iso===iso); if(!d) return;
+  const o=((S.meta.days||{})[dayKey(iso)]);
+  openSheet(`<h3>Editar ${WD[d.wd]} ${d.n}</h3><div id="dayform" data-day="${iso}">
+   <div class="field"><label>Título do dia</label><input type="text" name="title" value="${esc(dayTitle(d))}"></div>
+   <div class="field"><label>Nota do dia</label><textarea name="note" rows="9">${esc(dayNote(iso))}</textarea><div class="help">${MDHELP}</div></div>
+   <div class="btns"><button class="btn pri" data-act="saveday">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button>${o?`<button class="btn" data-act="resetday" data-day="${iso}">↺ Voltar ao texto original</button>`:''}</div></div>`);
+}
+const MDHELP='Formatação: linha começando com "- " vira lista, "## " vira subtítulo, **texto** fica em negrito e "coluna | coluna" vira tabela.';
+function editInfoSheet(id){
+  const x=infoSections(true).find(s=>s.id===id); if(!x) return;
+  openSheet(`<h3>Editar seção</h3><div id="infoform" data-id="${esc(id)}">
+   <div class="field"><label>Título</label><input type="text" name="t" value="${esc(x.t)}"></div>
+   <div class="field"><label>Conteúdo</label><textarea name="b" rows="14">${esc(x.b)}</textarea><div class="help">${MDHELP}</div></div>
+   <div class="btns"><button class="btn pri" data-act="saveinfo">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button>
+   ${x.def&&x.edited?`<button class="btn" data-act="resetinfo" data-v="${esc(id)}">↺ Texto original</button>`:''}
+   <button class="btn danger" data-act="hideinfo" data-v="${esc(id)}">${x.def?'Ocultar seção':'Excluir seção'}</button></div></div>`);
+}
+function editConfirmSheet(){
+  const txt=confirmItems().map(x=>x.g+': '+x.t).join('\n');
+  openSheet(`<h3>Lista "A confirmar"</h3><div id="confform"><div class="field"><label>Um item por linha, no formato Grupo: texto</label><textarea name="items" rows="12">${esc(txt)}</textarea><div class="help">Itens que você não mudar mantêm a marcação de confirmado.</div></div>
+   <div class="btns"><button class="btn pri" data-act="saveconfirm">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
 
 /* ----- Mais ----- */
@@ -1246,7 +1422,7 @@ function moveSheet(pid,mode){
     const v=avail(a,d.iso); const n=placements(d.iso).length;
     const tag=v==='ok'?'<span class="chip ok">✓ Abre</span>':v==='closed'?'<span class="chip bad">⛔ Fechado</span>':v==='maybe'?'<span class="chip maybe">❓ Confirmar</span>':'<span class="chip mute">sem restrição conhecida</span>';
     const mis=a.schedDone&&a.schedDate&&a.schedDate!==d.iso?`<span class="chip bad">⚠ reserva em ${fmtDM(a.schedDate)}</span>`:'';
-    return `<button class="mi" data-act="${mode==='dup'?'dupto':'moveto'}" data-pid="${pid}" data-day="${d.iso}" ${d.iso===p.day&&mode!=='dup'?'disabled style="opacity:.4"':''}><span><b style="font-family:var(--serif);font-weight:var(--serifw)">${WD[d.wd]} ${d.n}</b></span><span style="flex:1"><small>${esc(d.title)} · ${n} atividades</small><div class="chips" style="margin-top:4px">${tag}${mis}</div></span></button>`;
+    return `<button class="mi" data-act="${mode==='dup'?'dupto':'moveto'}" data-pid="${pid}" data-day="${d.iso}" ${d.iso===p.day&&mode!=='dup'?'disabled style="opacity:.4"':''}><span><b style="font-family:var(--serif);font-weight:var(--serifw)">${WD[d.wd]} ${d.n}</b></span><span style="flex:1"><small>${esc(dayTitle(d))} · ${n} atividades</small><div class="chips" style="margin-top:4px">${tag}${mis}</div></span></button>`;
   }).join('');
   openSheet(`<h3>${mode==='dup'?'Repetir':'Mover'}: ${esc(a.name)}</h3><div class="help" style="margin-bottom:6px">${esc(a.f.openDays||'')}</div>${rows}`);
 }
@@ -1297,7 +1473,7 @@ function editSheet(pid,newDay){
    <div class="field"><label>Categoria</label>${sel('cat',a.cat,Object.entries(CAT).map(([k,v])=>[k,v.icon+' '+v.label]))}</div>
    <div class="field"><label>Nome</label><input type="text" name="name" value="${esc(a.name)}"></div>
    <div class="two"><div class="field"><label>Dia</label>${sel('day',p.day,DAYS.map(d=>[d.iso,WD[d.wd]+' '+d.n]))}</div><div class="field"><label>Horário no dia</label><input type="time" name="time" value="${esc(p.time)}"></div></div>
-   <div class="two"><div class="field"><label>Período</label>${sel('slot',p.slot,[['','—'],...SLOTS.map(s=>[s[0],s[1]])])}</div><div class="field"><label>Importância</label>${sel('role',p.role,[['fixo','Fixo'],['sug','Sugestão principal'],['opc','Opção']])}</div></div>
+   <div class="two"><div class="field"><label>Período</label>${sel('slot',p.slot,[['','—'],...SLOTS.map(s=>[s[0],s[1]])])}</div><div class="field"><label>Papel no dia</label>${sel('role',p.role,[['fixo','Fixo'],['sug','Sugestão principal'],['opc','Opção']])}</div></div>
    <div class="field"><label>Busca no Google Maps (opcional; - para esconder)</label><input type="text" name="mapq" value="${esc(a.mapq||'')}" placeholder="Ex.: Serra Park Gramado RS"></div>
    <div class="field"><label>Etiqueta neste dia (opcional)</label><input type="text" name="tag" value="${esc(p.tag)}" placeholder="Ex.: Plano B, Retirada"></div>
    <div class="field"><label>Tempo de visita sugerido (opcional)</label><input type="text" name="dur" value="${esc(a.dur||'')}" placeholder="Ex.: 2h30 a 3h"><div class="help">Aparece logo abaixo do nome, no card fechado. Não vale para restaurantes.</div></div></div>
@@ -1310,7 +1486,7 @@ function editSheet(pid,newDay){
    <div class="field"><label><input type="checkbox" name="schedDone" ${a.schedDone?'checked':''}> Data ou horário já marcado</label></div>
    <div class="two"><div class="field"><label>Data marcada</label><input type="date" name="schedDate" value="${esc(a.schedDate)}"></div><div class="field"><label>Hora marcada</label><input type="time" name="schedTime" value="${esc(a.schedTime)}"></div></div>
    <div class="field"><label>${CODELBL[a.cat]||'Código'} (vários: um por linha)</label><textarea name="code" rows="3" style="min-height:70px" spellcheck="false">${esc(a.code)}</textarea></div><div class="field"><label>Valor pago</label><input type="text" name="paid" value="${esc(a.paid)}" placeholder="R$"></div>
-   <div class="field"><label>Importância da reserva</label>${sel('req',a.req||'must',[['must','Obrigatória ou esgota'],['rec','Recomendada'] ])}</div>
+   <div class="field"><label>Prioridade da compra ou reserva</label>${sel('req',a.req||'must',[['must','Obrigatória ou esgota'],['rec','Recomendada'] ])}</div>
    <div class="field"><label>Aviso curto (aparece em destaque)</label><input type="text" name="hint" value="${esc(a.hint)}"></div></div>
   <div class="fgroup"><h4>Funcionamento</h4><div class="field"><label>Dias em que abre (nenhum marcado = sem restrição conhecida)</label><div class="cbx">${WD.map((n,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${wd.includes(i)?'checked':''}>${n}</label>`).join('')}</div></div></div>
   <div class="fgroup"><h4>Informações da atividade</h4><div id="catfields">${catFieldsHTML(a.cat,a.f||{})}</div></div>
@@ -1361,6 +1537,22 @@ document.addEventListener('click',e=>{
     case 'menu': menuSheet(pid); break;
     case 'edit': editSheet(pid); break;
     case 'saveedit': saveEdit(); break;
+    case 'editday': editDaySheet(day); break;
+    case 'saveday': { const r=$('#dayform'); const iso=r.dataset.day; const t=r.querySelector('[name="title"]').value.trim(); const n=r.querySelector('[name="note"]').value; closeSheet(); commit({['meta.days.'+dayKey(iso)]:{title:t,note:n}}); toast('Dia atualizado'); break; }
+    case 'resetday': closeSheet(); commit({['meta.days.'+dayKey(day)]:DEL}); toast('Texto original restaurado'); break;
+    case 'editinfo': editInfoSheet(v); break;
+    case 'saveinfo': { const r=$('#infoform'); const sid=r.dataset.id; const cur=((S.meta.info||{})[sid])||{}; closeSheet(); commit({['meta.info.'+sid]:Object.assign({},cur,{t:r.querySelector('[name="t"]').value.trim()||'Sem título',b:r.querySelector('[name="b"]').value})}); toast('Seção salva'); break; }
+    case 'resetinfo': closeSheet(); commit({['meta.info.'+v]:DEL}); toast('Texto original restaurado'); break;
+    case 'hideinfo': { closeSheet(); const isDef=INFO_DEFAULT.some(d=>d.id===v); if(isDef) commit({['meta.info.'+v+'.hid']:true}); else if(confirm('Excluir esta seção?')) commit({['meta.info.'+v]:DEL}); break; }
+    case 'showinfo': commit({['meta.info.'+v+'.hid']:DEL}); break;
+    case 'newinfo': { const nid='u'+uid(); const mx=Math.max(0,...infoSections(true).map(x=>x.o)); UI.infoOpen[nid]=true; saveUI(); commit({['meta.info.'+nid]:{t:'Nova seção',b:'',o:mx+10}}); editInfoSheet(nid); break; }
+    case 'editconfirm': editConfirmSheet(); break;
+    case 'saveconfirm': {
+      const old=confirmItems(); const used=new Set();
+      const items=$('#confform [name="items"]').value.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{ const i=line.indexOf(': '); const g=i<0?'Geral':line.slice(0,i).trim(); const t=i<0?line:line.slice(i+2).trim();
+        const m=old.find(o=>!used.has(o.id)&&o.g===g&&o.t===t)||old.find(o=>!used.has(o.id)&&o.t===t); const id=m?m.id:'q'+uid(); used.add(id); return {id,g,t}; });
+      closeSheet(); commit({'meta.confirm':items}); toast('Lista salva'); break; }
+    case 'copycode': { const a=S.acts[id]; const t=String(a&&a.code||''); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado')).catch(()=>toast(t)); break; }
     case 'sheetclose': closeSheet(); break;
     case 'move': moveSheet(pid,'move'); break;
     case 'dup': moveSheet(pid,'dup'); break;
