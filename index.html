@@ -1018,7 +1018,10 @@ function render(){
   if(!Array.isArray(UI.sel)) UI.sel=[UI.day]; UI.sel=UI.sel.filter(x=>DAYS.some(d=>d.iso===x));
   if(!UI.tab) UI.tab = (todayISO()<DAYS[0].iso)?'pend':'dias';
   const body = UI.tab==='dias'?diasView(): UI.tab==='pend'?pendView(): UI.tab==='info'?infoView(): maisView();
+  const sx={d:($('.days')||{}).scrollLeft||0,c:($('.cats')||{}).scrollLeft||0,q:($('.quick')||{}).scrollLeft||0};
   app.innerHTML = headerHTML()+(UI.tab==='dias'?daysBar():'')+'<main>'+body+'</main>'+navHTML();
+  const dd=$('.days'), cc=$('.cats'), qq=$('.quick'); if(dd) dd.scrollLeft=sx.d; if(cc) cc.scrollLeft=sx.c; if(qq) qq.scrollLeft=sx.q;
+  if(UI.centerDay&&dd){ UI.centerDay=false; const on=dd.querySelector('.dchip.on[data-act="day"]'); if(on){ const l=on.offsetLeft-(dd.clientWidth-on.offsetWidth)/2; if(on.offsetLeft<dd.scrollLeft||on.offsetLeft+on.offsetWidth>dd.scrollLeft+dd.clientWidth) dd.scrollLeft=Math.max(0,l); } }
   window.scrollTo(0,y);
 }
 document.addEventListener('focusout',()=>{ if(pendingRender) setTimeout(()=>{ if(pendingRender) render(); },500); });
@@ -1770,7 +1773,7 @@ document.addEventListener('click',e=>{
   switch(act){
     case 'tab': UI.tab=v; saveUI(); closeSheet(); render(); window.scrollTo(0,0); break;
     case 'day': if(UI.multi){ UI.sel=UI.sel.includes(v)?UI.sel.filter(x=>x!==v):[...UI.sel,v]; } else { UI.day=v; UI.sel=[v]; } saveUI(); render(); if(!UI.multi) window.scrollTo(0,0); break;
-    case 'day1': UI.multi=false; UI.day=v; UI.sel=[v]; saveUI(); render(); window.scrollTo(0,0); break;
+    case 'day1': UI.multi=false; UI.day=v; UI.sel=[v]; UI.centerDay=true; saveUI(); render(); window.scrollTo(0,0); break;
     case 'dayall': { const all=UI.multi&&UI.sel.length===DAYS.length; if(all){ UI.multi=false; UI.sel=[UI.day]; } else { UI.multi=true; UI.sel=DAYS.map(d=>d.iso); } saveUI(); render(); break; }
     case 'daymulti': if(UI.multi){ UI.multi=false; const f=DAYS.find(d=>UI.sel.includes(d.iso)); if(f) UI.day=f.iso; UI.sel=[UI.day]; } else { UI.multi=true; UI.sel=[UI.day]; } saveUI(); render(); break;
     case 'catf': UI.cat=v; saveUI(); render(); break;
@@ -1854,7 +1857,7 @@ document.addEventListener('click',e=>{
       commit(upd); break; }
     case 'quickbuy': { const a=S.acts[id]; const upd={['acts.'+id+'.buy']:'done'}; if(a.sched==='date'&&!a.schedDone){ upd['acts.'+id+'.schedDone']=true; if(!a.schedDate){ const pl=actPlacements(id)[0]; if(pl) upd['acts.'+id+'.schedDate']=pl[1].day; } } commit(upd); toast('Registrado. Se tiver nº, preencha no card.'); break; }
     case 'quicksched': commit({['acts.'+id+'.schedDone']:true}); toast('Registrado. Ajuste data e hora no card.'); break;
-    case 'goto': { closeSheet(); const p=S.plan[pid]; UI.tab='dias'; UI.day=p.day; UI.open.add(pid); saveUI(); render(); setTimeout(()=>{const el=document.querySelector(`[data-pid="${pid}"].card`); if(el) el.scrollIntoView({block:'center'});},50); break; }
+    case 'goto': { closeSheet(); const p=S.plan[pid]; UI.tab='dias'; UI.day=p.day; UI.multi=false; UI.sel=[p.day]; UI.centerDay=true; UI.open.add(pid); saveUI(); render(); setTimeout(()=>{const el=document.querySelector(`[data-pid="${pid}"].card`); if(el) el.scrollIntoView({block:'center'});},50); break; }
     case 'infoacc': UI.infoOpen[v]=!UI.infoOpen[v]; saveUI(); render(); break;
     case 'openadd': addSheet(day||UI.day); break;
     case 'search': searchSheet(''); setTimeout(()=>{const i=$('#sq'); if(i) i.focus();},300); break;
@@ -2154,9 +2157,34 @@ function migrateV12(upd){
   if(!M.issues){ const ck=M.checks||{}; const src=Array.isArray(M.confirm)?M.confirm:CONFIRM_DEFAULT; const is={}; src.forEach((x,i)=>{ is[x.id]={g:x.g||'',t:x.t,done:!!ck[x.id],c:'',o:i}; }); upd['meta.issues']=is; }
   upd['meta.seedV']=12; return upd;
 }
+/* Correções pontuais de dados: cada uma roda uma única vez, só na viagem indicada. */
+const DATA_PATCHES=[
+ {id:'2026-12-07-cara-de-mau',trip:'gramado-2026',run(){
+   const u={}; const A=S.acts;
+   if(A.hector){ u['acts.hector.active']=false; u['acts.hector.details']=[{k:'Desativada',v:'removido por falta de horário; substituído pelo Navio Cara de Mau (seg 7, 18h) em 07/12/2026'}].concat(A.hector.details||[]); }
+   if(!A.cara_de_mau){
+     u['acts.cara_de_mau']={id:'cara_de_mau',cat:'refeicao',name:'Navio Cara de Mau',active:true,cover:'c',cost:'free',buy:'done',sched:'time',schedDone:true,schedDate:'2026-12-07',schedTime:'18:00',code:'Mesa 178',paid:'',est:'',req:'must',
+       hint:'Check-in às 17h30 com o voucher e o CPF do titular (Rodrigo). Atrasos podem fazer perder a embarcação.',mapq:'Navio Cara de Mau Gramado RS',openWd:null,warnWd:null,openDates:null,notes:'',
+       f:{cuisine:'Restaurante temático pirata: rodízio e pocket show',hours:'Sessão 18h00 · check-in 17h30',sector:'Mesa 178'},
+       details:[{k:'Reserva',v:'confirmada pelo Clube Cara de Mau em 07/12/2026 · titular Rodrigo Arruda de Holanda Henriques · mesa 178'},{k:'',v:'CRONOGRAMA'},{k:'17h30',v:'check-in e entrada'},{k:'18h10',v:'abertura temática'},{k:'18h30',v:'rodízio'},{k:'20h00',v:'fim do rodízio'},{k:'20h15',v:'pocket show'},{k:'20h45',v:'final do show'},{k:'20h50',v:'saída'},{k:'Check-in',v:'voucher + CPF do titular'},{k:'Clube Cara de Mau',v:'há moedas disponíveis para benefícios em restaurantes, parques e vinícolas: clube.carademau.com.br ou app Cara de Mau'}]};
+     const hp=Object.entries(S.plan).find(([,p])=>p.act==='hector'&&p.day==='2026-12-07');
+     u['plan.p_cara_de_mau_07']={act:'cara_de_mau',day:'2026-12-07',time:'18:00',slot:'janta',role:'fixo',tag:'Plano A · Sessão 18h',done:false,order:hp?hp[1].order:100};
+   }
+   const k='d20261207', o=(S.meta.days||{})[k]; if(o&&o.note&&/Hector/.test(o.note)) u['meta.days.'+k+'.note']='**Check-in no Cara de Mau às 17h30.** Sair de Canela até 16h30, deixar o carro no Airbnb e ir a pé ou de Uber.';
+   const is=S.meta.issues||{}; if(is.t2&&!is.t2.done){ u['meta.issues.t2.done']=true; u['meta.issues.t2.c']='Hector removido por falta de horário; trocado pelo Navio Cara de Mau (seg 7, 18h, mesa 178).'; }
+   u['meta.issues.cdm1']={g:'A confirmar',t:'Cara de Mau (seg 7): responder à mensagem confirmando a presença da tripulação e registrar no card o valor pago e o nº do voucher.',done:false,c:'',o:1};
+   return u; }}
+];
+let patching=false;
+function applyPatches(){
+  if(patching) return; const done=(S.meta&&S.meta.patches)||{}; const u={};
+  DATA_PATCHES.forEach(pt=>{ if(done[pt.id]||(pt.trip&&pt.trip!==(CFG.tripId||'gramado-2026'))) return; Object.assign(u,pt.run()); u['meta.patches.'+pt.id]=true; });
+  if(Object.keys(u).length){ patching=true; commit(normalizeUpd(u)); toast('Roteiro atualizado'); setTimeout(()=>{patching=false;},4000); }
+}
 function maybeMigrate(){
   const v=(S.meta&&S.meta.seedV)||1;
-  if(migrating || v>=12) return;
+  if(v>=12){ applyPatches(); return; }
+  if(migrating) return;
   migrating=true;
   if(v>=11){ commit(normalizeUpd(migrateV12({}))); return; }
   let upd = v<2 ? migrateUpd() : {};
