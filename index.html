@@ -458,6 +458,32 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .trv small{display:block;color:var(--muted);font-size:12.5px}
 .costt td:last-child{text-align:right;white-space:nowrap}
 .costt .tot td{font-weight:800;border-top:1.5px solid var(--line)}
+
+/* ===== v13: acesso rápido, previsão, rota, ingressos ===== */
+.quick{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.qb{--c:var(--pri);flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;max-width:240px;padding:7px 12px 7px 7px;border-radius:14px;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--c) 55%,var(--line));font-size:13px;font-weight:700;color:var(--ink);text-align:left}
+.qb span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qb small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.qb .emo{font-size:18px;width:22px;text-align:center}
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;font-size:13.5px}
+.wx b{font-size:15px}
+.wx .rain{color:var(--info);font-weight:700}
+.wx .wet{background:var(--infobg);border-radius:8px;padding:2px 8px;color:var(--info);font-weight:700}
+.wx .src{font-size:11px;color:var(--muted)}
+.hrs{display:flex;gap:4px;overflow-x:auto;margin:6px 0 0;padding-bottom:2px;scrollbar-width:none}
+.hrs::-webkit-scrollbar{display:none}
+.hrs div{flex:0 0 auto;min-width:42px;text-align:center;background:var(--soft2);border:1px solid var(--line);border-radius:10px;padding:4px 2px}
+.hrs div.r{background:var(--infobg);border-color:color-mix(in srgb,var(--info) 40%,var(--line))}
+.hrs small{display:block;font-size:10.5px;color:var(--muted)}
+.hrs b{display:block;font-size:12.5px}
+.hrs i{display:block;font-style:normal;font-size:10.5px;color:var(--info);font-weight:700}
+.dchip .wd{position:absolute;bottom:3px;right:5px;font-size:10px}
+.tk{border-top:1px solid var(--line);padding:10px 0}
+.tk h4{display:flex;align-items:center;gap:8px;font-size:15px}
+.tk .meta{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.tk .cl{display:flex;align-items:center;gap:8px;margin-top:5px}
+.tk .cl code{flex:1;font-size:15px;font-weight:800;letter-spacing:.04em;background:var(--soft2);border:1px dashed var(--line);border-radius:8px;padding:6px 8px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -1036,7 +1062,7 @@ function daysBar(){
     const pend=ls.some(([,p])=>p.role!=='opc'&&!p.done&&pendInfo(S.acts[p.act]).any);
     const fx=ls.filter(([,p])=>p.role==='fixo'); const alld=fx.length&&fx.every(([,p])=>p.done);
     const on=UI.multi? UI.sel.includes(d.iso) : UI.day===d.iso;
-    return `<button class="dchip ${on?'on':''} ${t===d.iso?'today':''}" data-act="day" data-v="${d.iso}" aria-pressed="${on}"><small>${WD[d.wd]}</small><b>${d.n}</b>${alld?'<i class="dot g"></i>':pend?'<i class="dot"></i>':''}</button>`;
+    return `<button class="dchip ${on?'on':''} ${t===d.iso?'today':''}" data-act="day" data-v="${d.iso}" aria-pressed="${on}"><small>${WD[d.wd]}</small><b>${d.n}</b>${(()=>{const x=wxDay(d.iso);return x&&x.w&&x.w.pp>=60?'<i class="wd">💧</i>':'';})()}${alld?'<i class="dot g"></i>':pend?'<i class="dot"></i>':''}</button>`;
   }).join('')+`<button class="dchip dmulti ${UI.multi?'on':''}" data-act="daymulti" aria-pressed="${!!UI.multi}"><small>Vários</small><b>☑</b></button></div>`;
   const ds=selDays(); const cnt=k=>{ let n=0; ds.forEach(iso=>placements(iso).forEach(([,p])=>{ const a=S.acts[p.act]; if(k==='all'||(k==='transp'?TRANSP.includes(a.cat):a.cat===k)) n++; })); return n; };
   h+='<div class="cats">'+CATF.map(([k,l,ic])=>{ const n=cnt(k); if(k!=='all'&&!n&&UI.cat!==k) return ''; const c=ic?(CAT[ic]||CAT.outro).color:'var(--pri)';
@@ -1053,9 +1079,10 @@ function diasView(){
   const opcDone=list.filter(([,p])=>p.role!=='fixo'&&p.done).length;
   const pendN=list.filter(([,p])=>p.role!=='opc'&&!p.done&&pendInfo(S.acts[p.act]).any).length;
   const pct=fx.length? Math.round(fd/fx.length*100):0;
-  let h=nextHTML(d.iso,list)+`<section class="hero"><div class="hrow"><h2>${WD[d.wd]} ${d.n} de ${MESES[d.m]}${dayTitle(d)?' · '+esc(dayTitle(d)):''}</h2><button class="hedit" data-act="editday" data-day="${d.iso}" aria-label="Editar título e nota do dia">✏️</button></div>
+  let h=nextHTML(d.iso,list)+quickHTML(d.iso,list)+`<section class="hero"><div class="hrow"><h2>${WD[d.wd]} ${d.n} de ${MESES[d.m]}${dayTitle(d)?' · '+esc(dayTitle(d)):''}</h2><button class="hedit" data-act="editday" data-day="${d.iso}" aria-label="Editar título e nota do dia">✏️</button></div>
    ${fx.length?`<div class="segbar" aria-hidden="true">${fx.map(([,p])=>`<i class="${p.done?'on':''}" style="--c:${(CAT[S.acts[p.act].cat]||CAT.outro).color}"></i>`).join('')}</div>`:''}
    <div class="prog">${fd} de ${fx.length} fixos concluídos${opcDone?` · ${opcDone} opcional(is) feito(s)`:''}${pendN?` · <b style="color:var(--warn)">${pendN} com compra ou reserva pendente</b>`:''}</div>
+   ${wxHTML(d.iso)}
    ${dayExpHTML(d.iso)}
    ${dayNote(d.iso)?`<div class="note">${md(dayNote(d.iso))}</div>`:''}</section>
    <div class="tools"><button class="tbtn ${UI.rain?'on':''}" data-act="rain">☔ Modo chuva</button><button class="tbtn ${UI.organize?'on':''}" data-act="organize">⇅ Organizar</button><button class="tbtn" data-act="search">🔍 Buscar</button><button class="tbtn gold" data-act="openadd">＋ Adicionar</button></div>`;
@@ -1069,6 +1096,97 @@ function diasView(){
     return `<li class="tli"><div class="tlt"><span>${esc(p.time||'')}</span><i class="${p.done?'ok':''} ${p.role==='opc'?'opc':''}" style="--c:${c}"></i></div><div class="tlc">${cardHTML(pid,p,i,list)}</div></li>`;
   }).join('')+'</ol>';
   return h;
+}
+/* ----- Hospedagem e carro ativos no dia ----- */
+function stayActs(iso,cats){
+  const out=[]; Object.values(S.acts).forEach(a=>{ if(a.active===false||!cats.includes(a.cat)) return; const pls=actPlacements(a.id); if(!pls.length) return;
+    const st=pls[0][1].day, en=pls[pls.length-1][1].day; if(iso<st||iso>en) return;
+    const pl=pls.find(([,p])=>p.day===iso)||pls[0];
+    const lab= a.cat==='hotel'? (pls.length>1&&iso===en?'Check-out':iso===st?'Check-in':'Hospedado') : (pls.length>1&&iso===en?'Devolução':iso===st?'Retirada':'Alugado');
+    out.push({a,pid:pl[0],p:pl[1],lab,st,en}); });
+  return out.sort((x,y)=>(x.lab==='Check-out'||x.lab==='Devolução'?0:1)-(y.lab==='Check-out'||y.lab==='Devolução'?0:1));
+}
+function quickHTML(iso,list){
+  const b=[];
+  stayActs(iso,['hotel']).forEach(x=>b.push(`<button class="qb" style="--c:${CAT.hotel.color}" data-act="qopen" data-pid="${x.pid}"><span class="emo">🏨</span><span class="t">${esc(x.a.name)}<small>${x.lab}</small></span></button>`));
+  stayActs(iso,['carro']).forEach(x=>b.push(`<button class="qb" style="--c:${CAT.carro.color}" data-act="qopen" data-pid="${x.pid}"><span class="emo">🚗</span><span class="t">${esc(x.a.name)}<small>${x.lab}</small></span></button>`));
+  const tk=ticketItems(iso,list).length; if(tk) b.push(`<button class="qb" style="--c:var(--gold)" data-act="tickets" data-day="${iso}"><span class="emo">🎟</span><span class="t">Ingressos do dia<small>${tk} com código ou reserva</small></span></button>`);
+  const r=routeURL(iso,list); if(r) b.push(`<a class="qb" style="--c:var(--info)" href="${r.url}" target="_blank" rel="noopener"><span class="emo">🗺</span><span class="t">Rota do dia<small>${r.n} paradas no Maps</small></span></a>`);
+  return b.length?`<div class="quick">${b.join('')}</div>`:'';
+}
+function quickSheet(pid){
+  const p=S.plan[pid]; if(!p) return; const a=S.acts[p.act]; const cat=CAT[a.cat]||CAT.outro;
+  openSheet(`<h3 style="display:flex;gap:8px;align-items:center"><span style="--c:${cat.color};display:inline-flex">${ico(a.cat)}</span>${esc(a.name)}</h3>${subHTML(a,p)}${chipsHTML(a,p)}${codeHTML(a)}${expandHTML(pid,p,a)}`);
+}
+/* ----- Ingressos e códigos do dia ----- */
+function ticketItems(iso,list){
+  const seen=new Set(), out=[];
+  const add=(a,pid,p,lab)=>{ if(seen.has(a.id)) return; const codes=String(a.code||'').split(/\n|\s(?=N[º°o]\s*\d+\s*:)/).map(x=>x.trim()).filter(Boolean); const booked=a.buy==='done'||((a.sched==='date'||a.sched==='time')&&a.schedDone);
+    if(!codes.length&&!booked) return; seen.add(a.id); out.push({a,pid,p,codes,lab,booked}); };
+  stayActs(iso,['hotel','carro']).forEach(x=>add(x.a,x.pid,x.p,x.lab));
+  (list||placements(iso)).forEach(([pid,p])=>{ const a=S.acts[p.act]; if(p.role==='opc'&&!p.done) return; add(a,pid,p,p.time||''); });
+  return out;
+}
+function ticketsSheet(iso){
+  const L=ticketItems(iso,placements(iso));
+  const h=L.map(x=>{ const cat=CAT[x.a.cat]||CAT.outro; const lbl=CODELBL[x.a.cat]||'Código'; const f=x.a.f||{};
+    const meta=[x.lab, f.sector?'Setor: '+f.sector:'', x.booked?(ROUTE.includes(x.a.cat)||x.a.cat==='atracao'?'✔ Comprado':'✔ Reservado'):''].filter(Boolean).join(' · ');
+    return `<div class="tk"><h4><span style="--c:${cat.color};display:inline-flex">${ico(x.a.cat)}</span>${esc(x.a.name)}</h4><div class="meta">${esc(meta)}</div>${x.codes.map((c,i)=>`<div class="cl"><code>${esc(c)}</code><button class="btn" data-act="copytxt" data-v="${esc(c)}" aria-label="Copiar ${esc(lbl)}">📋</button></div>`).join('')||'<div class="help">Sem código registrado.</div>'}${x.a.hint?`<div class="help" style="margin-top:6px">${esc(x.a.hint)}</div>`:''}<div class="btns" style="margin-top:6px"><button class="btn" data-act="goto" data-pid="${x.pid}">Abrir card</button></div></div>`; }).join('');
+  openSheet(`<h3>🎟 Ingressos e reservas · ${dayShort(iso)}</h3>${h||'<div class="empty">Nada com código ou reserva neste dia.</div>'}`);
+}
+/* ----- Rota do dia no Google Maps ----- */
+function stopQuery(a,p){
+  if(a.mapq==='-') return '';
+  if(a.cat==='carro'){ const ret=(p.tag||'').startsWith('Dev'); return (ret?(a.f||{}).dropoff:(a.f||{}).pickup)||''; }
+  if(ROUTE.includes(a.cat)) return a.mapq||'';
+  return a.mapq || (a.f&&a.f.address? a.f.address+' '+(a.city||dayPlace(p.day).city||'') : a.name.replace(/\s*\(.*?\)\s*/g,' ').trim()+' '+(a.city||dayPlace(p.day).city||''));
+}
+function routeURL(iso,list){
+  const q=[]; (list||placements(iso)).forEach(([,p])=>{ if(p.role==='opc'||p.done) return; const a=S.acts[p.act]; if(a.cat==='hotel') return; const s=stopQuery(a,p).trim(); const n=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); if(s&&!q.some(o=>n(o)===n(s))) q.push(s); });
+  if(!q.length) return null; const st=q.slice(0,10); const dest=st.pop();
+  const url='https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(dest)+(st.length?'&waypoints='+encodeURIComponent(st.join('|')):'');
+  return {url,n:st.length+1};
+}
+/* ----- Cidades por período (viagens com várias cidades) ----- */
+function places(){ const m=(trip().places)||{}; return Object.entries(m).filter(([,x])=>x&&x.city).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>(a.start||'').localeCompare(b.start||'')); }
+function dayPlace(iso){ const t=trip(); const p=places().find(x=>(!x.start||x.start<=iso)&&(!x.end||iso<=x.end)); return p||{id:'main',city:t.city||'',lat:t.lat,lon:t.lon}; }
+/* ----- Previsão do tempo hora a hora (Open-Meteo, sem chave) ----- */
+const WX={};   // por cidade: {key,data,loading,err}
+const WXC={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',56:'🌧',57:'🌧',61:'🌦',63:'🌧',65:'🌧',66:'🌧',67:'🌧',71:'🌨',73:'🌨',75:'🌨',77:'🌨',80:'🌦',81:'🌧',82:'⛈',85:'🌨',86:'🌨',95:'⛈',96:'⛈',99:'⛈'};
+const cityName = c => String(c||'').replace(/\s+[A-Z]{2}$/,'').trim();
+async function wxLoad(pl){
+  const key=[pl.city,pl.lat,pl.lon].join('|'); const st=WX[key]||(WX[key]={});
+  if(st.loading||st.data||st.err) return; st.loading=true;
+  try{
+    const all=JSON.parse(lsGet('guia_wx_v2')||'{}'); const c=all[key]; if(c&&Date.now()-c.ts<3600e3){ st.data=c.data; st.loading=false; render(); return; }
+    let lat=pl.lat, lon=pl.lon;
+    if(lat==null||lon==null||lat===''||lon===''){ const nm=cityName(pl.city); if(!nm) throw new Error('sem cidade'); const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name='+encodeURIComponent(nm))).json(); if(!g.results||!g.results.length) throw new Error('cidade não encontrada'); lat=g.results[0].latitude; lon=g.results[0].longitude; }
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=auto&forecast_days=16&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&hourly=temperature_2m,precipitation_probability,weathercode`;
+    const r=await (await fetch(u)).json(); if(!r.daily) throw new Error('sem dados');
+    const data={}; r.daily.time.forEach((d,i)=>{ data[d]={c:r.daily.weathercode[i],mx:r.daily.temperature_2m_max[i],mn:r.daily.temperature_2m_min[i],pp:r.daily.precipitation_probability_max[i],mm:r.daily.precipitation_sum[i],h:[]}; });
+    const H=r.hourly||{}; (H.time||[]).forEach((ts,i)=>{ const d=ts.slice(0,10); if(data[d]) data[d].h[+ts.slice(11,13)]={t:H.temperature_2m?H.temperature_2m[i]:null,p:H.precipitation_probability?H.precipitation_probability[i]:null,c:H.weathercode?H.weathercode[i]:null}; });
+    st.data=data; all[key]={ts:Date.now(),data}; Object.keys(all).forEach(k=>{ if(Date.now()-all[k].ts>864e5) delete all[k]; }); lsSet('guia_wx_v2',JSON.stringify(all));
+  }catch(e){ st.err=e.message||'erro'; }
+  st.loading=false; render();
+}
+function wxDay(iso){ const pl=dayPlace(iso); if(!pl.city&&pl.lat==null) return null; const key=[pl.city,pl.lat,pl.lon].join('|'); const st=WX[key]; if(!st||(!st.data&&!st.err)){ wxLoad(pl); return null; } return st.data? {pl,w:st.data[iso]} : null; }
+function rainWindows(h){ const out=[]; let s=null; for(let i=7;i<=23;i++){ const v=h[i]&&h[i].p; if(v!=null&&v>=50){ if(s==null) s=i; } else if(s!=null){ out.push([s,i]); s=null; } } if(s!=null) out.push([s,24]); return out.map(([a,b])=>a+'h–'+b+'h'); }
+function wxHTML(iso){
+  const x=wxDay(iso); if(!x||!x.w) return '';
+  const {pl,w}=x; const win=rainWindows(w.h||[]); const wet=w.pp!=null&&w.pp>=60;
+  const now=new Date(), hNow= iso===todayISO()? now.getHours() : 7;
+  const hrs=[]; for(let i=Math.max(0,hNow);i<=23;i++){ const v=(w.h||[])[i]; if(v) hrs.push([i,v]); }
+  const strip=hrs.length?`<div class="hrs">${hrs.map(([i,v])=>`<div class="${v.p>=50?'r':''}"><small>${i}h</small><span>${WXC[v.c]||''}</span><b>${v.t!=null?Math.round(v.t)+'°':''}</b><i>${v.p!=null?v.p+'%':''}</i></div>`).join('')}</div>`:'';
+  return `<div class="wx"><span>${WXC[w.c]||'🌡'}</span><b>${Math.round(w.mn)}° a ${Math.round(w.mx)}°</b><span class="rain">💧 ${w.pp!=null?w.pp+'%':'–'}${w.mm?' · '+w.mm.toFixed(1).replace('.',',')+' mm':''}</span>${win.length?`<span class="wet">Chuva provável ${win.join(', ')}</span>`:''}${wet&&!UI.rain?`<button class="tbtn" data-act="rain" style="padding:4px 10px">☔ Modo chuva</button>`:''}</div>${strip}<div class="wx"><span class="src">📍 ${esc(cityName(pl.city)||'Local da viagem')} · Open-Meteo, atualiza a cada hora</span></div>`;
+}
+function placeSheet(id){
+  const x=id? (((trip().places)||{})[id]||{}) : {start:DAYS[0].iso,end:DAYS[DAYS.length-1].iso};
+  openSheet(`<h3>${id?'Editar cidade':'Nova cidade'}</h3><div id="placeform" data-id="${id||''}">
+  <div class="field"><label>Cidade</label><input type="text" name="city" value="${esc(x.city||'')}" placeholder="Ex.: Canela RS"></div>
+  <div class="two"><div class="field"><label>De</label><input type="date" name="start" value="${esc(x.start||'')}"></div><div class="field"><label>Até</label><input type="date" name="end" value="${esc(x.end||'')}"></div></div>
+  <div class="two"><div class="field"><label>Latitude (opcional)</label><input type="text" name="lat" inputmode="decimal" value="${esc(x.lat==null?'':x.lat)}"></div><div class="field"><label>Longitude (opcional)</label><input type="text" name="lon" inputmode="decimal" value="${esc(x.lon==null?'':x.lon)}"></div></div>
+  <div class="help">A cidade de cada dia define a previsão do tempo e a busca no Maps. Dias fora dos períodos usam a cidade padrão da viagem.</div>
+  <div class="btns"><button class="btn pri" data-act="placesave">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button>${id?`<button class="btn danger" data-act="placedel" data-id="${id}">Excluir</button>`:''}</div></div>`);
 }
 function multiView(){
   const ds=selDays();
@@ -1299,7 +1417,8 @@ function tripSheet(){
   <div class="field"><label>Título</label><input type="text" name="title" value="${esc(t.title)}"></div>
   <div class="field"><label>Subtítulo</label><input type="text" name="sub" value="${esc(t.sub||'')}"></div>
   <div class="two"><div class="field"><label>Início</label><input type="date" name="start" value="${esc(t.start)}"></div><div class="field"><label>Fim</label><input type="date" name="end" value="${esc(t.end)}"></div></div>
-  <div class="field"><label>Cidade padrão para o Maps</label><input type="text" name="city" value="${esc(t.city||'')}" placeholder="Ex.: Gramado RS"></div>
+  <div class="field"><label>Cidade padrão (Maps e previsão do tempo)</label><input type="text" name="city" value="${esc(t.city||'')}" placeholder="Ex.: Gramado RS"></div>
+  <div class="two"><div class="field"><label>Latitude (opcional)</label><input type="text" name="lat" inputmode="decimal" value="${esc(t.lat==null?'':t.lat)}"></div><div class="field"><label>Longitude (opcional)</label><input type="text" name="lon" inputmode="decimal" value="${esc(t.lon==null?'':t.lon)}"></div></div>
   <div class="help">Atividades em dias fora do período deixam de aparecer na aba Dias, mas não são apagadas.</div>
   <div class="btns"><button class="btn pri" data-act="tripsave">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
@@ -1385,7 +1504,9 @@ function editConfirmSheet(){
 function maisView(){
   const off=Object.values(S.acts).filter(a=>a.active===false).sort((a,b)=>a.name.localeCompare(b.name));
   let h='<h2 class="sec">Mais</h2>';
-  h+=`<h2 class="sec">Viagem</h2><div class="acc"><div class="ab" style="padding-top:12px"><p><b>${esc(trip().title)}</b> · ${fmtDM(trip().start)} a ${fmtDM(trip().end)}</p><div class="btns"><button class="btn" data-act="tripedit">✏️ Título e datas</button><label class="btn">🖼️ Trocar foto do topo<input type="file" accept="image/*" id="photofile" style="display:none"></label>${trip().photo?'<button class="btn" data-act="photodel">Foto padrão</button>':''}</div></div></div>`;
+  h+=`<h2 class="sec">Viagem</h2><div class="acc"><div class="ab" style="padding-top:12px"><p><b>${esc(trip().title)}</b> · ${fmtDM(trip().start)} a ${fmtDM(trip().end)}</p><div class="btns"><button class="btn" data-act="tripedit">✏️ Título e datas</button><label class="btn">🖼️ Trocar foto do topo<input type="file" accept="image/*" id="photofile" style="display:none"></label>${trip().photo?'<button class="btn" data-act="photodel">Foto padrão</button>':''}</div>
+  <div class="lblg" style="margin-top:12px">Cidades por período</div>${places().map(x=>`<div class="trv"><div class="grow"><b>${esc(x.city)}</b><small>${x.start?fmtDM(x.start):'…'} a ${x.end?fmtDM(x.end):'…'}</small></div><button class="btn" data-act="placeedit" data-id="${x.id}">✏️</button></div>`).join('')||`<div class="help">Só a cidade padrão: ${esc(trip().city||'não definida')}. Para viagens com várias cidades, cadastre cada período.</div>`}
+  <div class="btns" style="margin-top:6px"><button class="btn" data-act="placenew">＋ Cidade e período</button></div></div></div>`;
   h+=`<div class="acc"><button data-act="openadd" data-day="${UI.day}"><span>📚 Biblioteca de atividades e criar nova</span><span>＋</span></button></div>`;
   h+=`<h2 class="sec">Desativadas <small>${off.length} fora das sugestões</small></h2>`;
   h+=off.length? off.map(a=>`<div class="opt"><span style="font-size:20px">${(CAT[a.cat]||CAT.outro).icon}</span><div class="grow"><b>${esc(a.name)}</b><small>${esc((a.details[0]||{}).v||'')}</small></div><button class="btn" data-act="reactivate" data-id="${a.id}">Reativar</button><button class="btn danger" data-act="delact" data-id="${a.id}">Excluir</button></div>`).join('') : '<div class="empty">Nada desativado. Desativar tira a atividade das sugestões sem apagar; ela fica aqui para reativar.</div>';
@@ -1626,6 +1747,13 @@ document.addEventListener('click',e=>{
     case 'dayall': { const all=UI.multi&&UI.sel.length===DAYS.length; if(all){ UI.multi=false; UI.sel=[UI.day]; } else { UI.multi=true; UI.sel=DAYS.map(d=>d.iso); } saveUI(); render(); break; }
     case 'daymulti': if(UI.multi){ UI.multi=false; const f=DAYS.find(d=>UI.sel.includes(d.iso)); if(f) UI.day=f.iso; UI.sel=[UI.day]; } else { UI.multi=true; UI.sel=[UI.day]; } saveUI(); render(); break;
     case 'catf': UI.cat=v; saveUI(); render(); break;
+    case 'qopen': quickSheet(pid); break;
+    case 'placenew': placeSheet(null); break;
+    case 'placeedit': placeSheet(id); break;
+    case 'placesave': { const r=$('#placeform'); const pid2=r.dataset.id||('c'+uid()); const q=n=>r.querySelector(`[name="${n}"]`).value.trim(); if(!q('city')){ toast('Informe a cidade'); break; } const la=parseFloat(q('lat').replace(',','.')), lo=parseFloat(q('lon').replace(',','.')); const o={city:q('city'),start:q('start'),end:q('end')}; if(isFinite(la)&&isFinite(lo)){ o.lat=la; o.lon=lo; } closeSheet(); commit({['meta.trip.places.'+pid2]:o}); toast('Cidade salva'); break; }
+    case 'placedel': if(confirm('Excluir esta cidade?')){ closeSheet(); commit({['meta.trip.places.'+id]:DEL}); } break;
+    case 'tickets': ticketsSheet(day); break;
+    case 'copytxt': (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copiado')).catch(()=>toast(v)); break;
     case 'issnew': issueSheet(null); break;
     case 'issedit': issueSheet(id); break;
     case 'isssave': { const r=$('#issform'); const iid=r.dataset.id||('i'+uid()); const t=r.querySelector('[name="t"]').value.trim(); if(!t){ toast('Escreva o ponto'); break; } const g=r.querySelector('[name="g"]').value.trim(); const cur=((S.meta.issues||{})[iid])||{o:Date.now()}; closeSheet(); commit({['meta.issues.'+iid]:Object.assign({},cur,{t,g})}); toast('Ponto salvo'); break; }
@@ -1636,7 +1764,7 @@ document.addEventListener('click',e=>{
     case 'travdel': if(confirm('Excluir este viajante?')){ closeSheet(); commit({['meta.travelers.'+id]:DEL}); } break;
     case 'cpfshow': UI.cpf=UI.cpf||{}; UI.cpf[id]=!UI.cpf[id]; render(); break;
     case 'tripedit': tripSheet(); break;
-    case 'tripsave': { const r=$('#tripform'); const q=n=>r.querySelector(`[name="${n}"]`).value.trim(); const st=q('start'), en=q('end'); if(!st||!en||en<st){ toast('Confira as datas'); break; } closeSheet(); commit({'meta.trip.title':q('title')||'Viagem','meta.trip.sub':q('sub'),'meta.trip.start':st,'meta.trip.end':en,'meta.trip.city':q('city')}); toast('Viagem atualizada'); break; }
+    case 'tripsave': { const r=$('#tripform'); const q=n=>r.querySelector(`[name="${n}"]`).value.trim(); const st=q('start'), en=q('end'); if(!st||!en||en<st){ toast('Confira as datas'); break; } closeSheet(); const la=parseFloat(q('lat').replace(',','.')), lo=parseFloat(q('lon').replace(',','.')); commit({'meta.trip.title':q('title')||'Viagem','meta.trip.sub':q('sub'),'meta.trip.start':st,'meta.trip.end':en,'meta.trip.city':q('city'),'meta.trip.lat':isFinite(la)?la:DEL,'meta.trip.lon':isFinite(lo)?lo:DEL}); toast('Viagem atualizada'); break; }
     case 'photodel': commit({'meta.trip.photo':DEL}); toast('Foto padrão'); break;
     case 'toggle': UI.open.has(pid)?UI.open.delete(pid):UI.open.add(pid); render(); break;
     case 'done': { const p=S.plan[pid]; commit({['plan.'+pid+'.done']:!p.done}); break; }
