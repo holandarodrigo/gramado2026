@@ -1535,7 +1535,7 @@ function expActs(){
 }
 function expExtras(iso){
   const m=((S.meta&&S.meta.exp)||{})[dayKey(iso)]||{};
-  return Object.entries(m).map(([id,e])=>({id,d:(e&&e.d)||'Outras despesas',v:+(e&&e.v)||0,ts:(e&&e.ts)||0})).filter(e=>e.v>0).sort((a,b)=>a.ts-b.ts);
+  return Object.entries(m).map(([id,e])=>({id,d:(e&&e.d)||'Outras despesas',v:+(e&&e.v)||0,ts:(e&&e.ts)||0,k:exKind(e||{})})).filter(e=>e.v>0).sort((a,b)=>a.ts-b.ts);
 }
 function dayExpense(iso){
   const acts=expActs().filter(x=>x.day===iso), ex=expExtras(iso);
@@ -1558,24 +1558,51 @@ function spendHTML(a,p){
 function spendSheet(id){
   const a=S.acts[id]; if(!a) return; const cur=parseBRL(a.paid), fd=firstDay(id);
   openSheet(`<h3>${esc(a.name)}</h3><p class="help" style="margin:-4px 0 12px">Valor gasto de fato${fd?`. Entra nos gastos de ${dayShort(fd)}`:''}, feita ou não a atividade.</p>
-  <div class="field"><label for="spv">Valor realizado (R$)</label><input id="spv" class="money" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${cur?fmtNum(cur):''}"></div>
+  <div class="field"><label for="spv">Valor realizado (R$)</label><input id="spv" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${cur?fmtNum(cur):''}"></div>
   <div class="btns"><button class="btn pri" data-ok data-act="spendok" data-id="${id}">OK</button>${cur?`<button class="btn danger" data-act="spenddel" data-id="${id}">Remover valor</button>`:''}<button class="btn" data-act="sheetclose">Cancelar</button></div>`,true);
   setTimeout(()=>{ const i=$('#spv'); if(i){ i.focus(); i.select(); } },260);
 }
-const EXQUICK=['Combustível','Estacionamento','Lanche','Mercado','Souvenir','Pedágio'];
-function extraSheet(iso){
-  openSheet(`<h3>Outra despesa · ${dayShort(iso)}</h3>
-  <div class="fchips" style="margin-bottom:10px">${EXQUICK.map(q=>`<button data-act="extrapick" data-v="${q}">${q}</button>`).join('')}</div>
-  <div class="field"><label for="exd">Descrição</label><input id="exd" type="text" autocomplete="off" placeholder="Combustível, souvenir, miudezas…"></div>
-  <div class="field"><label for="exv">Valor (R$)</label><input id="exv" class="money" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
-  <div class="btns"><button class="btn pri" data-ok data-act="extraok" data-day="${iso}">OK</button><button class="btn" data-act="sheetclose">Cancelar</button></div>`,true);
-  setTimeout(()=>{ const i=$('#exv'); if(i) i.focus(); },260);
+/* Categorias de despesas avulsas */
+const EXK=[['alim','🍔','Alimentação'],['transp','🚕','Uber, táxi e transporte'],['comb','⛽','Combustível e pedágio'],['estac','🅿️','Estacionamento'],['mercado','🛒','Mercado'],['compras','🛍️','Compras e souvenir'],['passeio','🎟','Ingressos e passeios'],['saude','💊','Farmácia e saúde'],['gorjeta','💵','Gorjeta e taxas'],['outros','📌','Outros']];
+const exK = k => EXK.find(x=>x[0]===k)||EXK[EXK.length-1];
+function exKind(e){
+  if(e.k&&EXK.some(x=>x[0]===e.k)) return e.k;
+  const d=String(e.d||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  if(/uber|99|taxi|onibus|metro|transfer/.test(d)) return 'transp';
+  if(/combust|gasolina|etanol|pedag/.test(d)) return 'comb';
+  if(/estacion/.test(d)) return 'estac';
+  if(/mercado|supermerc/.test(d)) return 'mercado';
+  if(/souvenir|loja|compra|presente|roupa/.test(d)) return 'compras';
+  if(/ingresso|passeio|entrada/.test(d)) return 'passeio';
+  if(/farmac|remedio/.test(d)) return 'saude';
+  if(/gorjeta|taxa/.test(d)) return 'gorjeta';
+  if(/lanche|cafe|almoco|jantar|pipoca|bebida|sorvete|chocolate|refeic|restaur/.test(d)) return 'alim';
+  return 'outros';
 }
+function extraSheet(iso,id){
+  const e=id? ((((S.meta.exp||{})[dayKey(iso)])||{})[id]||{}) : {};
+  const k=id? exKind(e) : 'alim';
+  openSheet(`<h3>${id?'Editar despesa':'Outra despesa'} · ${dayShort(iso)}</h3><div id="exform" data-day="${iso}" data-id="${id||''}">
+  <div class="opts" style="margin-bottom:10px">${EXK.map(([c,ic,l])=>`<label><input type="radio" name="exk" value="${c}" ${c===k?'checked':''}>${ic} ${l}</label>`).join('')}</div>
+  <div class="field"><label for="exd">Descrição (opcional)</label><input id="exd" type="text" autocomplete="off" value="${esc(e.d||'')}" placeholder="Ex.: Uber até o Serra Park"></div>
+  <div class="two"><div class="field"><label for="exv">Valor (R$)</label><input id="exv" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${e.v?fmtNum(+e.v):''}"></div>
+  <div class="field"><label for="exday">Dia</label><select id="exday">${DAYS.map(d=>`<option value="${d.iso}" ${d.iso===iso?'selected':''}>${WD[d.wd]} ${d.n}</option>`).join('')}</select></div></div>
+  <div class="btns"><button class="btn pri" data-ok data-act="extraok">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button>${id?`<button class="btn danger" data-act="extradel" data-day="${iso}" data-id="${id}">Excluir</button>`:''}</div></div>`,true);
+  setTimeout(()=>{ const i=$('#exv'); if(i){ i.focus(); i.select&&i.select(); } },260);
+}
+/* Máscara de dinheiro: dígitos entram pela direita (12345 → 123,45) */
+function moneyMask(el){
+  const dg=String(el.value||'').replace(/\D/g,'').replace(/^0+/,'').slice(0,11);
+  el.value= dg? fmtNum(parseInt(dg,10)/100) : '';
+  try{ el.setSelectionRange(el.value.length,el.value.length); }catch(_){}
+}
+const MONEY_SEL='input.money, #editform input[name="paid"], #editform input[name="est"], input[data-bind$=".paid"], input[data-bind$=".est"]';
+document.addEventListener('input',e=>{ const t=e.target; if(t&&t.matches&&t.matches(MONEY_SEL)) moneyMask(t); },true);
 function dayExpSheet(iso){
   const {acts,ex,total}=dayExpense(iso);
   let h=`<h3>Gastos de ${dayShort(iso)}</h3><div class="extop"><span>Total do dia</span><b>${fmtBRL(total)}</b></div>`;
   h+=acts.map(x=>`<button class="exr" data-act="spend" data-id="${x.a.id}"><span class="grow">${esc(x.a.name)}<small>${EXCAT[x.a.cat]||'Outros'}</small></span><b>${fmtBRL(x.v)}</b></button>`).join('');
-  h+=ex.map(e=>`<div class="exr"><span class="grow">${esc(e.d)}<small>Outras despesas</small></span><b>${fmtBRL(e.v)}</b><button class="x" data-act="extradel" data-day="${iso}" data-id="${e.id}" aria-label="Apagar ${esc(e.d)}">×</button></div>`).join('');
+  h+=ex.map(e=>`<button class="exr" data-act="extraedit" data-day="${iso}" data-id="${e.id}"><span class="grow">${exK(e.k)[1]} ${esc(e.d)}<small>${exK(e.k)[2]} · toque para editar</small></span><b>${fmtBRL(e.v)}</b></button>`).join('');
   if(!acts.length&&!ex.length) h+='<div class="empty">Nada lançado neste dia.</div>';
   h+=`<div class="btns"><button class="btn pri" data-act="extra" data-day="${iso}">＋ Outra despesa</button><button class="btn" data-act="extrato">Extrato da viagem</button></div>`;
   openSheet(h);
@@ -1585,7 +1612,7 @@ function despesasHTML(){
   T.acts.forEach(x=>{ const k=EXCAT[x.a.cat]||'Atrações'; cats[k]=(cats[k]||0)+x.v; });
   const order=['Passagens','Transporte','Hospedagem','Carro','Restaurantes','Atrações'];
   let h=`<div class="extop"><span>Total realizado na viagem</span><b>${fmtBRL(T.total)}</b></div>`;
-  h+=`<table class="excat">${order.map(k=>`<tr><td>${k}</td><td>${cats[k]?fmtBRL(cats[k]):'—'}</td></tr>`).join('')}<tr><td>Outras despesas</td><td>${T.extras?fmtBRL(T.extras):'—'}</td></tr></table>`;
+  h+=`<table class="excat">${order.map(k=>`<tr><td>${k}</td><td>${cats[k]?fmtBRL(cats[k]):'—'}</td></tr>`).join('')}<tr><td>Outras despesas</td><td>${T.extras?fmtBRL(T.extras):'—'}</td></tr>${(()=>{ const c={}; DAYS.forEach(d=>expExtras(d.iso).forEach(e=>c[e.k]=(c[e.k]||0)+e.v)); return EXK.filter(([k])=>c[k]).map(([k,ic,l])=>`<tr><td style="padding-left:16px;color:var(--muted)">${ic} ${l}</td><td style="color:var(--muted)">${fmtBRL(c[k])}</td></tr>`).join(''); })()}</table>`;
   h+='<p class="help" style="margin-top:8px">Só o que foi lançado como gasto. A previsão de gastos fica em “Estimativa dos fixos”.</p>';
   const days=DAYS.map(d=>[d.iso,dayExpense(d.iso)]).filter(([,e])=>e.total>0);
   const orphan=T.acts.filter(x=>!DAYS.some(d=>d.iso===x.day));
@@ -1593,7 +1620,7 @@ function despesasHTML(){
   days.forEach(([iso,e])=>{
     h+=`<div class="exday"><span>${dayShort(iso)}</span><span>${fmtBRL(e.total)}</span></div>`;
     h+=e.acts.map(x=>`<button class="exr" data-act="spend" data-id="${x.a.id}"><span class="grow">${esc(x.a.name)}<small>${EXCAT[x.a.cat]||'Outros'}</small></span><b>${fmtBRL(x.v)}</b></button>`).join('');
-    h+=e.ex.map(x=>`<div class="exr"><span class="grow">${esc(x.d)}<small>Outras despesas</small></span><b>${fmtBRL(x.v)}</b></div>`).join('');
+    h+=e.ex.map(x=>`<button class="exr" data-act="extraedit" data-day="${iso}" data-id="${x.id}"><span class="grow">${exK(x.k)[1]} ${esc(x.d)}<small>${exK(x.k)[2]}</small></span><b>${fmtBRL(x.v)}</b></button>`).join('');
   });
   if(orphan.length){ h+=`<div class="exday"><span>Fora do roteiro</span><span>${fmtBRL(orphan.reduce((s,x)=>s+x.v,0))}</span></div>`;
     h+=orphan.map(x=>`<button class="exr" data-act="spend" data-id="${x.a.id}"><span class="grow">${esc(x.a.name)}<small>${EXCAT[x.a.cat]||'Outros'}</small></span><b>${fmtBRL(x.v)}</b></button>`).join(''); }
@@ -1803,8 +1830,13 @@ document.addEventListener('click',e=>{
     case 'spenddel': closeSheet(); commit({['acts.'+id+'.paid']:''}); toast('Valor removido'); break;
     case 'extra': extraSheet(day); break;
     case 'extrapick': { const i=$('#exd'); if(i) i.value=v; const j=$('#exv'); if(j) j.focus(); break; }
-    case 'extraok': { const n=parseBRL(($('#exv')||{}).value); if(!n){ toast('Digite o valor'); break; } const d=(($('#exd')||{}).value||'').trim()||'Outras despesas'; closeSheet(); commit({['meta.exp.'+dayKey(day)+'.'+uid()]:{d,v:n,ts:Date.now()}}); toast('Despesa lançada: '+fmtBRL(n)); break; }
-    case 'extradel': commit({['meta.exp.'+dayKey(day)+'.'+id]:DEL}); dayExpSheet(day); break;
+    case 'extraok': { const r=$('#exform'); const n=parseBRL(($('#exv')||{}).value); if(!n){ toast('Digite o valor'); break; }
+      const kk=(r.querySelector('[name="exk"]:checked')||{}).value||'outros'; const d=(($('#exd')||{}).value||'').trim()||exK(kk)[2];
+      const oday=r.dataset.day, oid=r.dataset.id, nday=($('#exday')||{}).value||oday; const old=oid? ((((S.meta.exp||{})[dayKey(oday)])||{})[oid]||{}) : {};
+      const upd={}; const nid=oid||uid(); if(oid&&nday!==oday) upd['meta.exp.'+dayKey(oday)+'.'+oid]=DEL;
+      upd['meta.exp.'+dayKey(nday)+'.'+nid]={d,v:n,k:kk,ts:old.ts||Date.now()}; closeSheet(); commit(upd); toast((oid?'Despesa atualizada: ':'Despesa lançada: ')+fmtBRL(n)); break; }
+    case 'extraedit': extraSheet(day,id); break;
+    case 'extradel': if(confirm('Excluir esta despesa?')){ commit({['meta.exp.'+dayKey(day)+'.'+id]:DEL}); dayExpSheet(day); toast('Despesa excluída'); } break;
     case 'dayexp': dayExpSheet(day); break;
     case 'extrato': goExtrato(); break;
     case 'theme': setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); break;
