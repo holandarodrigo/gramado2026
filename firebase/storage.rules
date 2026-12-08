@@ -1,0 +1,21 @@
+rules_version = '2';
+// Storage: arquivos de reserva, documentos dos viajantes e foto do topo.
+// Só os participantes; envio limitado a PDF ou imagem de até 20 MB.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function participante() {
+      return request.auth != null
+        && request.auth.token.email.lower() in [
+          'holanda_rodrigo@hotmail.com',
+          'cynthia.pimenta@hotmail.com'
+        ];
+    }
+    match /trips/{tripId}/{allPaths=**} {
+      allow read, delete: if participante();
+      allow create, update: if participante()
+        && request.resource.size < 20 * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*')
+            || request.resource.contentType == 'application/pdf');
+    }
+  }
+}

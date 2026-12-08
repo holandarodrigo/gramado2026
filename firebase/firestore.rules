@@ -1,0 +1,16 @@
+rules_version = '2';
+// Firestore: só os participantes da viagem leem e gravam.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function participante() {
+      return request.auth != null
+        && request.auth.token.email.lower() in [
+          'holanda_rodrigo@hotmail.com',
+          'cynthia.pimenta@hotmail.com'
+        ];
+    }
+    match /trips/{tripId} {
+      allow read, write: if participante();
+    }
+  }
+}
