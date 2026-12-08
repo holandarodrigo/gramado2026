@@ -442,6 +442,21 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .iss.done .ig,.iss:has(.ichk input:checked) .ig{color:var(--muted)}
 .iss .icom{width:100%;margin-top:6px;border:1.5px dashed var(--line);border-radius:10px;padding:7px 9px;background:var(--field);font-size:13px;resize:vertical}
 .iss .ied{font-size:15px;padding:2px 4px;color:var(--muted)}
+.iss .isign{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted);padding:4px 10px;border:1.5px solid var(--line);border-radius:20px;background:transparent}
+.iss.ign .it{text-decoration:line-through;color:var(--muted)}
+.iss .igtag{display:inline-block;background:var(--line);color:var(--muted);border-radius:6px;padding:1px 6px;font-size:10.5px}
+.cg{margin:4px 0 6px}
+.cgt{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.cpills{display:flex;flex-wrap:wrap;gap:6px}
+.cpill{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden;max-width:100%}
+.cpill .cpv{display:flex;flex-direction:column;align-items:flex-start;padding:5px 8px;background:none;border:0;color:inherit;min-width:0;text-align:left}
+.cpill .cpv code{font-size:14px;font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
+.cpill .cpv small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.cpill .cpc{border:0;border-left:1.5px solid var(--line);background:none;padding:0 8px;font-size:14px}
+.cadd{display:flex;gap:6px;margin-top:6px}
+.cadd input{flex:1;min-width:0;border:1.5px dashed var(--line);border-radius:10px;padding:7px 9px;background:var(--field);font-size:16px}
+.cadd .cpt{flex:.9}
+.cadd .btn{padding:6px 12px}
 .isscard{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--issue);border-radius:14px;padding:4px 12px;margin-bottom:10px}
 .isscard .iss:first-child{border-top:0}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
@@ -1189,17 +1204,40 @@ function whoPays(a,iso){ const g=a.age; if(!g||(g.free==null&&g.half==null)) ret
 function whoPaysChip(a,iso){ const L=whoPays(a,iso).filter(x=>x.r); if(!L.length) return ''; const n={free:0,half:0,full:0}; L.forEach(x=>n[x.r]++);
   return `<span class="chip info">👨‍👩‍👦 ${[n.full?n.full+' inteira'+(n.full>1?'s':''):'',n.half?n.half+' meia':'',n.free?n.free+' grátis':''].filter(Boolean).join(' · ')}</span>`; }
 /* ----- Código ligado a viajante ----- */
-const codeLines=a=>String(a.code||'').split(/\n|\s(?=N[º°o]\s*\d+\s*:)/).map(x=>x.trim()).filter(Boolean);
+const codeLines=a=>getCodes(a).map(x=>x.v);
+/* Códigos em pílulas: acts.<id>.codes.<cid> = {t: título/grupo, v: valor, who: viajante, o: ordem}.
+   Cards antigos guardavam texto corrido em a.code; ele é lido como pílulas e convertido na primeira edição. */
+function parseLegacyCodes(a){
+  const out=[]; let title='';
+  String(a.code||'').split(/\n|\s(?=N[º°o]\s*\d+\s*:)/).map(x=>x.trim()).filter(Boolean).forEach(line=>{
+    const legacyWho=((a.codeTrav||{})[ckey(line)])||'';
+    if(/:\s*$/.test(line)){ title=line.replace(/\s*:\s*$/,'').trim(); return; }
+    const m=line.match(/^(.{1,30}?)\s*:\s*(\S.*)$/);
+    if(m&&/[a-zà-ú]/i.test(m[1])&&!/^https?$/i.test(m[1])) out.push({t:m[1].trim(),v:m[2].trim(),who:legacyWho});
+    else out.push({t:title,v:line,who:legacyWho});
+  });
+  return out.map((x,i)=>Object.assign({id:'c'+i,o:i},x));
+}
+function getCodes(a){
+  if(!a) return [];
+  const m=a.codes; if(m&&typeof m==='object'&&Object.keys(m).length) return Object.entries(m).filter(([,x])=>x&&x.v).map(([id,x])=>Object.assign({id},x)).sort((x,y)=>(x.o||0)-(y.o||0));
+  return parseLegacyCodes(a);
+}
+function codesText(L){ let out=[], last=null; L.forEach(x=>{ if(x.t!==last){ if(x.t) out.push(x.t+':'); last=x.t; } out.push(x.v); }); return out.join('\n'); }
+function codesCommit(a,L){ const map={}; L.forEach((x,i)=>{ map[x.id&&!/^c\d+$/.test(x.id)?x.id:'k'+uid()+i]={t:x.t||'',v:x.v,who:x.who||'',o:i}; });
+  const list=Object.entries(map).map(([id,x])=>Object.assign({id},x));
+  commit({['acts.'+a.id+'.codes']:Object.keys(map).length?map:DEL,['acts.'+a.id+'.code']:codesText(list),['acts.'+a.id+'.codeTrav']:DEL}); }
+function codeWho(x){ return x.who?trvName(x.who):''; }
 const ckey=c=>{ let h=5381; for(const ch of c) h=((h*33)^ch.charCodeAt(0))>>>0; return 'k'+h.toString(36); };
-function codeOwner(a,c){ const id=((a.codeTrav||{})[ckey(c)]); return id?trvName(id):''; }
+function codeOwner(a,c){ const x=getCodes(a).find(y=>y.v===c); return x?codeWho(x):''; }
 /* ----- Resumo do dia para WhatsApp ----- */
 function dayText(iso){
   const d=DAYS.find(x=>x.iso===iso); const L=placements(iso); const out=[`*${dayShort(iso)}/${iso.slice(5,7)} · ${dayTitle(d)}*`];
-  stayActs(iso,['hotel','carro']).forEach(x=>{ const f=x.a.f||{}; out.push(`${x.a.cat==='hotel'?'🏨':'🚗'} ${x.a.name} (${x.lab})${x.a.cat==='hotel'&&f.address?'\n   📍 '+f.address:''}${x.a.code?'\n   🔑 '+codeLines(x.a).join(' · '):''}`); });
+  stayActs(iso,['hotel','carro']).forEach(x=>{ const f=x.a.f||{}; out.push(`${x.a.cat==='hotel'?'🏨':'🚗'} ${x.a.name} (${x.lab})${x.a.cat==='hotel'&&f.address?'\n   📍 '+f.address:''}${getCodes(x.a).length?'\n   🔑 '+codeLines(x.a).join(' · '):''}`); });
   const line=(p,a)=>{ const f=a.f||{}; const r=[`${p.time?p.time+' · ':''}${a.name}${p.tag?' ('+p.tag+')':''}`];
     const where= a.cat==='voo'? [f.from&&f.to?f.from+' → '+f.to:'',f.dep?'sai '+f.dep:'',f.arr?'chega '+f.arr:''].filter(Boolean).join(' · ') : a.cat==='carro'? (((p.tag||'').startsWith('Dev')?f.dropoff:f.pickup)||'') : (f.address||'');
     if(where) r.push('   📍 '+where);
-    const cs=codeLines(a); if(cs.length) r.push('   🎟 '+cs.map(c=>{ const w=codeOwner(a,c); return c+(w?' ('+w+')':''); }).join(' · '));
+    const cs=getCodes(a); if(cs.length) r.push('   🎟 '+cs.map(c=>(c.t?c.t+' ':'')+c.v+(codeWho(c)?' ('+codeWho(c)+')':'')).join(' · '));
     if(a.hint) r.push('   ⚠ '+a.hint);
     return r.join('\n'); };
   const main=L.filter(([,p])=>p.role!=='opc'&&!['hotel','carro'].includes(S.acts[p.act].cat)), alt=L.filter(([,p])=>p.role==='opc'&&!['hotel','carro'].includes(S.acts[p.act].cat));
@@ -1216,7 +1254,7 @@ function dayTextSheet(iso){
 /* ----- Ingressos e códigos do dia ----- */
 function ticketItems(iso,list){
   const seen=new Set(), out=[];
-  const add=(a,pid,p,lab)=>{ if(seen.has(a.id)) return; const codes=String(a.code||'').split(/\n|\s(?=N[º°o]\s*\d+\s*:)/).map(x=>x.trim()).filter(Boolean); const booked=a.buy==='done'||((a.sched==='date'||a.sched==='time')&&a.schedDone);
+  const add=(a,pid,p,lab)=>{ if(seen.has(a.id)) return; const codes=getCodes(a); const booked=a.buy==='done'||((a.sched==='date'||a.sched==='time')&&a.schedDone);
     if(!codes.length&&!booked&&!filesOf(a.files).length) return; seen.add(a.id); out.push({a,pid,p,codes,lab,booked}); };
   stayActs(iso,['hotel','carro']).forEach(x=>add(x.a,x.pid,x.p,x.lab));
   (list||placements(iso)).forEach(([pid,p])=>{ const a=S.acts[p.act]; if(p.role==='opc'&&!p.done) return; add(a,pid,p,p.time||''); });
@@ -1226,7 +1264,7 @@ function ticketsSheet(iso){
   const L=ticketItems(iso,placements(iso));
   const h=L.map(x=>{ const cat=CAT[x.a.cat]||CAT.outro; const lbl=CODELBL[x.a.cat]||'Código'; const f=x.a.f||{};
     const meta=[x.lab, f.sector?'Setor: '+f.sector:'', x.booked?(ROUTE.includes(x.a.cat)||x.a.cat==='atracao'?'✔ Comprado':'✔ Reservado'):''].filter(Boolean).join(' · ');
-    return `<div class="tk"><h4><span style="--c:${cat.color};display:inline-flex">${ico(x.a.cat)}</span>${esc(x.a.name)}</h4><div class="meta">${esc(meta)}</div>${x.codes.map((c,i)=>`<div class="cl"><code>${esc(c)}</code>${codeOwner(x.a,c)?`<span class="who">${esc(codeOwner(x.a,c))}</span>`:''}<button class="btn" data-act="copytxt" data-v="${esc(c)}" aria-label="Copiar ${esc(lbl)}">📋</button></div>`).join('')||'<div class="help">Sem código registrado.</div>'}${filesOf(x.a.files).map(fx=>fileRow(fx,FTIPOS,'fdel',x.a.id)).join('')}${x.a.hint?`<div class="help" style="margin-top:6px">${esc(x.a.hint)}</div>`:''}<div class="btns" style="margin-top:6px"><button class="btn" data-act="goto" data-pid="${x.pid}">Abrir card</button></div></div>`; }).join('');
+    return `<div class="tk"><h4><span style="--c:${cat.color};display:inline-flex">${ico(x.a.cat)}</span>${esc(x.a.name)}</h4><div class="meta">${esc(meta)}</div>${x.codes.map((c,i)=>`${c.t&&(i===0||x.codes[i-1].t!==c.t)?`<div class="cgt" style="margin-top:6px">${esc(c.t)}</div>`:''}<div class="cl"><code>${esc(c.v)}</code>${codeWho(c)?`<span class="who">${esc(codeWho(c))}</span>`:''}<button class="btn" data-act="copytxt" data-v="${esc(c.v)}" aria-label="Copiar ${esc(lbl)}">📋</button></div>`).join('')||'<div class="help">Sem código registrado.</div>'}${filesOf(x.a.files).map(fx=>fileRow(fx,FTIPOS,'fdel',x.a.id)).join('')}${x.a.hint?`<div class="help" style="margin-top:6px">${esc(x.a.hint)}</div>`:''}<div class="btns" style="margin-top:6px"><button class="btn" data-act="goto" data-pid="${x.pid}">Abrir card</button></div></div>`; }).join('');
   openSheet(`<h3>🎟 Ingressos e reservas · ${dayShort(iso)}</h3>${h||'<div class="empty">Nada com código ou reserva neste dia.</div>'}`);
 }
 /* ----- Rota do dia no Google Maps ----- */
@@ -1361,11 +1399,31 @@ function mapsURL(a){
 }
 const CODELBL={onibus:'Nº da passagem',trem:'Nº da passagem',maritimo:'Nº da passagem',voo:'Localizador',carro:'Nº da reserva',hotel:'Nº da reserva',atracao:'Nº do ingresso',refeicao:'Nº da reserva',outro:'Código'};
 function codeHTML(a){
-  const show = a.buy!=='na' || a.sched==='date' || a.sched==='time' || ['carro','hotel',...ROUTE].includes(a.cat);
+  const show = a.buy!=='na' || a.sched==='date' || a.sched==='time' || ['carro','hotel',...ROUTE].includes(a.cat) || getCodes(a).length;
   if(!show) return '';
-  const lbl=CODELBL[a.cat]||'Código';
-  const cv=String(a.code||''); const rows=Math.max(1,cv.split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/26)),0));
-  return `<div class="codeline"><label>${lbl}</label><textarea class="codein" rows="${rows}" data-bind="acts.${a.id}.code" placeholder="${a.cat==='voo'?'ABC123':'preencher (vários códigos: um por linha)'}" autocomplete="off" spellcheck="false">${esc(cv)}</textarea></div>`;
+  const lbl=CODELBL[a.cat]||'Código'; const L=getCodes(a);
+  const groups=[]; L.forEach(x=>{ let g=groups.find(y=>y.t===(x.t||'')); if(!g){ g={t:x.t||'',L:[]}; groups.push(g); } g.L.push(x); });
+  const titles=[...new Set(L.map(x=>x.t).filter(Boolean))];
+  UI.cpt=UI.cpt||{}; const curT=UI.cpt[a.id]!=null?UI.cpt[a.id]:(L.length?L[L.length-1].t||'':'');
+  return `<div class="codeline" data-noexp><label>${lbl}${L.length>1?` · ${L.length}`:''}</label>
+   ${groups.map(g=>`<div class="cg">${g.t?`<div class="cgt">${esc(g.t)} · ${g.L.length}</div>`:''}<div class="cpills">${g.L.map(x=>`<span class="cpill"><button class="cpv" data-act="cpedit" data-id="${a.id}" data-v="${esc(x.id)}">${codeWho(x)?`<small>${esc(codeWho(x))}</small>`:''}<code>${esc(x.v)}</code></button><button class="cpc" data-act="copytxt" data-v="${esc(x.v)}" aria-label="Copiar">📋</button></span>`).join('')}</div></div>`).join('')}
+   <div class="cadd"><input class="cpt" data-id="${a.id}" list="cptl-${a.id}" value="${esc(curT)}" placeholder="Título (ex.: Planetário)" autocomplete="off"><input class="cpn" data-id="${a.id}" placeholder="${a.cat==='voo'?'Localizador':'Nº'} e Enter" autocomplete="off" spellcheck="false" enterkeyhint="enter"><button class="btn" data-act="cpadd" data-id="${a.id}" aria-label="Adicionar">＋</button><datalist id="cptl-${a.id}">${titles.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>`;
+}
+function cpAdd(aid){
+  const a=S.acts[aid]; if(!a) return; const n=document.querySelector(`.cpn[data-id="${aid}"]`), t=document.querySelector(`.cpt[data-id="${aid}"]`);
+  const vals=String(n&&n.value||'').split(/[\n;]+/).map(x=>x.trim()).filter(Boolean); if(!vals.length){ toast('Digite o número'); return; }
+  const title=(t&&t.value||'').trim(); UI.cpt=UI.cpt||{}; UI.cpt[aid]=title;
+  const L=getCodes(a).concat(vals.map(v=>({id:'',t:title,v,who:''})));
+  const ae=document.activeElement; const refocus=ae&&ae.classList&&ae.classList.contains('cpn'); if(ae&&ae.blur) ae.blur();
+  codesCommit(a,L); if(refocus) setTimeout(()=>{ const nn=document.querySelector(`.cpn[data-id="${aid}"]`); if(nn) nn.focus({preventScroll:true}); },60);
+}
+function cpSheet(aid,cid){
+  const a=S.acts[aid]; const x=getCodes(a).find(y=>y.id===cid); if(!x) return; const tv=travelers();
+  openSheet(`<h3>${esc(CODELBL[a.cat]||'Código')} · ${esc(a.name)}</h3><div id="cpform" data-id="${aid}" data-v="${esc(cid)}">
+   <div class="field"><label>Título (agrupa os códigos)</label><input type="text" name="t" value="${esc(x.t||'')}" placeholder="Ex.: Planetário, Admissão geral"></div>
+   <div class="field"><label>Número</label><input type="text" name="v" value="${esc(x.v)}" spellcheck="false" autocomplete="off"></div>
+   ${tv.length?`<div class="field"><label>De qual viajante</label><select name="who"><option value="">—</option>${tv.map(t=>`<option value="${t.id}" ${x.who===t.id?'selected':''}>${esc(t.nome)}</option>`).join('')}</select></div>`:''}
+   <div class="btns"><button class="btn pri" data-act="cpsave">Salvar</button><button class="btn" data-act="copytxt" data-v="${esc(x.v)}">📋 Copiar</button><button class="btn danger" data-act="cpdel">Excluir</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
 function cardHTML(pid,p,i,list){
   const a=S.acts[p.act]; const cat=CAT[a.cat]||CAT.outro; const open=UI.open.has(pid);
@@ -1386,7 +1444,7 @@ function expandHTML(pid,p,a){
   if(a.hint) h+=`<div class="note xhint">${esc(a.hint)}</div>`;
   // 2. ações rápidas
   const tel=String(f.phone||'').replace(/[^\d+]/g,'');
-  const qa=[mu?`<a class="btn" target="_blank" rel="noopener" href="${mu}">📍 Maps</a>`:'', tel?`<a class="btn" href="tel:${tel}">📞 Ligar</a>`:'', a.code?`<button class="btn" data-act="copycode" data-id="${a.id}">📋 Copiar código</button>`:''].filter(Boolean).join('');
+  const qa=[mu?`<a class="btn" target="_blank" rel="noopener" href="${mu}">📍 Maps</a>`:'', tel?`<a class="btn" href="tel:${tel}">📞 Ligar</a>`:'', getCodes(a).length?`<button class="btn" data-act="copycode" data-id="${a.id}">📋 Copiar ${getCodes(a).length>1?'todos os códigos':'código'}</button>`:''].filter(Boolean).join('');
   if(qa) h+=`<div class="btns xquick">${qa}</div>`;
   // 3. custo (o status já aparece no card e no painel de reserva)
   if(a.cost && a.cat==='atracao') h+=`<div class="chips" style="margin:0 0 6px">${a.cost==='free'?'<span class="chip free">🆓 Grátis</span>':'<span class="chip paid">💰 Pago</span>'}</div>`;
@@ -1407,8 +1465,6 @@ function expandHTML(pid,p,a){
     <div class="prow"><label>${a.schedDone?(a.sched==='time'?'Data e hora marcadas':'Data marcada'):(a.sched==='time'?'Data e hora a marcar':'Data a marcar')}</label><input class="fi" type="date" data-bind="acts.${a.id}.schedDate" value="${esc(a.schedDate)}">${a.sched==='time'?`<input class="fi" type="time" data-bind="acts.${a.id}.schedTime" value="${esc(a.schedTime)}">`:''}</div>`; }
   if(hasBook) h+=`<div class="prow"><label>Valor gasto</label><input class="fi" type="text" inputmode="decimal" placeholder="R$" data-bind="acts.${a.id}.paid" value="${esc(a.paid)}"></div>`;
   h+=`<div class="prow"><label>Estimativa</label><input class="fi" type="text" inputmode="decimal" placeholder="R$ (para orçar)" data-bind="acts.${a.id}.est" value="${esc(a.est||'')}"></div>`;
-  const tvs=travelers(), cls=codeLines(a);
-  if(tvs.length&&cls.length) h+=`<div class="prow" style="align-items:flex-start"><label>${CODELBL[a.cat]||'Código'} de quem</label><div style="display:grid;gap:6px;flex:1">${cls.map(c=>`<div class="cown"><code>${esc(c)}</code><select class="fi" data-bind="acts.${a.id}.codeTrav.${ckey(c)}"><option value="">—</option>${tvs.map(t=>`<option value="${t.id}" ${((a.codeTrav||{})[ckey(c)])===t.id?'selected':''}>${esc(t.nome.split(' ')[0])}</option>`).join('')}</select></div>`).join('')}</div></div>`;
   h+='</div></div>';
   const wp=whoPays(a,p.day);
   if(wp.length) h+=`<div class="xsec"><h4>👨‍👩‍👦 Quem paga neste dia</h4><ul class="detlist">${wp.map(x=>`<li><b>${esc(x.t.nome.split(' ')[0])}</b>${x.age!=null?' ('+x.age+')':''}: ${x.r?PAYL[x.r]:'sem data de nascimento'}</li>`).join('')}</ul></div>`;
@@ -1452,8 +1508,8 @@ function pendCard(x){
 function pendView(){
   const L=pendList(); const need=L.filter(x=>x.any); const done=L.filter(x=>x.done);
   const must=need.filter(x=>x.ess&&x.a.req!=='rec'); const rec=need.filter(x=>x.ess&&x.a.req==='rec'); const opt=need.filter(x=>!x.ess);
-  const IS=issues(); const iOpen=IS.filter(x=>!x.done), iDone=IS.filter(x=>x.done);
-  let h=`<div class="kpis k4"><div class="kpi must"><b>${must.length}</b><span>obrigatórios</span></div><div class="kpi recc"><b>${rec.length+opt.length}</b><span>recomendados</span></div><div class="kpi iss"><b>${iOpen.length}</b><span>problemas</span></div><div class="kpi grn"><b>${done.length+iDone.length}</b><span>resolvidos</span></div></div>`;
+  const IS=issues(); const iOpen=IS.filter(x=>!x.done&&!x.ign), iDone=IS.filter(x=>x.done||x.ign);
+  let h=`<div class="kpis k4"><div class="kpi must"><b>${must.length}</b><span>obrigatórios</span></div><div class="kpi recc"><b>${rec.length+opt.length}</b><span>recomendados</span></div><div class="kpi iss"><b>${iOpen.length}</b><span>problemas</span></div><div class="kpi grn"><b>${done.length+iDone.length}</b><span>resolvidos ou ignorados</span></div></div>`;
   h+=`<h2 class="sec sech">🛒 Falta comprar ou reservar</h2>`;
   h+= must.length? must.map(pendCard).join('') : '<div class="empty">Nada obrigatório pendente. 🎉</div>';
   if(rec.length) h+=rec.map(pendCard).join('');
@@ -1461,14 +1517,14 @@ function pendView(){
   h+=`<h2 class="sec sech">⚠️ Problemas a resolver</h2>`;
   h+= iOpen.length? `<div class="isscard">${iOpen.map(issueRow).join('')}</div>` : '<div class="empty">Nenhum problema em aberto.</div>';
   h+=`<div class="btns" style="margin:-2px 0 6px"><button class="btn" data-act="issnew">＋ Novo ponto</button></div>`;
-  if(done.length||iDone.length){ h+=`<h2 class="sec">✔ Resolvidos</h2>`+done.map(x=>`<div class="prowcard" style="--c:var(--ok)"><h4>✔ ${esc(x.a.name)}</h4><div class="where">${x.a.code?'Nº '+esc(x.a.code)+' · ':''}${x.pls.map(([,p])=>dayShort(p.day)).join(', ')}</div></div>`).join('');
+  if(done.length||iDone.length){ h+=`<h2 class="sec">✔ Resolvidos e ignorados</h2>`+done.map(x=>`<div class="prowcard" style="--c:var(--ok)"><h4>✔ ${esc(x.a.name)}</h4><div class="where">${x.a.code?'Nº '+esc(x.a.code)+' · ':''}${x.pls.map(([,p])=>dayShort(p.day)).join(', ')}</div></div>`).join('');
     if(iDone.length) h+=`<div class="isscard" style="border-left-color:var(--ok)">${iDone.map(issueRow).join('')}</div>`; }
   return h;
 }
 /* ----- Conflitos e pontos de atenção ----- */
-function issues(){ const m=(S.meta&&S.meta.issues)||{}; return Object.entries(m).filter(([,x])=>x&&typeof x==='object'&&x.t).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>(!!a.done-!!b.done)||((a.o||0)-(b.o||0))); }
+function issues(){ const m=(S.meta&&S.meta.issues)||{}; return Object.entries(m).filter(([,x])=>x&&typeof x==='object'&&x.t).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>(!!(a.done||a.ign)-!!(b.done||b.ign))||((a.o||0)-(b.o||0))); }
 function issueRow(x){
-  return `<div class="iss ${x.done?'done':''}"><label class="ichk"><input type="checkbox" aria-label="Resolvido" data-bind="meta.issues.${x.id}.done" ${x.done?'checked':''}></label><div class="ibody">${x.g?`<div class="ig">${esc(x.g)}</div>`:''}<div class="it">${esc(x.t)}</div><textarea class="icom" rows="${x.c?2:1}" data-bind="meta.issues.${x.id}.c" placeholder="Comentário…">${esc(x.c||'')}</textarea></div><button class="ied" data-act="issedit" data-id="${x.id}" aria-label="Editar ponto">✏️</button></div>`;
+  return `<div class="iss ${x.done?'done':''} ${x.ign?'ign':''}"><label class="ichk"><input type="checkbox" aria-label="Resolvido" data-bind="meta.issues.${x.id}.done" ${x.done?'checked':''} ${x.ign?'disabled':''}></label><div class="ibody">${x.g||x.ign?`<div class="ig">${x.ign?'<span class="igtag">Ignorado</span> ':''}${esc(x.g||'')}</div>`:''}<div class="it">${esc(x.t)}</div><textarea class="icom" rows="${x.c?2:1}" data-bind="meta.issues.${x.id}.c" placeholder="Comentário…">${esc(x.c||'')}</textarea>${x.done?'':`<button class="isign" data-act="issign" data-id="${x.id}">${x.ign?'↺ Voltar a considerar':'⊘ Ignorar'}</button>`}</div><button class="ied" data-act="issedit" data-id="${x.id}" aria-label="Editar ponto">✏️</button></div>`;
 }
 function issueSheet(id){
   const x=id? ((S.meta.issues||{})[id]||{}) : {};
@@ -1738,7 +1794,7 @@ function goExtrato(){
   closeSheet(); UI.tab='info'; UI.infoOpen.despesas=true; saveUI(); render();
   setTimeout(()=>{ const el=$('#despesas'); if(el) el.scrollIntoView({block:'start'}); },60);
 }
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&['spv','exv','exd'].includes(e.target.id)){ e.preventDefault(); const b=$('#sheet [data-ok]'); if(b) b.click(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cpn')){ e.preventDefault(); cpAdd(e.target.dataset.id); return; } if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cpt')){ e.preventDefault(); const n=document.querySelector(`.cpn[data-id="${e.target.dataset.id}"]`); if(n) n.focus(); return; } if(e.key==='Enter'&&['spv','exv','exd'].includes(e.target.id)){ e.preventDefault(); const b=$('#sheet [data-ok]'); if(b) b.click(); } });
 
 /* ---------- Sheets de ação ---------- */
 function menuSheet(pid){
@@ -1824,7 +1880,7 @@ function editSheet(pid,newDay){
    <div class="field"><label>Agendamento</label>${optc('sched',a.sched,[['none','Nenhum','var(--muted)'],['open','∞ Bilhete aberto (sem data)'],['date','📅 Data marcada'],['time','⏰ Horário marcado']])}</div>
    <div id="schedbox"><div class="field"><label>Situação</label>${optc('schedDone',a.schedDone?'1':'0',[['0','A marcar','var(--must)'],['1','Já marcado','var(--okfill)']])}</div>
    <div class="two"><div class="field" id="fdate"><label id="ldate">Data</label><input type="date" name="schedDate" value="${esc(a.schedDate)}"></div><div class="field" id="ftime"><label id="ltime">Hora</label><input type="time" name="schedTime" value="${esc(a.schedTime)}"></div></div></div>
-   <div class="field"><label>${CODELBL[a.cat]||'Código'} (vários: um por linha)</label><textarea name="code" rows="3" style="min-height:70px" spellcheck="false">${esc(a.code)}</textarea></div><div class="two"><div class="field"><label>Valor pago</label><input type="text" name="paid" inputmode="decimal" value="${esc(a.paid)}" placeholder="R$"></div><div class="field"><label>Estimativa</label><input type="text" name="est" inputmode="decimal" value="${esc(a.est||'')}" placeholder="R$ para orçar"></div></div>
+   <div class="field"><label>${CODELBL[a.cat]||'Código'}</label><div class="help" style="margin:0">${isNew?'Salve a atividade e adicione os números direto no card, um por vez (Enter cria cada um).':'Os números ficam no card, em pílulas: digite o título uma vez e cada Enter cria um número.'}</div></div><div class="two"><div class="field"><label>Valor pago</label><input type="text" name="paid" inputmode="decimal" value="${esc(a.paid)}" placeholder="R$"></div><div class="field"><label>Estimativa</label><input type="text" name="est" inputmode="decimal" value="${esc(a.est||'')}" placeholder="R$ para orçar"></div></div>
    <div class="field"><label>Prioridade da compra ou reserva</label>${optc('req',a.req||'must',[['must','Obrigatória ou esgota','var(--must)'],['rec','Recomendada','var(--recc)']])}</div>
    <div class="field"><label>Aviso curto (aparece em destaque)</label><input type="text" name="hint" value="${esc(a.hint)}"></div></div>
   <div class="fgroup"><h4>Funcionamento</h4><div class="field"><label>Dias em que abre (nenhum marcado = sem restrição conhecida)</label><div class="cbx">${WD.map((n,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${wd.includes(i)?'checked':''}>${n}</label>`).join('')}</div></div></div>
@@ -1851,7 +1907,7 @@ function saveEdit(){
   const day=g('day'); const sched=g('sched'); const buy=g('buy');
   let schedDone=g('schedDone')==='1'; if(sched!=='date'&&sched!=='time') schedDone=false;
   if(buy==='done'&&old.buy!=='done'&&sched==='date'&&!schedDone) schedDone=true;
-  const act=Object.assign({},old,{cat,name,cover:g('cover')||null,cost:g('cost')||null,buy,sched,schedDone,schedDate:(sched==='date'||sched==='time')?g('schedDate'):'',schedTime:sched==='time'?g('schedTime'):'',code:g('code').trim(),paid:g('paid').trim(),est:g('est').trim(),req:g('req'),hint:g('hint').trim(),mapq:g('mapq').trim(),openWd:wd.length?wd:null,f,details,notes:g('notes'),dur:g('dur').trim(),durEst:(g('dur').trim()===(old.dur||''))?!!old.durEst:false});
+  const act=Object.assign({},old,{cat,name,cover:g('cover')||null,cost:g('cost')||null,buy,sched,schedDone,schedDate:(sched==='date'||sched==='time')?g('schedDate'):'',schedTime:sched==='time'?g('schedTime'):'',code:old.code||'',paid:g('paid').trim(),est:g('est').trim(),req:g('req'),hint:g('hint').trim(),mapq:g('mapq').trim(),openWd:wd.length?wd:null,f,details,notes:g('notes'),dur:g('dur').trim(),durEst:(g('dur').trim()===(old.dur||''))?!!old.durEst:false});
   if(sched==='date'&&schedDone&&!act.schedDate) act.schedDate=day;
   { const af=g('ageFree').trim(), ah=g('ageHalf').trim(); act.age=(af===''&&ah==='')?null:{free:af===''?null:+af,half:ah===''?null:+ah}; }
   const upd={};
@@ -1905,6 +1961,12 @@ document.addEventListener('click',e=>{
     case 'fdel': { const x=((S.acts[id]||{}).files||{})[v]; if(x&&confirm('Excluir o arquivo "'+(x.nome||'')+'"? Ele some da nuvem para todos.')){ stDel(x.path); commit({['acts.'+id+'.files.'+v]:DEL}); toast('Arquivo excluído'); } break; }
     case 'ddel': { const x=(((S.meta.travelers||{})[id]||{}).docs||{})[v]; if(x&&confirm('Excluir o documento "'+(x.nome||'')+'"?')){ stDel(x.path); commit({['meta.travelers.'+id+'.docs.'+v]:DEL}); closeSheet(); toast('Documento excluído'); } break; }
     case 'daytext': dayTextSheet(day); break;
+    case 'cpadd': cpAdd(id); break;
+    case 'cpedit': cpSheet(id,v); break;
+    case 'cpsave': { const r=$('#cpform'); const a=S.acts[r.dataset.id]; const cid=r.dataset.v; const q=n=>{ const e=r.querySelector(`[name="${n}"]`); return e?e.value.trim():''; }; if(!q('v')){ toast('Informe o número'); break; }
+      const L=getCodes(a).map(x=>x.id===cid?Object.assign({},x,{t:q('t'),v:q('v'),who:q('who')}):x); closeSheet(); codesCommit(a,L); toast('Salvo'); break; }
+    case 'cpdel': { const r=$('#cpform'); const a=S.acts[r.dataset.id]; const cid=r.dataset.v; closeSheet(); codesCommit(a,getCodes(a).filter(x=>x.id!==cid)); toast('Número excluído'); break; }
+    case 'issign': { const x=(S.meta.issues||{})[id]||{}; commit({['meta.issues.'+id+'.ign']:x.ign?DEL:true}); toast(x.ign?'Voltou para a lista':'Ignorado'); break; }
     case 'cpfshow': UI.cpf=UI.cpf||{}; UI.cpf[id]=!UI.cpf[id]; render(); break;
     case 'tripedit': tripSheet(); break;
     case 'tripsave': { const r=$('#tripform'); const q=n=>r.querySelector(`[name="${n}"]`).value.trim(); const st=q('start'), en=q('end'); if(!st||!en||en<st){ toast('Confira as datas'); break; } closeSheet(); const la=parseFloat(q('lat').replace(',','.')), lo=parseFloat(q('lon').replace(',','.')); commit({'meta.trip.title':q('title')||'Viagem','meta.trip.sub':q('sub'),'meta.trip.start':st,'meta.trip.end':en,'meta.trip.city':q('city'),'meta.trip.lat':isFinite(la)?la:DEL,'meta.trip.lon':isFinite(lo)?lo:DEL}); toast('Viagem atualizada'); break; }
@@ -1929,7 +1991,7 @@ document.addEventListener('click',e=>{
       const items=$('#confform [name="items"]').value.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{ const i=line.indexOf(': '); const g=i<0?'Geral':line.slice(0,i).trim(); const t=i<0?line:line.slice(i+2).trim();
         const m=old.find(o=>!used.has(o.id)&&o.g===g&&o.t===t)||old.find(o=>!used.has(o.id)&&o.t===t); const id=m?m.id:'q'+uid(); used.add(id); return {id,g,t}; });
       closeSheet(); commit({'meta.confirm':items}); toast('Lista salva'); break; }
-    case 'copycode': { const a=S.acts[id]; const t=String(a&&a.code||''); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado')).catch(()=>toast(t)); break; }
+    case 'copycode': { const a=S.acts[id]; const t=getCodes(a).map(c=>(c.t?c.t+': ':'')+c.v).join('\n'); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado')).catch(()=>toast(t)); break; }
     case 'sheetclose': closeSheet(); break;
     case 'move': moveSheet(pid,'move'); break;
     case 'dup': moveSheet(pid,'dup'); break;
@@ -1993,7 +2055,8 @@ document.addEventListener('change',e=>{
   const val= el.type==='checkbox'? el.checked : el.value;
   commit({[b]:val},true);
 });
-document.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('codein')){ const t=e.target; t.style.height='auto'; t.style.height=t.scrollHeight+'px'; } if(e.target.id==='sq'){ const q=e.target.value; clearTimeout(window.__sq); window.__sq=setTimeout(()=>{ searchSheet(q); const i=$('#sq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); return; } if(e.target.id==='addq'){ const day=e.target.dataset.day; const q=e.target.value; clearTimeout(window.__aq); window.__aq=setTimeout(()=>{ addSheet(day,'all',q); const i=$('#addq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); } });
+document.addEventListener('paste',e=>{ const t=e.target; if(!(t.classList&&t.classList.contains('cpn'))) return; const txt=(e.clipboardData||window.clipboardData).getData('text'); if(/[\n;]/.test(txt.trim())){ e.preventDefault(); t.value=txt; cpAdd(t.dataset.id); } });
+document.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('cpt')){ UI.cpt=UI.cpt||{}; UI.cpt[e.target.dataset.id]=e.target.value; } if(e.target.classList&&e.target.classList.contains('codein')){ const t=e.target; t.style.height='auto'; t.style.height=t.scrollHeight+'px'; } if(e.target.id==='sq'){ const q=e.target.value; clearTimeout(window.__sq); window.__sq=setTimeout(()=>{ searchSheet(q); const i=$('#sq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); return; } if(e.target.id==='addq'){ const day=e.target.dataset.day; const q=e.target.value; clearTimeout(window.__aq); window.__aq=setTimeout(()=>{ addSheet(day,'all',q); const i=$('#addq'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length);} },250); } });
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ---------- Atualização de roteiro (v2) ---------- */
