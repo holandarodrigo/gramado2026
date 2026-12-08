@@ -445,6 +445,21 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .iss .isign{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted);padding:4px 10px;border:1.5px solid var(--line);border-radius:20px;background:transparent}
 .iss.ign .it{text-decoration:line-through;color:var(--muted)}
 .iss .igtag{display:inline-block;background:var(--line);color:var(--muted);border-radius:6px;padding:1px 6px;font-size:10.5px}
+.airow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.airow input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok)}
+.airow .grow{display:flex;flex-direction:column;min-width:0}
+.airow b{font-size:12.5px;color:var(--muted)}
+.airow span{font-size:14.5px;overflow-wrap:anywhere}
+.airow small{font-size:11.5px;margin-top:2px}
+.airow .cur{color:var(--muted)}
+.src{display:inline-block;align-self:flex-start;border-radius:6px;padding:1px 6px;font-weight:700}
+.src.t0,.src.t1{background:var(--okbg,rgba(34,139,84,.14));color:var(--ok)}
+.src.t2{background:rgba(42,108,176,.14);color:var(--info)}
+.src.t3{background:var(--line);color:var(--muted)}
+.src.t4{border:1.5px dashed var(--line);color:var(--muted)}
+.aibad{border-left:4px solid var(--warn);padding:6px 10px;margin:6px 0;display:flex;flex-direction:column;gap:2px}
+.aibad small{color:var(--muted)}
+.gsugg{margin:10px 0;overflow-x:auto}
 .cg{margin:4px 0 6px}
 .cgt{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
 .cpills{display:flex;flex-wrap:wrap;gap:6px}
@@ -538,6 +553,9 @@ window.GUIA_CONFIG = {
     appId: "1:000000000000:web:xxxxxxxx"
   }, */
   tripId: "gramado-2026",
+  /* IA (Firebase AI Logic + Gemini). recaptchaSiteKey: chave do site registrada no App Check (é pública).
+     recaptchaType: "enterprise" ou "v3", conforme o que foi escolhido no App Check. */
+  ai: { model: "gemini-3.8-flash", recaptchaSiteKey: "", recaptchaType: "enterprise", sdk: "12.19.0" },
   allowedEmails: ["holanda_rodrigo@hotmail.com", "cynthia.pimenta@hotmail.com"]
 };
 </script>
@@ -1251,6 +1269,207 @@ function dayTextSheet(iso){
   openSheet(`<h3>💬 Resumo do dia · ${dayShort(iso)}</h3><div class="field"><textarea id="daytxt" rows="16" readonly style="font-size:13.5px">${esc(t)}</textarea></div>
   <div class="btns"><button class="btn pri" data-act="copytxt" data-v="${esc(t)}">📋 Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn" data-act="sheetclose">Fechar</button></div>`);
 }
+
+/* ===================== IA: preencher cards (Gemini via Firebase AI Logic) =====================
+   Lê voucher/passagem/reserva (PDF ou foto) e/ou pesquisa na web para completar o card.
+   Regras de fonte: 1º confiabilidade (nível), 2º data mais recente. Divergência entre fontes boas
+   não preenche: vira pendência em "Problemas a resolver" e um aviso no card. */
+const AIX={};
+const AI_EXTRA=[['name','Nome'],['city','Cidade'],['date','Data'],['time','Horário'],['paid','Valor pago (R$)'],['openWd','Dias em que abre'],['dur','Tempo de visita'],['ageFree','Grátis até (anos)'],['ageHalf','Meia ou infantil até (anos)']];
+function aiLabel(k,cat){ const f=(FIELDS[cat]||[]).find(x=>x[0]===k); if(f) return f[1]; const e=AI_EXTRA.find(x=>x[0]===k); return e?e[1]:k; }
+/* Níveis de fonte. 1 = oficial; 2 = plataforma com dados do próprio estabelecimento; 3 = imprensa e guias; 4 = blogs, fóruns e o resto. */
+const SRC_T2=['google.com','maps.google','g.page','goo.gl','tripadvisor','booking.com','airbnb','expedia','hoteis.com','hotels.com','decolar','thefork','sympla','ingresso.com','eventim','bileto','eleventickets','getyourguide','civitatis','viator','kayak','skyscanner','latam.com','voegol','voeazul','movida','localiza','unidas'];
+const SRC_T3=['gzh.','gauchazh','g1.globo','globo.com','folha.uol','estadao','cnnbrasil','uol.com.br','terra.com.br','melhoresdestinos','viagemeturismo','quatrorodas','viajenaviagem','lonelyplanet','fodors','timeout','nytimes','correiodopovo','zerohora','jornaldegramado','gramadoinsite'];
+const SRC_T1_HINT=['.gov.br','.rs.gov','prefeitura','turismo.','natalluz','gramado.rs','canela.rs'];
+const SRC_NAME={1:'Oficial',2:'Plataforma',3:'Imprensa/guia',4:'Blog/fórum'};
+function host(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return String(u||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0]; } }
+function srcTier(s,name){
+  const h=(s.site||host(s.url)||'').toLowerCase(); if(!h) return 4;
+  if(s.official) return 1;
+  if(SRC_T1_HINT.some(x=>h.includes(x))) return 1;
+  const tok=String(name||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>=5);
+  if(tok.some(w=>h.replace(/[^a-z0-9]/g,'').includes(w))) return 1;
+  if(SRC_T2.some(x=>h.includes(x))) return 2;
+  if(SRC_T3.some(x=>h.includes(x))) return 3;
+  return 4;
+}
+/* Para horário e dias de funcionamento, o Tripadvisor costuma ficar desatualizado: cai um nível. */
+function fieldTier(k,s,name){ let t=srcTier(s,name); const h=(s.site||host(s.url)||'').toLowerCase(); if((k==='hours'||k==='openDays'||k==='openWd')&&h.includes('tripadvisor')) t=Math.min(4,t+1); return t; }
+const normV=v=>String(Array.isArray(v)?v.slice().sort().join(','):v==null?'':v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+function ageMonths(d){ if(!d) return null; const t=Date.parse(d.length===4?d+'-07-01':d.length===7?d+'-15':d); return isNaN(t)?null:(Date.now()-t)/2.63e9; }
+
+async function aiInit(){
+  if(AIX.ok) return AIX;
+  if(window.__AI_MOCK__){ Object.assign(AIX,window.__AI_MOCK__,{ok:true}); return AIX; }
+  if(!CFG.firebase) throw new Error('A IA precisa do Firebase configurado.');
+  const k=CFG.ai||{};
+  if(!k.recaptchaSiteKey) throw new Error('Falta a chave do App Check (reCAPTCHA) em GUIA_CONFIG.ai. Veja firebase/LEIA-ME.md.');
+  const v=k.sdk||'12.19.0', base='https://www.gstatic.com/firebasejs/'+v+'/';
+  const [appM,acM,aiM]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-app-check.js'),import(base+'firebase-ai.js')]);
+  /* Instância separada do Firebase só para a IA: login e sincronização do app seguem na versão atual, sem risco. */
+  const app=appM.getApps().find(a=>a.name==='ia')||appM.initializeApp(CFG.firebase,'ia');
+  const Prov=k.recaptchaType==='v3'?acM.ReCaptchaV3Provider:acM.ReCaptchaEnterpriseProvider;
+  try{ acM.initializeAppCheck(app,{provider:new Prov(k.recaptchaSiteKey),isTokenAutoRefreshEnabled:true}); }catch(e){}
+  const ai=aiM.getAI(app,{backend:new aiM.GoogleAIBackend()});
+  const model=k.model||'gemini-3.8-flash';
+  const mRead=aiM.getGenerativeModel(ai,{model,generationConfig:{responseMimeType:'application/json',temperature:0.1}});
+  const mWeb=aiM.getGenerativeModel(ai,{model,tools:[{googleSearch:{}}]});
+  AIX.read=async parts=>{ const r=await mRead.generateContent(parts); return r.response.text(); };
+  AIX.web=async prompt=>{ const r=await mWeb.generateContent(prompt); const rr=r.response; const c=(rr.candidates&&rr.candidates[0])||{}; const gm=c.groundingMetadata||{};
+    return {text:rr.text(),chunks:(gm.groundingChunks||[]).map(x=>x.web).filter(Boolean),entry:(gm.searchEntryPoint&&gm.searchEntryPoint.renderedContent)||''}; };
+  AIX.ok=true; return AIX;
+}
+function aiErr(e){ const m=String((e&&e.message)||e||''); if(/app.?check|attestation|recaptcha/i.test(m)) return 'App Check recusou a chamada. Confira o registro do app no App Check (firebase/LEIA-ME.md).'; if(/api.?key|not.?enabled|PERMISSION_DENIED|403/i.test(m)) return 'Firebase AI Logic não ativado no projeto (firebase/LEIA-ME.md).'; if(/quota|429|exhaust/i.test(m)) return 'Limite de uso da IA atingido. Tente mais tarde.'; return 'Falha na IA: '+m.slice(0,160); }
+function jsonFrom(t){ const s=String(t||''); const a=s.indexOf('{'), b=s.lastIndexOf('}'); if(a<0||b<a) throw new Error('resposta sem JSON'); return JSON.parse(s.slice(a,b+1)); }
+const fileB64=f=>new Promise((ok,ko)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=ko; r.readAsDataURL(f); });
+
+function aiFieldKeys(cat){ return (FIELDS[cat]||[]).map(x=>x[0]); }
+function aiReadPrompt(cat,known){
+  const cats=Object.entries(CAT).map(([k,v])=>k+' ('+v.label+')').join(', ');
+  const trav=travelers().map(t=>t.nome).join('; ');
+  return `Você extrai dados de um documento de viagem (passagem, voucher, reserva, ingresso ou comprovante) para preencher um card.
+Responda SÓ com JSON neste formato (omita o que não estiver no documento; não invente nada):
+{"cat":"uma de: ${cats}","name":"nome curto do serviço ou lugar","city":"cidade","date":"AAAA-MM-DD do uso/evento/check-in/retirada","time":"HH:MM","endDate":"AAAA-MM-DD (check-out/devolução, se houver)",
+"f":{ chaves possíveis por categoria: ${Object.entries(FIELDS).map(([c,L])=>c+': '+L.map(x=>x[0]).join('/')).join(' | ')} },
+"codes":[{"t":"título do grupo (ex.: Planetário, Admissão geral, Ida, Volta)","v":"número/localizador/código","traveler":"nome do passageiro ou titular, se houver"}],
+"paid":"valor total pago em reais, formato 1234,56","age":{"free":idade máxima grátis,"half":idade máxima meia/infantil},"details":[{"k":"rótulo","v":"regra importante: cancelamento, tolerância, o que levar"}]}
+Regras: datas e horas exatamente como no documento; um item em "codes" para cada número; viajantes cadastrados: ${trav||'nenhum'}.
+${cat?'Categoria atual do card: '+cat+'.':''} ${known?'Card atual: '+known:''}`;
+}
+function aiWebPrompt(a,need){
+  const city=a.city||dayPlace((actPlacements(a.id)[0]||[,{day:DAYS[0].iso}])[1].day).city||trip().city||'';
+  const keys=need.map(k=>`"${k}" (${aiLabel(k,a.cat)})`).join(', ');
+  return `Pesquise na web dados ATUAIS de "${a.name}"${city?' em '+city:''} (categoria: ${(CAT[a.cat]||CAT.outro).label}). Data da visita: ${(actPlacements(a.id)[0]||[,{}])[1].day||trip().start||''}.
+Campos: ${keys}. "openWd" é a lista de dias da semana em que abre (0=domingo ... 6=sábado). "ageFree"/"ageHalf" são idades máximas para grátis e meia/infantil.
+Fontes, por ordem de confiança: 1) site oficial, perfil oficial ou órgão público; 2) Google Maps/perfil da empresa, Tripadvisor, Booking, bilheterias oficiais; 3) imprensa e guias de viagem; 4) blogs e fóruns.
+Para cada campo, traga até 3 fontes com o valor que CADA uma informa e a data da informação. Se fontes boas discordarem, marque "conflict": true. Não invente: campo sem fonte fica de fora.
+Responda SÓ com JSON: {"fields":{"chave":{"value":"valor escolhido","sources":[{"site":"dominio.com","url":"https://...","date":"AAAA-MM-DD ou AAAA","value":"valor desta fonte","official":true|false}],"conflict":false}}}`;
+}
+/* Escolhe o valor de cada campo pela regra: nível da fonte, depois data. Divergência entre níveis 1–2 (ou 1–3 sem oficial) = conflito. */
+function aiDecide(a,raw,chunks){
+  const chunkHosts=(chunks||[]).map(c=>String(c.title||host(c.uri)).toLowerCase().replace(/^www\./,''));
+  const verified=s=>!chunkHosts.length||chunkHosts.some(h=>h&&(String(s.site||host(s.url)).toLowerCase().includes(h)||h.includes(String(s.site||host(s.url)).toLowerCase())));
+  const out=[];
+  Object.entries((raw&&raw.fields)||{}).forEach(([k,o])=>{
+    if(!o) return; let S0=(o.sources||[]).filter(s=>s&&(s.value!=null||o.value!=null)).map(s=>Object.assign({},s,{value:s.value!=null?s.value:o.value}));
+    S0=S0.map(s=>{ const ok=verified(s); return Object.assign(s,{tier:ok?fieldTier(k,s,a.name):4,unverified:!ok}); });
+    if(!S0.length){ return; }
+    S0.sort((x,y)=>x.tier-y.tier||((ageMonths(x.date)??999)-(ageMonths(y.date)??999)));
+    const best=S0[0]; const good=S0.filter(s=>s.tier<=Math.max(2,best.tier===1?2:3));
+    const vals=[...new Set(good.map(s=>normV(s.value)))];
+    const conflict=(vals.length>1&&!(best.tier===1&&good.filter(s=>s.tier===1).every(s=>normV(s.value)===normV(best.value))))||(o.conflict&&vals.length>1);
+    const old=ageMonths(best.date)!=null&&ageMonths(best.date)>12;
+    out.push({k,value:best.value,src:best,all:S0,conflict,weak:best.tier>=4||old,old});
+  });
+  return out;
+}
+function aiCurrent(a,k){ if(k==='name') return a.name; if(k==='city') return a.city||''; if(k==='date') return a.schedDate||''; if(k==='time') return a.schedTime||''; if(k==='paid') return a.paid||''; if(k==='openWd') return (a.openWd||[]).length?a.openWd.map(i=>WD[i]).join(', '):''; if(k==='dur') return a.dur||''; if(k==='ageFree') return a.age&&a.age.free!=null?a.age.free:''; if(k==='ageHalf') return a.age&&a.age.half!=null?a.age.half:''; return (a.f||{})[k]||''; }
+function aiShow(k,v){ if(k==='openWd'&&Array.isArray(v)) return v.map(i=>WD[+i]).filter(Boolean).join(', '); return String(v==null?'':v); }
+
+/* Folha da IA: escolher arquivo e/ou pesquisar na web */
+function aiSheet(actId,day){
+  const a=actId?S.acts[actId]:null; UI.aiCtx={actId:actId||'',day:day||UI.day};
+  openSheet(`<h3>✨ ${a?'Completar com IA · '+esc(a.name):'Criar card com IA'}</h3><div id="aiform">
+   <div class="field"><label>Voucher, passagem, reserva ou ingresso (PDF ou foto, opcional)</label><input type="file" id="aifile" accept="application/pdf,image/*"></div>
+   ${a?'':`<div class="field"><label>Ou só o nome do lugar (a IA pesquisa o resto)</label><input type="text" name="ainame" placeholder="Ex.: Casa da Velha Bruxa, Gramado"></div>
+   <div class="field"><label>Categoria (se for só pelo nome)</label><select name="aicat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${k==='atracao'?'selected':''}>${v.icon} ${v.label}</option>`).join('')}</select></div>`}
+   <label class="chkrow is-on"><input type="checkbox" name="aiweb" checked><span>Pesquisar na web o que faltar (fontes oficiais primeiro)</span></label>
+   ${canUpload()?'<label class="chkrow is-on"><input type="checkbox" name="aikeep" checked><span>Guardar o arquivo no card (📎)</span></label>':''}
+   <div class="help">Nada é gravado antes da sua conferência. Campos já preenchidos não são trocados sem você marcar. Informação divergente entre fontes não é preenchida: vira pendência.</div>
+   <div class="btns"><button class="btn pri" data-act="airun">✨ Analisar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
+}
+async function aiRun(){
+  const r=$('#aiform'); const ctx=UI.aiCtx||{}; const file=($('#aifile').files||[])[0]||null;
+  const web=r.querySelector('[name="aiweb"]').checked; const keep=!!(r.querySelector('[name="aikeep"]')||{}).checked;
+  const nm=((r.querySelector('[name="ainame"]')||{}).value||'').trim(); const pcat=((r.querySelector('[name="aicat"]')||{}).value)||'';
+  if(!file&&!ctx.actId&&!nm){ toast('Escolha um arquivo ou digite um nome'); return; }
+  if(file&&!(file.type==='application/pdf'||/^image\//.test(file.type))){ toast('Só PDF ou imagem'); return; }
+  if(file&&file.size>15*1024*1024){ toast('Arquivo grande demais para a IA (máx. 15 MB)'); return; }
+  openSheet(`<h3>✨ Analisando…</h3><div class="help" id="aistep">Preparando a IA…</div>`);
+  const step=t=>{ const e=$('#aistep'); if(e) e.textContent=t; };
+  try{
+    await aiInit();
+    const base=ctx.actId?clean(S.acts[ctx.actId]):Object.assign(defaultAct(pcat||'atracao'),{id:'',name:nm});
+    let doc=null;
+    if(file){ step('Lendo o documento…');
+      const known=ctx.actId?JSON.stringify({name:base.name,cat:base.cat,f:base.f,date:base.schedDate}):'';
+      doc=jsonFrom(await AIX.read([{text:aiReadPrompt(ctx.actId?base.cat:'',known)},{inlineData:{mimeType:file.type,data:await fileB64(file)}}]));
+      if(!ctx.actId&&doc.cat&&CAT[doc.cat]) base.cat=doc.cat;
+      if(!base.name&&doc.name) base.name=doc.name;
+    }
+    const props=[]; // {k,value,src,conflict,weak,from}
+    if(doc){ const add=(k,v)=>{ if(v==null||v===''||(Array.isArray(v)&&!v.length)) return; props.push({k,value:v,src:{site:'documento',tier:0},from:'doc'}); };
+      add('name',doc.name); add('city',doc.city); add('date',doc.date); add('time',doc.time); add('paid',doc.paid);
+      Object.entries(doc.f||{}).forEach(([k,v])=>{ if(aiFieldKeys(base.cat).includes(k)) add(k,v); });
+      if(doc.age){ add('ageFree',doc.age.free); add('ageHalf',doc.age.half); } }
+    let entry='', chunks=[];
+    if(web&&base.name){
+      const have=new Set(props.map(p=>p.k));
+      const WEBF={atracao:['hours','openDays','price','address'],refeicao:['cuisine','rating','priceRange','hours','address','phone'],hotel:['address','phone','checkin','checkout'],outro:['hours','address']};
+      const need=(WEBF[base.cat]||[]).slice();
+      if(['atracao','refeicao','outro'].includes(base.cat)){ need.push('openWd'); if(base.cat==='atracao') need.push('dur','ageFree','ageHalf'); }
+      const need2=[...new Set(need)].filter(k=>!have.has(k));
+      if(need2.length){ step('Pesquisando na web…'); const tmp=Object.assign({},base,{id:ctx.actId||'__new'});
+        const w=await AIX.web(aiWebPrompt(tmp,need2)); entry=w.entry||''; chunks=w.chunks||[];
+        aiDecide(base,jsonFrom(w.text),chunks).filter(d=>need2.includes(d.k)).forEach(d=>props.push(Object.assign(d,{from:'web'}))); }
+    }
+    UI.aiRes={ctx,base,doc,props,entry,chunks,file:keep?file:null};
+    aiReview();
+  }catch(e){ console.error(e); openSheet(`<h3>✨ Não deu certo</h3><div class="help">${esc(aiErr(e))}</div><div class="btns"><button class="btn" data-act="sheetclose">Fechar</button></div>`); }
+}
+function aiReview(){
+  const R=UI.aiRes; const a=R.base; const ok=R.props.filter(p=>!p.conflict), bad=R.props.filter(p=>p.conflict);
+  const srcTag=p=>{ const s=p.src||{}; if(p.from==='doc') return '<small class="src t0">📄 documento</small>'; return `<small class="src t${s.tier}">${SRC_NAME[s.tier]||''} · ${esc(s.site||host(s.url))}${s.date?' · '+esc(String(s.date).slice(0,7)):''}${p.old?' · antiga':''}${s.unverified?' · não confirmada':''}</small>`; };
+  const row=(p,i)=>{ const cur=aiCurrent(a,p.k); const chk=!p.weak&&(cur===''||cur==null||p.from==='doc'&&!R.ctx.actId);
+    return `<label class="airow"><input type="checkbox" name="aip" value="${i}" ${chk?'checked':''}><div class="grow"><b>${esc(aiLabel(p.k,a.cat))}</b><span>${esc(aiShow(p.k,p.value))}</span>${srcTag(p)}${cur!==''&&cur!=null?`<small class="cur">atual: ${esc(aiShow(p.k,cur))}</small>`:''}</div></label>`; };
+  const codes=(R.doc&&R.doc.codes||[]).filter(c=>c&&c.v);
+  const conflictHTML=bad.map(p=>`<div class="aibad"><b>⚠ ${esc(aiLabel(p.k,a.cat))}: fontes divergem</b>${p.all.slice(0,3).map(s=>`<small>${esc(aiShow(p.k,s.value))} · ${esc(s.site||host(s.url))}${s.date?' ('+esc(String(s.date).slice(0,7))+')':''}</small>`).join('')}</div>`).join('');
+  openSheet(`<h3>✨ Conferir · ${esc(a.name||'novo card')}</h3><div id="aireview">
+   ${R.ctx.actId?'':`<div class="help" style="margin:0 0 8px">Categoria: ${(CAT[a.cat]||CAT.outro).icon} ${(CAT[a.cat]||CAT.outro).label}</div>`}
+   ${ok.length?ok.map((p,i)=>row(p,R.props.indexOf(p))).join(''):'<div class="help">Nenhuma informação confiável encontrada.</div>'}
+   ${codes.length?`<label class="airow"><input type="checkbox" name="aicodes" checked><div class="grow"><b>${esc(CODELBL[a.cat]||'Códigos')} (${codes.length})</b><span>${codes.map(c=>esc((c.t?c.t+': ':'')+c.v+(c.traveler?' · '+c.traveler:''))).join('<br>')}</span><small class="src t0">📄 documento</small></div></label>`:''}
+   ${(R.doc&&R.doc.details||[]).length?`<label class="airow"><input type="checkbox" name="aidet" checked><div class="grow"><b>Regras e observações</b><span>${R.doc.details.map(d=>esc((d.k?d.k+': ':'')+d.v)).join('<br>')}</span><small class="src t0">📄 documento</small></div></label>`:''}
+   ${conflictHTML?`<div class="xsec"><h4>Não preenchido: vira pendência</h4>${conflictHTML}</div>`:''}
+   <div class="help">Verde = oficial · azul = plataforma (Google, Tripadvisor, Booking) · cinza = imprensa · tracejado = blog ou fonte fraca (vem desmarcado).</div>
+   ${R.entry?`<div class="gsugg">${R.entry}</div>`:''}
+   <div class="btns"><button class="btn pri" data-act="aiapply">Aplicar no card</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
+}
+function aiApply(){
+  const R=UI.aiRes; if(!R) return; const root=$('#aireview'); const sel=new Set([...root.querySelectorAll('[name="aip"]:checked')].map(e=>+e.value));
+  const isNew=!R.ctx.actId; const a=isNew?Object.assign(clean(R.base),{id:'x'+uid()}):clean(S.acts[R.ctx.actId]); a.f=a.f||{}; a.src=a.src||{};
+  let date='',time='';
+  R.props.forEach((p,i)=>{ if(p.conflict||!sel.has(i)) return; const v=p.value;
+    if(p.k==='name') a.name=String(v); else if(p.k==='city') a.city=String(v); else if(p.k==='date') date=String(v).slice(0,10); else if(p.k==='time') time=String(v).slice(0,5);
+    else if(p.k==='paid') a.paid=String(v); else if(p.k==='dur') a.dur=String(v);
+    else if(p.k==='openWd'){ const L=(Array.isArray(v)?v:String(v).split(/[,\s]+/)).map(Number).filter(n=>n>=0&&n<=6); if(L.length) a.openWd=[...new Set(L)].sort(); }
+    else if(p.k==='ageFree'||p.k==='ageHalf'){ a.age=a.age||{free:null,half:null}; a.age[p.k==='ageFree'?'free':'half']=+v; }
+    else a.f[p.k]=String(v);
+    a.src[p.k]=p.from==='doc'?{site:'documento',em:new Date().toISOString().slice(0,10)}:{site:p.src.site||host(p.src.url),url:p.src.url||'',date:p.src.date||'',tier:p.src.tier}; });
+  if(date&&(isNew||a.sched!=='none'||R.doc)){ a.schedDate=date; if(a.sched==='none') a.sched=time?'time':'date'; if(time) a.schedTime=time; if(R.doc) { a.schedDone=true; if(a.buy==='na'||a.buy==='todo') a.buy='done'; } }
+  const upd={};
+  const cbox=root.querySelector('[name="aicodes"]');
+  if(cbox&&cbox.checked){ const cur=getCodes(a); const tv=travelers(); const have=new Set(cur.map(c=>normV(c.v)));
+    const add=(R.doc.codes||[]).filter(c=>c&&c.v&&!have.has(normV(c.v))).map(c=>{ const nm=String(c.traveler||'').toLowerCase(); const first=x=>x.nome.toLowerCase().split(' ')[0]; const t=nm?(tv.find(x=>nm.split(/\s+/).includes(first(x)))||tv.find(x=>nm.includes(x.nome.toLowerCase()))):null; return {id:'',t:c.t||'',v:String(c.v),who:t?t.id:''}; });
+    const L=cur.concat(add); const map={}; L.forEach((x,i)=>{ map[x.id&&!/^c\d+$/.test(x.id)?x.id:'k'+uid()+i]={t:x.t||'',v:x.v,who:x.who||'',o:i}; }); a.codes=map; a.code=codesText(Object.entries(map).map(([id,x])=>Object.assign({id},x))); delete a.codeTrav; }
+  const dbox=root.querySelector('[name="aidet"]');
+  if(dbox&&dbox.checked){ a.details=(a.details||[]).concat((R.doc.details||[]).filter(d=>d&&d.v).map(d=>({k:String(d.k||''),v:String(d.v)}))); }
+  /* divergências → pendência + aviso no card */
+  R.props.filter(p=>p.conflict).forEach(p=>{ const iid='ia'+uid(); a.aiPend=a.aiPend||{}; a.aiPend[p.k]=iid;
+    upd['meta.issues.'+iid]={g:'IA · '+a.name,t:`${aiLabel(p.k,a.cat)} divergente: `+p.all.slice(0,3).map(s=>`${aiShow(p.k,s.value)} (${s.site||host(s.url)}${s.date?' '+String(s.date).slice(0,7):''})`).join(' × '),o:Date.now(),act:a.id,field:p.k}; });
+  upd['acts.'+a.id]=a;
+  if(isNew){ let day=R.ctx.day||UI.day; if(date&&DAYS.some(d=>d.iso===date)) day=date;
+    const np={act:a.id,day,role:'fixo',slot:'',time:time||'',tag:'',done:false,order:0}; np.order=computeOrder(day,np);
+    upd['plan.p_'+a.id+'_'+day.slice(8)]=np; UI.open.add('p_'+a.id+'_'+day.slice(8)); }
+  const keep=R.file; UI.aiRes=null; closeSheet(); commit(upd); toast(isNew?'Card criado com a IA':'Card atualizado com a IA');
+  if(keep&&canUpload()){ const fid='f'+uid(); const path=`trips/${tripKey()}/acts/${a.id}/${fid}-${safeName(keep.name)}`;
+    stPut(path,keep,pct=>toast('Guardando o arquivo · '+pct+'%')).then(url=>{ commit({['acts.'+a.id+'.files.'+fid]:{tipo:defTipo(a.cat),nome:keep.name,path,url,size:keep.size,mime:keep.type,em:new Date().toISOString(),por:(UI.user&&UI.user.email)||''}}); toast('Arquivo guardado no card'); }).catch(e=>toast(stErr(e))); }
+}
+/* Avisos no card para campos com divergência ainda em aberto */
+function aiPendChips(a){ const P=a.aiPend||{}; const I=(S.meta&&S.meta.issues)||{};
+  return Object.entries(P).filter(([,iid])=>I[iid]&&!I[iid].done&&!I[iid].ign).map(([k])=>`<span class="chip maybe">❓ ${esc(aiLabel(k,a.cat))}: fontes divergem</span>`).join(''); }
+function aiSrcHTML(a){ const L=Object.entries(a.src||{}); if(!L.length) return '';
+  return `<details class="xsec xweek"><summary><h4>🔎 Fontes da IA (${L.length})</h4></summary><ul class="detlist">${L.map(([k,s])=>`<li><b>${esc(aiLabel(k,a.cat))}:</b> ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.site||host(s.url))}</a>`:esc(s.site||'')}${s.date?' · '+esc(String(s.date).slice(0,7)):''}${s.tier?' · '+SRC_NAME[s.tier]:''}</li>`).join('')}</ul></details>`; }
+
 /* ----- Ingressos e códigos do dia ----- */
 function ticketItems(iso,list){
   const seen=new Set(), out=[];
@@ -1376,6 +1595,7 @@ function chipsHTML(a,p){
   if(av==='closed') c.push('<span class="chip bad">⛔ Fechado neste dia</span>');
   if(av==='maybe') c.push('<span class="chip maybe">❓ Confirmar funcionamento</span>');
   if((a.sched==='date'||a.sched==='time')&&a.schedDone&&a.schedDate&&a.schedDate!==p.day) c.push(`<span class="chip bad">⚠ Marcado para ${fmtDM(a.schedDate)}</span>`);
+  const ap=aiPendChips(a); if(ap) c.push(ap);
   const nf=filesOf(a.files).length; if(nf) c.push(`<span class="chip info">📎 ${nf} arquivo${nf>1?'s':''}</span>`);
   const wp=whoPaysChip(a,p.day); if(wp) c.push(wp);
   return c.length?`<div class="chips">${c.join('')}</div>`:'';
@@ -1473,12 +1693,13 @@ function expandHTML(pid,p,a){
   // 6. detalhes e observações
   if(a.details&&a.details.length) h+=`<div class="xsec"><h4>Detalhes</h4><ul class="detlist">${a.details.map(d=>`<li>${d.k?`<b>${esc(d.k)}:</b> `:''}${esc(d.v)}</li>`).join('')}</ul></div>`;
   if(a.notes) h+=`<div class="xsec"><h4>Observações</h4><div class="notes">${esc(a.notes)}</div></div>`;
+  h+=aiSrcHTML(a);
   // 7. funcionamento na semana (recolhido)
   if(['atracao','refeicao'].includes(a.cat)){
     const known=(a.openWd&&a.openWd.length)||(a.openDates&&a.openDates.length)||(a.warnWd&&a.warnWd.length);
     h+=`<details class="xsec xweek"><summary><h4>Funcionamento nos dias da viagem</h4></summary><div class="wk">${DAYS.map(d=>{const v=avail(a,d.iso);return `<span class="${v==='unk'?'':v} ${d.iso===p.day?'cur':''}"><b>${d.n}</b>${WD[d.wd]}</span>`}).join('')}</div><div class="help">${known?'Verde abre · amarelo confirmar · vermelho fechado.':'Sem restrição de dias conhecida (use Editar para registrar).'}</div></details>`;
   }
-  h+=`<div class="btns"><button class="btn" data-act="edit" data-pid="${pid}">✏️ Editar</button><button class="btn" data-act="move" data-pid="${pid}">📅 Mover de dia</button></div></div>`;
+  h+=`<div class="btns"><button class="btn" data-act="edit" data-pid="${pid}">✏️ Editar</button><button class="btn" data-act="aiopen" data-id="${a.id}">✨ Completar com IA</button><button class="btn" data-act="move" data-pid="${pid}">📅 Mover de dia</button></div></div>`;
   return h;
 }
 
@@ -1828,7 +2049,7 @@ function addSheet(day,filter,q){
   const fl=[['all','Tudo'],['atracao','Atrações'],['refeicao','Refeições'],['outro','Outros']].map(([k,l])=>`<button class="${filter===k?'on':''}" data-act="addfilter" data-v="${k}" data-day="${day}">${l}</button>`).join('');
   const items=L.slice(0,60).map(a=>{const v=avail(a,day);const tag=v==='ok'?'✓ abre':v==='closed'?'⛔ fechado':v==='maybe'?'❓ confirmar':'';const cv=a.cover&&a.cat==='atracao'?COVER[a.cover][0]:'';
     return `<div class="opt"><span style="font-size:20px">${(CAT[a.cat]||CAT.outro).icon}</span><div class="grow"><b>${esc(a.name)}</b><small>${cv} ${tag} ${a.cat==='atracao'?(a.cost==='free'?'· grátis':'· pago'):''}</small></div><button class="btn pri" data-act="addplace" data-id="${a.id}" data-day="${day}">Adicionar</button></div>`;}).join('');
-  openSheet(`<h3>Adicionar em ${dayShort(day)}</h3><button class="btn pri" style="width:100%;margin-bottom:10px" data-act="create" data-day="${day}">＋ Criar atividade nova</button><input class="search" id="addq" placeholder="Buscar na biblioteca…" value="${esc(q)}" data-day="${day}"><div class="fchips">${fl}</div>${items||'<div class="empty">Nada encontrado.</div>'}`);
+  openSheet(`<h3>Adicionar em ${dayShort(day)}</h3><div class="two" style="margin-bottom:10px"><button class="btn pri" data-act="create" data-day="${day}">＋ Criar atividade</button><button class="btn" data-act="ainew" data-day="${day}">✨ Criar com IA</button></div><input class="search" id="addq" placeholder="Buscar na biblioteca…" value="${esc(q)}" data-day="${day}"><div class="fchips">${fl}</div>${items||'<div class="empty">Nada encontrado.</div>'}`);
 }
 function searchSheet(q){
   q=(q||'').toLowerCase().trim();
@@ -1961,6 +2182,10 @@ document.addEventListener('click',e=>{
     case 'fdel': { const x=((S.acts[id]||{}).files||{})[v]; if(x&&confirm('Excluir o arquivo "'+(x.nome||'')+'"? Ele some da nuvem para todos.')){ stDel(x.path); commit({['acts.'+id+'.files.'+v]:DEL}); toast('Arquivo excluído'); } break; }
     case 'ddel': { const x=(((S.meta.travelers||{})[id]||{}).docs||{})[v]; if(x&&confirm('Excluir o documento "'+(x.nome||'')+'"?')){ stDel(x.path); commit({['meta.travelers.'+id+'.docs.'+v]:DEL}); closeSheet(); toast('Documento excluído'); } break; }
     case 'daytext': dayTextSheet(day); break;
+    case 'aiopen': aiSheet(id); break;
+    case 'ainew': aiSheet(null,day); break;
+    case 'airun': aiRun(); break;
+    case 'aiapply': aiApply(); break;
     case 'cpadd': cpAdd(id); break;
     case 'cpedit': cpSheet(id,v); break;
     case 'cpsave': { const r=$('#cpform'); const a=S.acts[r.dataset.id]; const cid=r.dataset.v; const q=n=>{ const e=r.querySelector(`[name="${n}"]`); return e?e.value.trim():''; }; if(!q('v')){ toast('Informe o número'); break; }

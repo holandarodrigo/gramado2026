@@ -24,3 +24,39 @@ No app, abra um card → **📎 Arquivos → Enviar arquivo** e mande um PDF. Se
 ## Sobre o link dos arquivos
 Cada arquivo abre por um link com chave secreta, guardado no documento da viagem, que só os participantes leem.
 Quem tiver esse link consegue abrir o arquivo, então não encaminhe o link para fora da família.
+
+---
+
+# IA (Gemini) para preencher os cards
+
+O app usa o **Firebase AI Logic** com a **Gemini Developer API**. Não há chave secreta no HTML: a proteção é o **App Check** (obrigatório para o AI Logic).
+
+## 1. Ativar o Firebase AI Logic
+1. Console do Firebase → **AI Logic** (menu Criação/Build) → **Começar**.
+2. Escolha **Gemini Developer API** e confirme.
+
+## 2. Criar a chave do reCAPTCHA Enterprise
+1. Abra https://console.cloud.google.com/security/recaptcha?project=gramado-2026
+2. **Criar chave** → tipo **Site** (Website).
+3. Domínios: `holandarodrigo.github.io` (e `localhost`, se quiser testar no computador).
+4. Copie o **ID da chave** (site key). Ela é pública; pode ir no HTML.
+
+## 3. Registrar o app no App Check
+1. Console do Firebase → **App Check** → aba **Apps** → o app web do guia.
+2. Provedor **reCAPTCHA Enterprise** → cole o ID da chave → **Salvar**.
+3. Aba **APIs**: deixe **Firebase AI Logic** em "Aplicada" (enforced).
+
+⚠️ **Não aplique o App Check no Firestore nem no Storage.** O login e a sincronização do app ainda não mandam o token do App Check; aplicar ali tranca o roteiro para vocês.
+
+## 4. Colocar a chave no app
+No `index.html`, em `GUIA_CONFIG.ai`, preencha `recaptchaSiteKey: "ID-DA-CHAVE"` (ou mande o ID para o Claude fazer).
+
+## Como funciona o critério de fontes
+- **Nível 1, oficial:** site ou perfil do próprio lugar, órgão público, bilheteria oficial, companhia/locadora/hotel.
+- **Nível 2, plataformas:** Google Maps/perfil da empresa, Tripadvisor, Booking, Airbnb, Expedia/Hoteis.com, Decolar, TheFork, Sympla, Ingresso.com, Eventim, GetYourGuide, Civitatis, Viator.
+- **Nível 3, imprensa e guias:** GZH, G1, Folha, Estadão, CNN Brasil, Melhores Destinos, Viagem e Turismo, Quatro Rodas, Viaje na Viagem, Lonely Planet, Fodor's, Time Out.
+- **Nível 4:** blogs, fóruns e fontes que a pesquisa do Google não confirmou. Vêm desmarcados.
+- Dentro do mesmo nível, vence a informação **mais recente**. Informação com mais de 12 meses vem desmarcada.
+- Horário e dias de funcionamento vindos do Tripadvisor caem um nível (costumam estar desatualizados).
+- Fontes boas divergindo → o campo **não é preenchido**, ganha aviso ❓ no card e vira pendência (resolver ✔ ou ignorar ⊘).
+- Voucher e passagem têm prioridade sobre a web para o que está no documento.
