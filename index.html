@@ -559,7 +559,7 @@ window.GUIA_CONFIG = {
   tripId: "gramado-2026",
   /* IA (Firebase AI Logic + Gemini). recaptchaSiteKey: chave do site registrada no App Check (é pública).
      recaptchaType: "enterprise" ou "v3", conforme o que foi escolhido no App Check. */
-  ai: { model: "gemini-3.8-flash", recaptchaSiteKey: "6Lcf9EIuAAAAAJZ-fAzF9pBE-787aB2ygnuom-Ta", recaptchaType: "enterprise", sdk: "12.19.0" },
+  ai: { provider: "agent", location: "global", model: "gemini-3.8-flash", recaptchaSiteKey: "6Lcf9EIuAAAAAJZ-fAzF9pBE-787aB2ygnuom-Ta", recaptchaType: "enterprise", sdk: "12.19.0" },
   allowedEmails: ["holanda_rodrigo@hotmail.com", "cynthia.pimenta@hotmail.com"]
 };
 </script>
@@ -1347,7 +1347,10 @@ async function aiInit(){
   const app=appM.getApps().find(a=>a.name==='ia')||appM.initializeApp(CFG.firebase,'ia');
   const Prov=k.recaptchaType==='v3'?acM.ReCaptchaV3Provider:acM.ReCaptchaEnterpriseProvider;
   try{ acM.initializeAppCheck(app,{provider:new Prov(k.recaptchaSiteKey),isTokenAutoRefreshEnabled:true}); }catch(e){}
-  const ai=aiM.getAI(app,{backend:new aiM.GoogleAIBackend()});
+  /* provider "agent" = Agent Platform Gemini API (antigo Vertex AI), cobrado na conta Blaze; "developer" = Gemini Developer API (créditos pré-pagos no AI Studio). */
+  const AP=aiM.AgentPlatformBackend||aiM.VertexAIBackend;
+  const backend=(k.provider==='developer'||!AP)?new aiM.GoogleAIBackend():new AP(k.location||'global');
+  const ai=aiM.getAI(app,{backend});
   const model=k.model||'gemini-3.8-flash';
   const mRead=aiM.getGenerativeModel(ai,{model,generationConfig:{responseMimeType:'application/json',temperature:0.1}});
   const mWeb=aiM.getGenerativeModel(ai,{model,tools:[{googleSearch:{}}]});
@@ -1363,7 +1366,7 @@ function aiErr(e){
   const m=String((e&&e.message)||e||''); const det=' · Detalhe técnico: '+m.replace(/\s+/g,' ').slice(0,300);
   if(/app.?check|attestation|recaptcha/i.test(m)) return 'App Check recusou a chamada. Confira o registro do app no App Check (firebase/LEIA-ME.md).'+det;
   if(/token count|exceeds the maximum|too (large|long)|payload size|request entity/i.test(m)) return 'O documento é grande demais para a IA (muitas páginas ou imagem pesada). Envie só a página do voucher ou uma foto menor.'+det;
-  if(/api.?key|not.?enabled|PERMISSION_DENIED|\b403\b/i.test(m)) return 'Firebase AI Logic não ativado no projeto (firebase/LEIA-ME.md).'+det;
+  if(/api.?key|not.?enabled|PERMISSION_DENIED|\b403\b/i.test(m)) return 'Firebase AI Logic não ativado, ou o provedor "Agent Platform (Vertex AI)" ainda não foi ativado no console do Firebase (firebase/LEIA-ME.md, seção 5).'+det;
   if(/prepayment|credits? (are|is) depleted|billing|ai\.studio\/projects/i.test(m)) return 'Os créditos pré-pagos do Gemini acabaram (não é limite de uso). Abra aistudio.google.com/projects, escolha o projeto gramado-2026 e adicione créditos ou mude o faturamento. Depois tente de novo.'+det;
   if(/\b503\b|overload|unavailable|high demand|capacity/i.test(m)) return 'O modelo do Gemini está sobrecarregado agora (não é o seu limite). Tente de novo em instantes.'+det;
   if(/\b429\b|RESOURCE_EXHAUSTED|quota|resource has been exhausted/i.test(m)){
