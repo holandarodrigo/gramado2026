@@ -387,6 +387,10 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .exday{display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;margin:14px 0 2px}
 .exday span:last-child{color:var(--ok);font-variant-numeric:tabular-nums}
 .excat td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet .sx{position:sticky;top:0;display:block;margin:-6px -6px -38px auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--muted);font-size:18px;line-height:44px;z-index:3;cursor:pointer}
+.sheet.dlg .sx{margin-top:-10px}
+.sheet.dlg .sx + h3 + .help,.sheet.dlg .sx + h3 + p{padding-right:44px}
+.sheet h3{padding-right:44px}
 .sheet.dlg{left:16px;right:16px;top:50%;bottom:auto;max-width:440px;border-radius:20px;padding:18px 16px 16px;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .sheet.dlg.on{transform:translateY(-50%);opacity:1;pointer-events:auto}
 .sheet.dlg .btns .btn{flex:1;min-height:44px}
@@ -1035,7 +1039,41 @@ function badges(a,p){
 /* ---------- Toast e sheets ---------- */
 let toastT;
 function toast(m){ let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.textContent=m; t.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>t.style.display='none',2600); }
-function openSheet(html,dlg){ const sh=$('#sheet'); sh.classList.toggle('dlg',!!dlg); sh.innerHTML=(dlg?'':'<div class="grab"></div>')+html; $('#backdrop').classList.add('on'); sh.classList.add('on'); sh.scrollTop=0; placeDlg(); }
+/* ---------- Janelas: pilha, botão voltar, ✕ e confirmação ao descartar ---------- */
+let SHCUR=null, SHSTK=[], SHDEPTH=0, SHIGN=0, SHSNAP='', SHSKIP=false;
+const sheetIsOpen=()=>$('#sheet').classList.contains('on');
+function sheetSig(){ return Array.from($('#sheet').querySelectorAll('input,textarea,select')).map(e=>(e.type==='radio'||e.type==='checkbox')?(e.checked?'1':'0'):(e.type==='file'?'':e.value)).join('\u0001'); }
+function sheetDirty(){ return sheetIsOpen() && !!$('#sheet').querySelector('form,#editform,#placeform,#issform,#travform,#tripform,#dayform,#infoform,#confform,#exform,#cpform,#fform') && sheetSig()!==SHSNAP; }
+function sheetPaint(html,dlg){ const sh=$('#sheet'); SHCUR={html,dlg:!!dlg}; sh.classList.toggle('dlg',!!dlg); sh.innerHTML=(dlg?'':'<div class="grab"></div>')+'<button class="sx" data-act="sheetx" aria-label="Fechar">✕</button>'+html; $('#backdrop').classList.add('on'); sh.classList.add('on'); sh.scrollTop=0; placeDlg(); SHSNAP=sheetSig(); }
+function sheetPushH(){ try{ history.pushState({sh:1},''); SHDEPTH++; }catch(e){} }
+function openSheet(html,dlg){
+  const sh=$('#sheet'); const was=sheetIsOpen();
+  const kind=m=>{ const x=/data-back="([a-z]+)"/.exec(m||''); return x?x[1]:''; };
+  if(was && SHCUR && kind(SHCUR.html) && kind(SHCUR.html)!==kind(html)){ SHSTK.push(SHCUR); sheetPushH(); }
+  else if(!was){ SHSTK=[]; if(SHDEPTH===0) sheetPushH(); }
+  sheetPaint(html,dlg);
+}
+/* Sai de verdade: fecha tudo e devolve o histórico do navegador ao estado anterior */
+function closeSheet(){
+  $('#backdrop').classList.remove('on'); $('#sheet').classList.remove('on'); SHSTK=[]; SHCUR=null;
+  setTimeout(()=>{ if(!sheetIsOpen() && SHDEPTH>0){ const n=SHDEPTH; SHDEPTH=0; SHIGN++; try{ history.go(-n); }catch(e){ SHIGN=0; } } },0);
+}
+/* Voltar um passo (ou fechar, se for a primeira janela). all=true fecha tudo. */
+function sheetLeave(all){
+  if(!sheetIsOpen()) return;
+  if(sheetDirty() && !confirm('Descartar as alterações desta janela?')) return;
+  if(all||!SHSTK.length) { closeSheet(); return; }
+  SHSKIP=true; try{ history.back(); }catch(e){ SHSKIP=false; const it=SHSTK.pop(); SHDEPTH=Math.max(0,SHDEPTH-1); sheetPaint(it.html,it.dlg); }
+}
+window.addEventListener('popstate',()=>{
+  if(SHIGN>0){ SHIGN--; return; }
+  if(!sheetIsOpen()) { SHDEPTH=0; return; }
+  const skip=SHSKIP; SHSKIP=false;
+  if(!skip && sheetDirty() && !confirm('Descartar as alterações desta janela?')){ try{ history.pushState({sh:1},''); }catch(e){} return; }
+  SHDEPTH=Math.max(0,SHDEPTH-1);
+  if(SHSTK.length){ const it=SHSTK.pop(); sheetPaint(it.html,it.dlg); }
+  else { $('#backdrop').classList.remove('on'); $('#sheet').classList.remove('on'); SHCUR=null; SHDEPTH=0; }
+});
 /* Caixa de digitação no centro da área visível (acima do teclado do celular) */
 function placeDlg(){
   const sh=$('#sheet'); if(!sh) return;
@@ -1044,7 +1082,6 @@ function placeDlg(){
   sh.style.top=(vv.offsetTop+vv.height/2)+'px'; sh.style.maxHeight=Math.max(200,vv.height-24)+'px';
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize',placeDlg); visualViewport.addEventListener('scroll',placeDlg); }
-function closeSheet(){ $('#backdrop').classList.remove('on'); $('#sheet').classList.remove('on'); }
 
 /* ---------- Render ---------- */
 let pendingRender=false;
@@ -1163,7 +1200,7 @@ function quickHTML(iso,list){
 }
 function quickSheet(pid){
   const p=S.plan[pid]; if(!p) return; const a=S.acts[p.act]; const cat=CAT[a.cat]||CAT.outro;
-  openSheet(`<h3 style="display:flex;gap:8px;align-items:center"><span style="--c:${cat.color};display:inline-flex">${ico(a.cat)}</span>${esc(a.name)}</h3>${subHTML(a,p)}${chipsHTML(a,p)}${codeHTML(a)}${expandHTML(pid,p,a)}`);
+  openSheet(`<h3 data-back="card" style="display:flex;gap:8px;align-items:center"><span style="--c:${cat.color};display:inline-flex">${ico(a.cat)}</span>${esc(a.name)}</h3>${subHTML(a,p)}${chipsHTML(a,p)}${codeHTML(a)}${expandHTML(pid,p,a)}`);
 }
 
 /* ----- Arquivos na nuvem (Firebase Storage) ----- */
@@ -1378,6 +1415,7 @@ function aiSheet(actId,day){
    <div class="help">Nada é gravado antes da sua conferência. Campos já preenchidos não são trocados sem você marcar. Informação divergente entre fontes não é preenchida: vira pendência.</div>
    <div class="btns"><button class="btn pri" data-act="airun">✨ Analisar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
+let AIRUN=0;
 async function aiRun(){
   const r=$('#aiform'); const ctx=UI.aiCtx||{}; const file=($('#aifile').files||[])[0]||null;
   const web=r.querySelector('[name="aiweb"]').checked; const keep=!!(r.querySelector('[name="aikeep"]')||{}).checked;
@@ -1385,7 +1423,8 @@ async function aiRun(){
   if(!file&&!ctx.actId&&!nm){ toast('Escolha um arquivo ou digite um nome'); return; }
   if(file&&!(file.type==='application/pdf'||/^image\//.test(file.type))){ toast('Só PDF ou imagem'); return; }
   if(file&&file.size>15*1024*1024){ toast('Arquivo grande demais para a IA (máx. 15 MB)'); return; }
-  openSheet(`<h3>✨ Analisando…</h3><div class="help" id="aistep">Preparando a IA…</div>`);
+  const MY=++AIRUN; const alive=()=>MY===AIRUN&&!!document.getElementById('aistep');
+  openSheet(`<h3>✨ Analisando…</h3><div class="help" id="aistep">Preparando a IA…</div><div class="btns"><button class="btn" data-act="aicancel">Cancelar</button></div>`);
   const step=t=>{ const e=$('#aistep'); if(e) e.textContent=t; };
   try{
     await aiInit();
@@ -1413,9 +1452,10 @@ async function aiRun(){
         const w=await AIX.web(aiWebPrompt(tmp,need2)); entry=w.entry||''; chunks=w.chunks||[];
         aiDecide(base,jsonFrom(w.text),chunks).filter(d=>need2.includes(d.k)).forEach(d=>props.push(Object.assign(d,{from:'web'}))); }
     }
+    if(!alive()) return;
     UI.aiRes={ctx,base,doc,props,entry,chunks,file:keep?file:null};
     aiReview();
-  }catch(e){ console.error(e); openSheet(`<h3>✨ Não deu certo</h3><div class="help">${esc(aiErr(e))}</div><div class="btns"><button class="btn" data-act="sheetclose">Fechar</button></div>`); }
+  }catch(e){ console.error(e); if(!alive()) return; openSheet(`<h3>✨ Não deu certo</h3><div class="help">${esc(aiErr(e))}</div><div class="btns"><button class="btn" data-act="sheetclose">Fechar</button></div>`); }
 }
 function aiReview(){
   const R=UI.aiRes; const a=R.base; const ok=R.props.filter(p=>!p.conflict), bad=R.props.filter(p=>p.conflict);
@@ -1484,7 +1524,7 @@ function ticketsSheet(iso){
   const h=L.map(x=>{ const cat=CAT[x.a.cat]||CAT.outro; const lbl=CODELBL[x.a.cat]||'Código'; const f=x.a.f||{};
     const meta=[x.lab, f.sector?'Setor: '+f.sector:'', x.booked?(ROUTE.includes(x.a.cat)||x.a.cat==='atracao'?'✔ Comprado':'✔ Reservado'):''].filter(Boolean).join(' · ');
     return `<div class="tk"><h4><span style="--c:${cat.color};display:inline-flex">${ico(x.a.cat)}</span>${esc(x.a.name)}</h4><div class="meta">${esc(meta)}</div>${x.codes.map((c,i)=>`${c.t&&(i===0||x.codes[i-1].t!==c.t)?`<div class="cgt" style="margin-top:6px">${esc(c.t)}</div>`:''}<div class="cl"><code>${esc(c.v)}</code>${codeWho(c)?`<span class="who">${esc(codeWho(c))}</span>`:''}<button class="btn" data-act="copytxt" data-v="${esc(c.v)}" aria-label="Copiar ${esc(lbl)}">📋</button></div>`).join('')||'<div class="help">Sem código registrado.</div>'}${filesOf(x.a.files).map(fx=>fileRow(fx,FTIPOS,'fdel',x.a.id)).join('')}${x.a.hint?`<div class="help" style="margin-top:6px">${esc(x.a.hint)}</div>`:''}<div class="btns" style="margin-top:6px"><button class="btn" data-act="goto" data-pid="${x.pid}">Abrir card</button></div></div>`; }).join('');
-  openSheet(`<h3>🎟 Ingressos e reservas · ${dayShort(iso)}</h3>${h||'<div class="empty">Nada com código ou reserva neste dia.</div>'}`);
+  openSheet(`<h3 data-back="tix">🎟 Ingressos e reservas · ${dayShort(iso)}</h3>${h||'<div class="empty">Nada com código ou reserva neste dia.</div>'}`);
 }
 /* ----- Rota do dia no Google Maps ----- */
 function stopQuery(a,p){
@@ -2015,12 +2055,12 @@ function goExtrato(){
   closeSheet(); UI.tab='info'; UI.infoOpen.despesas=true; saveUI(); render();
   setTimeout(()=>{ const el=$('#despesas'); if(el) el.scrollIntoView({block:'start'}); },60);
 }
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cpn')){ e.preventDefault(); cpAdd(e.target.dataset.id); return; } if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cpt')){ e.preventDefault(); const n=document.querySelector(`.cpn[data-id="${e.target.dataset.id}"]`); if(n) n.focus(); return; } if(e.key==='Enter'&&['spv','exv','exd'].includes(e.target.id)){ e.preventDefault(); const b=$('#sheet [data-ok]'); if(b) b.click(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheetIsOpen()){ e.preventDefault(); sheetLeave(false); return; } if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cpn')){ e.preventDefault(); cpAdd(e.target.dataset.id); return; } if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cpt')){ e.preventDefault(); const n=document.querySelector(`.cpn[data-id="${e.target.dataset.id}"]`); if(n) n.focus(); return; } if(e.key==='Enter'&&['spv','exv','exd'].includes(e.target.id)){ e.preventDefault(); const b=$('#sheet [data-ok]'); if(b) b.click(); } });
 
 /* ---------- Sheets de ação ---------- */
 function menuSheet(pid){
   const p=S.plan[pid], a=S.acts[p.act];
-  openSheet(`<h3>${esc(a.name)}</h3>
+  openSheet(`<h3 data-back="menu">${esc(a.name)}</h3>
   <button class="mi" data-act="edit" data-pid="${pid}"><span>✏️</span><span>Editar<small>Dados, reserva, horário, dia</small></span></button>
   <button class="mi" data-act="move" data-pid="${pid}"><span>📅</span><span>Mover para outro dia<small>Mostra em quais dias abre</small></span></button>
   <button class="mi" data-act="dup" data-pid="${pid}"><span>🔁</span><span>Repetir em outro dia<small>Mantém neste dia e copia para outro</small></span></button>
@@ -2049,7 +2089,7 @@ function addSheet(day,filter,q){
   const fl=[['all','Tudo'],['atracao','Atrações'],['refeicao','Refeições'],['outro','Outros']].map(([k,l])=>`<button class="${filter===k?'on':''}" data-act="addfilter" data-v="${k}" data-day="${day}">${l}</button>`).join('');
   const items=L.slice(0,60).map(a=>{const v=avail(a,day);const tag=v==='ok'?'✓ abre':v==='closed'?'⛔ fechado':v==='maybe'?'❓ confirmar':'';const cv=a.cover&&a.cat==='atracao'?COVER[a.cover][0]:'';
     return `<div class="opt"><span style="font-size:20px">${(CAT[a.cat]||CAT.outro).icon}</span><div class="grow"><b>${esc(a.name)}</b><small>${cv} ${tag} ${a.cat==='atracao'?(a.cost==='free'?'· grátis':'· pago'):''}</small></div><button class="btn pri" data-act="addplace" data-id="${a.id}" data-day="${day}">Adicionar</button></div>`;}).join('');
-  openSheet(`<h3>Adicionar em ${dayShort(day)}</h3><div class="two" style="margin-bottom:10px"><button class="btn pri" data-act="create" data-day="${day}">＋ Criar atividade</button><button class="btn" data-act="ainew" data-day="${day}">✨ Criar com IA</button></div><input class="search" id="addq" placeholder="Buscar na biblioteca…" value="${esc(q)}" data-day="${day}"><div class="fchips">${fl}</div>${items||'<div class="empty">Nada encontrado.</div>'}`);
+  openSheet(`<h3 data-back="add">Adicionar em ${dayShort(day)}</h3><div class="two" style="margin-bottom:10px"><button class="btn pri" data-act="create" data-day="${day}">＋ Criar atividade</button><button class="btn" data-act="ainew" data-day="${day}">✨ Criar com IA</button></div><input class="search" id="addq" placeholder="Buscar na biblioteca…" value="${esc(q)}" data-day="${day}"><div class="fchips">${fl}</div>${items||'<div class="empty">Nada encontrado.</div>'}`);
 }
 function searchSheet(q){
   q=(q||'').toLowerCase().trim();
@@ -2217,7 +2257,9 @@ document.addEventListener('click',e=>{
         const m=old.find(o=>!used.has(o.id)&&o.g===g&&o.t===t)||old.find(o=>!used.has(o.id)&&o.t===t); const id=m?m.id:'q'+uid(); used.add(id); return {id,g,t}; });
       closeSheet(); commit({'meta.confirm':items}); toast('Lista salva'); break; }
     case 'copycode': { const a=S.acts[id]; const t=getCodes(a).map(c=>(c.t?c.t+': ':'')+c.v).join('\n'); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado')).catch(()=>toast(t)); break; }
-    case 'sheetclose': closeSheet(); break;
+    case 'sheetclose': sheetLeave(false); break;
+    case 'sheetx': sheetLeave(true); break;
+    case 'aicancel': AIRUN++; closeSheet(); toast('Análise cancelada'); break;
     case 'move': moveSheet(pid,'move'); break;
     case 'dup': moveSheet(pid,'dup'); break;
     case 'moveto': { const p=S.plan[pid]; const np=Object.assign({},p,{day}); np.order=computeOrder(day,np,pid); closeSheet(); UI.day=day; saveUI(); commit({['plan.'+pid]:np}); toast('Movido para '+dayShort(day)); break; }
@@ -2635,7 +2677,7 @@ async function startCloud(){
   }catch(e){ UI.err='Falha ao iniciar o Firebase: '+(e.message||e); UI.phase='login'; render(); }
 }
 window.addEventListener('load',()=>{
-  $('#backdrop').addEventListener('click',closeSheet);
+  $('#backdrop').addEventListener('click',()=>sheetLeave(true));
   if(CFG.firebase && CFG.firebase.apiKey) startCloud(); else { CFG.firebase=null; startLocal(); }
 });
 })();
