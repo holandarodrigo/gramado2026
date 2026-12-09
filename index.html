@@ -1352,7 +1352,7 @@ async function aiInit(){
   const mRead=aiM.getGenerativeModel(ai,{model,generationConfig:{responseMimeType:'application/json',temperature:0.1}});
   const mWeb=aiM.getGenerativeModel(ai,{model,tools:[{googleSearch:{}}]});
   const retry=async fn=>{ for(let i=0;;i++){ try{ return await fn(); }catch(e){ const m=String((e&&e.message)||e); const w=/retry in ([0-9.]+)s/i.exec(m);
-      if(i<2 && /\b429\b|\b503\b|RESOURCE_EXHAUSTED|overload|unavailable/i.test(m) && !/PerDay|per day|daily|limit: ?0/i.test(m)){ await new Promise(r=>setTimeout(r,Math.min(15000,w?parseFloat(w[1])*1000+500:2500*(i+1)))); continue; }
+      if(i<2 && /\b429\b|\b503\b|RESOURCE_EXHAUSTED|overload|unavailable/i.test(m) && !/PerDay|per day|daily|limit: ?0|prepayment|depleted|billing/i.test(m)){ await new Promise(r=>setTimeout(r,Math.min(15000,w?parseFloat(w[1])*1000+500:2500*(i+1)))); continue; }
       throw e; } } };
   AIX.read=async parts=>{ const r=await retry(()=>mRead.generateContent(parts)); return r.response.text(); };
   AIX.web=async prompt=>{ const r=await retry(()=>mWeb.generateContent(prompt)); const rr=r.response; const c=(rr.candidates&&rr.candidates[0])||{}; const gm=c.groundingMetadata||{};
@@ -1364,6 +1364,7 @@ function aiErr(e){
   if(/app.?check|attestation|recaptcha/i.test(m)) return 'App Check recusou a chamada. Confira o registro do app no App Check (firebase/LEIA-ME.md).'+det;
   if(/token count|exceeds the maximum|too (large|long)|payload size|request entity/i.test(m)) return 'O documento é grande demais para a IA (muitas páginas ou imagem pesada). Envie só a página do voucher ou uma foto menor.'+det;
   if(/api.?key|not.?enabled|PERMISSION_DENIED|\b403\b/i.test(m)) return 'Firebase AI Logic não ativado no projeto (firebase/LEIA-ME.md).'+det;
+  if(/prepayment|credits? (are|is) depleted|billing|ai\.studio\/projects/i.test(m)) return 'Os créditos pré-pagos do Gemini acabaram (não é limite de uso). Abra aistudio.google.com/projects, escolha o projeto gramado-2026 e adicione créditos ou mude o faturamento. Depois tente de novo.'+det;
   if(/\b503\b|overload|unavailable|high demand|capacity/i.test(m)) return 'O modelo do Gemini está sobrecarregado agora (não é o seu limite). Tente de novo em instantes.'+det;
   if(/\b429\b|RESOURCE_EXHAUSTED|quota|resource has been exhausted/i.test(m)){
     if(/PerDay|per day|daily|limit: ?0/i.test(m)) return 'A cota diária do Gemini acabou para este modelo, ou o modelo não tem cota gratuita neste projeto. Tente sem "pesquisar na web" ou troque o modelo em GUIA_CONFIG.ai.model.'+det;
@@ -1422,8 +1423,8 @@ function aiSheet(actId,day){
    <div class="field"><label>Voucher, passagem, reserva ou ingresso (PDF ou foto, opcional)</label><input type="file" id="aifile" accept="application/pdf,image/*"></div>
    ${a?'':`<div class="field"><label>Ou só o nome do lugar (a IA pesquisa o resto)</label><input type="text" name="ainame" placeholder="Ex.: Casa da Velha Bruxa, Gramado"></div>
    <div class="field"><label>Categoria (se for só pelo nome)</label><select name="aicat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${k==='atracao'?'selected':''}>${v.icon} ${v.label}</option>`).join('')}</select></div>`}
-   <label class="chkrow is-on"><input type="checkbox" name="aiweb" checked><span>Pesquisar na web o que faltar (fontes oficiais primeiro)</span></label>
-   ${canUpload()?'<label class="chkrow is-on"><input type="checkbox" name="aikeep" checked><span>Guardar o arquivo no card (📎)</span></label>':''}
+   <label class="chkrow"><input type="checkbox" name="aiweb" checked><span>Pesquisar na web o que faltar (fontes oficiais primeiro)</span></label>
+   ${canUpload()?'<label class="chkrow"><input type="checkbox" name="aikeep" checked><span>Guardar o arquivo no card (📎)</span></label>':''}
    <div class="help">Nada é gravado antes da sua conferência. Campos já preenchidos não são trocados sem você marcar. Informação divergente entre fontes não é preenchida: vira pendência.</div>
    <div class="btns"><button class="btn pri" data-act="airun">✨ Analisar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
