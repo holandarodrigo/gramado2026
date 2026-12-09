@@ -300,6 +300,13 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .cbx input{margin-right:4px}
 .fgroup{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px;background:var(--soft2)}
 .fgroup>h4{font-size:13.5px;margin-bottom:10px;color:var(--ink)}
+.fgroup>summary{font-size:13.5px;font-weight:700;color:var(--ink);list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;margin:-12px -12px 0;padding:0 12px}
+.fgroup>summary::-webkit-details-marker{display:none}
+.fgroup>summary::after{content:'▾';color:var(--muted);transition:transform .15s}
+.fgroup:not([open])>summary::after{transform:rotate(-90deg)}
+.fgroup[open]>summary{margin-bottom:6px}
+.sheet [id$="form"]>.btns:last-child{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:12px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);z-index:2}
+.sheet.dlg [id$="form"]>.btns:last-child{position:static;margin:12px 0 0;padding:0;border:0}
 .help{font-size:12.5px;color:var(--muted);margin-top:4px}
 .opt{display:flex;gap:10px;align-items:center;padding:11px 4px;border-top:1px solid var(--line)}
 .opt .grow{flex:1;min-width:0}
@@ -1721,7 +1728,7 @@ function expandHTML(pid,p,a){
   // 3. custo (o status já aparece no card e no painel de reserva)
   if(a.cost && a.cat==='atracao') h+=`<div class="chips" style="margin:0 0 6px">${a.cost==='free'?'<span class="chip free">🆓 Grátis</span>':'<span class="chip paid">💰 Pago</span>'}</div>`;
   // 4. informações
-  const rows=(FIELDS[a.cat]||[]).filter(([k])=>f[k]&&!k.startsWith('bag')).map(([k,l])=>`<div class="xrow"><dt>${l}</dt><dd>${esc(f[k])}</dd></div>`).join('');
+  const SHOWN={refeicao:['cuisine','rating','priceRange','hours'],atracao:['hours','sector'],outro:['hours'],carro:['company','model','pickup','dropoff'],hotel:['room']}[a.cat]||[]; const rows=(FIELDS[a.cat]||[]).filter(([k])=>f[k]&&!k.startsWith('bag')&&!SHOWN.includes(k)&&!(ROUTE.includes(a.cat)&&['from','to','dep','arr','dur'].includes(k))).map(([k,l])=>`<div class="xrow"><dt>${l}</dt><dd>${esc(f[k])}</dd></div>`).join('');
   if(rows) h+=`<dl class="xgrid" style="margin:10px 0">${rows}</dl>`;
   if(a.cat==='voo'&&(f.bagHoldQty||f.bagCabQty||f.bagHandQty)){ const b=(q,kg,l,u)=>`<div><b>${esc(q||'0')}</b><span>${l}${kg?' · '+esc(kg)+' kg'+u:''}</span></div>`;
     h+=`<div class="xsec"><h4>🧳 Bagagens</h4><div class="bag">${b(f.bagHoldQty,f.bagHoldKg,'Porão',' no total')}${b(f.bagCabQty,f.bagCabKg,'Cabine',' cada')}${b(f.bagHandQty,f.bagHandKg,'Item pessoal',' cada')}</div></div>`; }
@@ -2129,39 +2136,47 @@ function addPlace(actId,day,o){
 
 /* ---------- Edição ---------- */
 function defaultAct(cat){ return {id:'',cat,name:'',active:true,cover:cat==='atracao'?'a':(cat==='refeicao'?'c':null),cost:cat==='atracao'?'free':null,buy:'na',sched:'none',schedDone:false,schedDate:'',schedTime:'',code:'',paid:'',req:'must',hint:'',openWd:null,warnWd:null,openDates:null,f:{},details:[],notes:''}; }
-function catFieldsHTML(cat,f){ return (FIELDS[cat]||[]).map(([k,l])=>`<div class="field"><label>${l}</label><input type="text" name="f_${k}" value="${esc(f[k]||'')}"></div>`).join(''); }
+const PRICEK={atracao:['price','Preço de tabela (texto livre)','Ex.: R$ 120 adulto, criança grátis'],refeicao:['priceRange','Faixa de preço','Ex.: R$ 80 a 120 por pessoa'],carro:['price','Valor do aluguel (pagar na retirada)','']};
+function catFieldsHTML(cat,f){ const pk=(PRICEK[cat]||[])[0]; return (FIELDS[cat]||[]).filter(([k])=>k!==pk).map(([k,l])=>`<div class="field"><label>${l}</label><input type="text" name="f_${k}" value="${esc(f[k]||'')}"></div>`).join(''); }
+function priceFieldHTML(cat,f){ const pk=PRICEK[cat]; if(!pk) return ''; return `<div class="field"><label>${pk[1]}</label><input type="text" name="f_${pk[0]}" value="${esc(f[pk[0]]||'')}" placeholder="${esc(pk[2])}"></div>`; }
+function syncCat(){ const r=$('#editform'); if(!r) return; const e=r.querySelector('[name="cat"]:checked'); const c=e?e.value:''; r.querySelectorAll('[data-cats]').forEach(x=>{ x.style.display=x.dataset.cats.split(',').includes(c)?'':'none'; }); }
+const grp=(t,inner,open,cats)=>`<details class="fgroup" ${open?'open':''} ${cats?`data-cats="${cats}"`:''}><summary>${t}</summary>${inner}</details>`;
+let EDF={};
 function editSheet(pid,newDay){
   const isNew=!pid; const p=isNew?{day:newDay,role:'opc',slot:'',time:'',tag:'',done:false}:S.plan[pid]; const a=isNew?defaultAct('atracao'):S.acts[p.act];
   const sel=(name,val,opts)=>`<select name="${name}">${opts.map(([v,l])=>`<option value="${v}" ${String(val)===String(v)?'selected':''}>${l}</option>`).join('')}</select>`;
   const optc=(name,val,opts)=>`<div class="opts">${opts.map(([v,l,c])=>`<label${c?` style="--c:${c}"`:''}><input type="radio" name="${name}" value="${v}" ${String(val)===String(v)?'checked':''}>${l}</label>`).join('')}</div>`;
-  const wd=a.openWd||[];
+  const wd=a.openWd||[]; EDF=Object.assign({},a.f||{});
   openSheet(`<h3>${isNew?'Nova atividade':'Editar'}</h3><div id="editform" data-pid="${pid||''}" data-newday="${newDay||''}">
-  <div class="fgroup"><h4>Básico</h4>
+  ${grp('Básico',`
    <div class="field"><label>Categoria</label>${optc('cat',a.cat,Object.entries(CAT).map(([k,v])=>[k,v.icon+' '+v.label,v.color]))}</div>
    <div class="field"><label>Nome</label><input type="text" name="name" value="${esc(a.name)}"></div>
    <div class="two"><div class="field"><label>Dia</label>${sel('day',p.day,DAYS.map(d=>[d.iso,WD[d.wd]+' '+d.n]))}</div><div class="field"><label>Horário no dia</label><input type="time" name="time" value="${esc(p.time)}"></div></div>
    <div class="two"><div class="field"><label>Período</label>${sel('slot',p.slot,[['','—'],...SLOTS.map(s=>[s[0],s[1]])])}</div><div class="field"></div></div>
    <div class="field"><label>Papel no dia</label>${optc('role',p.role,[['fixo','📌 Fixo'],['sug','★ Sugestão principal'],['opc','◌ Opção','var(--muted)']])}</div>
-   <div class="field"><label>Busca no Google Maps (opcional; - para esconder)</label><input type="text" name="mapq" value="${esc(a.mapq||'')}" placeholder="Ex.: Serra Park Gramado RS"></div>
-   <div class="field"><label>Etiqueta neste dia (opcional)</label><input type="text" name="tag" value="${esc(p.tag)}" placeholder="Ex.: Plano B, Retirada"></div>
-   <div class="field"><label>Tempo de visita sugerido (opcional)</label><input type="text" name="dur" value="${esc(a.dur||'')}" placeholder="Ex.: 2h30 a 3h"><div class="help">Aparece logo abaixo do nome, no card fechado. Não vale para restaurantes.</div></div></div>
-  <div class="fgroup"><h4>Cobertura e custo</h4>
-   <div class="field"><label>Cobertura</label>${optc('cover',a.cover||'',[['','Não se aplica','var(--muted)'],['c','☂️ Coberta','var(--info)'],['p','⛅ Parcial','var(--warn)'],['a','🌧️ Ao ar livre','var(--bad)']])}</div><div class="field"><label>Custo</label>${optc('cost',a.cost||'',[['','Não se aplica','var(--muted)'],['free','🆓 Grátis','var(--okfill)'],['paid','💰 Pago','var(--gold)']])}</div></div>
-  <div class="fgroup"><h4>Crianças e idades</h4><div class="two"><div class="field"><label>Grátis até (anos)</label><input type="number" min="0" max="120" name="ageFree" value="${esc(a.age&&a.age.free!=null?a.age.free:'')}"></div><div class="field"><label>Meia ou infantil até (anos)</label><input type="number" min="0" max="120" name="ageHalf" value="${esc(a.age&&a.age.half!=null?a.age.half:'')}"></div></div><div class="help">Com as datas de nascimento dos viajantes, o card mostra quem paga inteira, meia ou nada na data da atividade. Deixe em branco se não se aplica.</div></div>
-  <div class="fgroup"><h4>Compra e reserva</h4>
+   <div class="field"><label>Etiqueta neste dia (opcional)</label><input type="text" name="tag" value="${esc(p.tag)}" placeholder="Ex.: Plano B, Retirada"><div class="help">Marca curta que vale só para este dia.</div></div>
+   <div class="field" data-cats="atracao,outro"><label>Tempo de visita sugerido (opcional)</label><input type="text" name="dur" value="${esc(a.dur||'')}" placeholder="Ex.: 2h30 a 3h"><div class="help">Aparece logo abaixo do nome, no card fechado.</div></div>
+   <div class="field"><label>Busca no Google Maps (opcional)</label><input type="text" name="mapq" value="${esc(a.mapq||'')}" placeholder="Ex.: Serra Park Gramado RS"><div class="help">Digite um traço (-) para esconder o botão Maps deste card.</div></div>`,true)}
+  ${grp('Valores',`
+   <div id="pricef">${priceFieldHTML(a.cat,a.f||{})}</div>
+   <div class="two"><div class="field"><label>Estimativa (para orçar)</label><input type="text" name="est" inputmode="decimal" value="${esc(a.est||'')}" placeholder="R$"></div><div class="field"><label>Valor pago</label><input type="text" name="paid" inputmode="decimal" value="${esc(a.paid)}" placeholder="R$"></div></div>
+   <div class="field" data-cats="atracao"><label>Custo</label>${optc('cost',a.cost||'',[['','Não se aplica','var(--muted)'],['free','🆓 Grátis','var(--okfill)'],['paid','💰 Pago','var(--gold)']])}</div>`,true)}
+  ${grp('Cobertura',`<div class="field"><label>Cobertura</label>${optc('cover',a.cover||'',[['','Não se aplica','var(--muted)'],['c','☂️ Coberta','var(--info)'],['p','⛅ Parcial','var(--warn)'],['a','🌧️ Ao ar livre','var(--bad)']])}</div>`,false,'atracao,refeicao,outro')}
+  ${grp('Compra e reserva',`
    <div class="field"><label>Compra antecipada</label>${optc('buy',a.buy,[['na','Não precisa','var(--muted)'],['todo','🎟 A comprar ou reservar','var(--must)'],['done','✔ Já comprado ou reservado','var(--okfill)']])}</div>
    <div class="field"><label>Agendamento</label>${optc('sched',a.sched,[['none','Nenhum','var(--muted)'],['open','∞ Bilhete aberto (sem data)'],['date','📅 Data marcada'],['time','⏰ Horário marcado']])}</div>
    <div id="schedbox"><div class="field"><label>Situação</label>${optc('schedDone',a.schedDone?'1':'0',[['0','A marcar','var(--must)'],['1','Já marcado','var(--okfill)']])}</div>
    <div class="two"><div class="field" id="fdate"><label id="ldate">Data</label><input type="date" name="schedDate" value="${esc(a.schedDate)}"></div><div class="field" id="ftime"><label id="ltime">Hora</label><input type="time" name="schedTime" value="${esc(a.schedTime)}"></div></div></div>
-   <div class="field"><label>${CODELBL[a.cat]||'Código'}</label><div class="help" style="margin:0">${isNew?'Salve a atividade e adicione os números direto no card, um por vez (Enter cria cada um).':'Os números ficam no card, em pílulas: digite o título uma vez e cada Enter cria um número.'}</div></div><div class="two"><div class="field"><label>Valor pago</label><input type="text" name="paid" inputmode="decimal" value="${esc(a.paid)}" placeholder="R$"></div><div class="field"><label>Estimativa</label><input type="text" name="est" inputmode="decimal" value="${esc(a.est||'')}" placeholder="R$ para orçar"></div></div>
+   <div class="help">${CODELBL[a.cat]||'Códigos'}: ${isNew?'salve a atividade e adicione os números direto no card, um por vez (Enter cria cada um).':'ficam no card, em pílulas: digite o título uma vez e cada Enter cria um número.'}</div>
    <div class="field"><label>Prioridade da compra ou reserva</label>${optc('req',a.req||'must',[['must','Obrigatória ou esgota','var(--must)'],['rec','Recomendada','var(--recc)']])}</div>
-   <div class="field"><label>Aviso curto (aparece em destaque)</label><input type="text" name="hint" value="${esc(a.hint)}"></div></div>
-  <div class="fgroup"><h4>Funcionamento</h4><div class="field"><label>Dias em que abre (nenhum marcado = sem restrição conhecida)</label><div class="cbx">${WD.map((n,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${wd.includes(i)?'checked':''}>${n}</label>`).join('')}</div></div></div>
-  <div class="fgroup"><h4>Informações da atividade</h4><div id="catfields">${catFieldsHTML(a.cat,a.f||{})}</div></div>
-  <div class="fgroup"><h4>Detalhes e observações</h4><div class="field"><label>Detalhes (uma linha por item, no formato Rótulo: valor)</label><textarea name="details">${esc((a.details||[]).map(d=>d.k?d.k+': '+d.v:d.v).join('\n'))}</textarea></div>
-   <div class="field"><label>Observações</label><textarea name="notes">${esc(a.notes||'')}</textarea></div></div>
+   <div class="field"><label>Aviso curto (aparece em destaque)</label><input type="text" name="hint" value="${esc(a.hint)}"><div class="help">Texto em destaque no card, por exemplo: levar documento.</div></div>`,(a.buy&&a.buy!=='na')||(a.sched&&a.sched!=='none'))}
+  ${grp('Crianças e idades',`<div class="two"><div class="field"><label>Grátis até (anos)</label><input type="number" min="0" max="120" name="ageFree" value="${esc(a.age&&a.age.free!=null?a.age.free:'')}"></div><div class="field"><label>Meia ou infantil até (anos)</label><input type="number" min="0" max="120" name="ageHalf" value="${esc(a.age&&a.age.half!=null?a.age.half:'')}"></div></div><div class="help">Com as datas de nascimento dos viajantes, o card mostra quem paga inteira, meia ou nada na data da atividade. Deixe em branco se não se aplica.</div>`,!!(a.age&&(a.age.free!=null||a.age.half!=null)),'atracao,voo,onibus,trem,maritimo')}
+  ${grp('Funcionamento',`<div class="field"><label>Dias em que abre (nenhum marcado = sem restrição conhecida)</label><div class="cbx">${WD.map((n,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${wd.includes(i)?'checked':''}>${n}</label>`).join('')}</div></div>`,wd.length>0,'atracao,refeicao,outro')}
+  ${grp('Informações da atividade',`<div id="catfields">${catFieldsHTML(a.cat,a.f||{})}</div>`,true)}
+  ${grp('Detalhes e observações',`<div class="field"><label>Detalhes (uma linha por item, no formato Rótulo: valor)</label><textarea name="details">${esc((a.details||[]).map(d=>d.k?d.k+': '+d.v:d.v).join('\n'))}</textarea></div>
+   <div class="field"><label>Observações</label><textarea name="notes">${esc(a.notes||'')}</textarea></div>`,!!((a.details&&a.details.length)||a.notes))}
   <div class="btns"><button class="btn pri" data-act="saveedit">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
-  syncSched();
+  syncSched(); syncCat();
 }
 function syncSched(){
   const r=$('#editform'); if(!r) return; const v=n=>{const e=r.querySelector(`[name="${n}"]:checked`);return e?e.value:'';};
@@ -2329,7 +2344,7 @@ document.addEventListener('change',e=>{
   if(el.id==='importfile'){ const fl=el.files[0]; if(!fl) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.acts||!d.plan) throw new Error('arquivo inválido'); replaceAll(d); toast('Backup importado'); }catch(err){ toast('Não foi possível importar: '+err.message); } }; r.readAsText(fl); return; }
   if(el.id==='photofile'){ const fl=el.files[0]; if(fl) photoUpload(fl); return; }
   if((el.name==='sched'||el.name==='schedDone') && el.closest('#editform')){ syncSched(); return; }
-  if(el.name==='cat' && el.closest('#editform')){ const cf=$('#catfields'); const cur={}; cf.querySelectorAll('input[name^="f_"]').forEach(i=>{ if(i.value) cur[i.name.slice(2)]=i.value; }); cf.innerHTML=catFieldsHTML(el.value,cur); return; }
+  if(el.name==='cat' && el.closest('#editform')){ const cf=$('#catfields'); $('#editform').querySelectorAll('input[name^="f_"]').forEach(i=>{ if(i.value) EDF[i.name.slice(2)]=i.value; else delete EDF[i.name.slice(2)]; }); const cur=EDF; cf.innerHTML=catFieldsHTML(el.value,cur); $('#pricef').innerHTML=priceFieldHTML(el.value,cur); syncCat(); return; }
   const b=el.dataset&&el.dataset.bind; if(!b) return;
   const val= el.type==='checkbox'? el.checked : el.value;
   commit({[b]:val},true);
