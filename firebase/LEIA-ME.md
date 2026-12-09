@@ -60,3 +60,12 @@ No `index.html`, em `GUIA_CONFIG.ai`, preencha `recaptchaSiteKey: "ID-DA-CHAVE"`
 - Horário e dias de funcionamento vindos do Tripadvisor caem um nível (costumam estar desatualizados).
 - Fontes boas divergindo → o campo **não é preenchido**, ganha aviso ❓ no card e vira pendência (resolver ✔ ou ignorar ⊘).
 - Voucher e passagem têm prioridade sobre a web para o que está no documento.
+
+## 5. Trocar o provedor da IA para o Agent Platform (antigo Vertex AI)
+Use quando o Gemini Developer API acusar "prepayment credits are depleted" (créditos pré-pagos do AI Studio). O Agent Platform é cobrado na conta Blaze do Firebase, sem saldo pré-pago.
+1. Console do Firebase (https://console.firebase.google.com/project/_/ailogic) → **AI Services > AI Logic** → aba **Settings** → provedor **Agent Platform Gemini API** (antigo Vertex AI) → ativar. Exige o plano Blaze (já ativo). Os dois provedores podem ficar ativos ao mesmo tempo.
+   - Se o botão não aparecer, ative direto no Google Cloud (projeto `gramado-2026`, APIs e serviços → Biblioteca): **Agent Platform API** (`aiplatform.googleapis.com`) e **Firebase AI Logic API** (`firebasevertexai.googleapis.com`, que já está ativa).
+2. Confira se o App Check continua aplicado só no AI Logic (seção 3).
+3. No HTML, `GUIA_CONFIG.ai.provider` = `"agent"` (Agent Platform) ou `"developer"` (Gemini Developer API); `location` = `"global"`.
+4. Se o modelo não existir na localização, a mensagem de erro traz o detalhe técnico; ajuste `model` ou `location`.
+5. A pesquisa na web (Google Search) segue valendo; cumpra as regras de exibição das sugestões de pesquisa.
