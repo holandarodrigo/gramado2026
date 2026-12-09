@@ -1351,12 +1351,24 @@ async function aiInit(){
   const model=k.model||'gemini-3.8-flash';
   const mRead=aiM.getGenerativeModel(ai,{model,generationConfig:{responseMimeType:'application/json',temperature:0.1}});
   const mWeb=aiM.getGenerativeModel(ai,{model,tools:[{googleSearch:{}}]});
-  AIX.read=async parts=>{ const r=await mRead.generateContent(parts); return r.response.text(); };
-  AIX.web=async prompt=>{ const r=await mWeb.generateContent(prompt); const rr=r.response; const c=(rr.candidates&&rr.candidates[0])||{}; const gm=c.groundingMetadata||{};
+  const retry=async fn=>{ for(let i=0;;i++){ try{ return await fn(); }catch(e){ const m=String((e&&e.message)||e); const w=/retry in ([0-9.]+)s/i.exec(m);
+      if(i<2 && /\b429\b|\b503\b|RESOURCE_EXHAUSTED|overload|unavailable/i.test(m) && !/PerDay|per day|daily|limit: ?0/i.test(m)){ await new Promise(r=>setTimeout(r,Math.min(15000,w?parseFloat(w[1])*1000+500:2500*(i+1)))); continue; }
+      throw e; } } };
+  AIX.read=async parts=>{ const r=await retry(()=>mRead.generateContent(parts)); return r.response.text(); };
+  AIX.web=async prompt=>{ const r=await retry(()=>mWeb.generateContent(prompt)); const rr=r.response; const c=(rr.candidates&&rr.candidates[0])||{}; const gm=c.groundingMetadata||{};
     return {text:rr.text(),chunks:(gm.groundingChunks||[]).map(x=>x.web).filter(Boolean),entry:(gm.searchEntryPoint&&gm.searchEntryPoint.renderedContent)||''}; };
   AIX.ok=true; return AIX;
 }
-function aiErr(e){ const m=String((e&&e.message)||e||''); if(/app.?check|attestation|recaptcha/i.test(m)) return 'App Check recusou a chamada. Confira o registro do app no App Check (firebase/LEIA-ME.md).'; if(/api.?key|not.?enabled|PERMISSION_DENIED|403/i.test(m)) return 'Firebase AI Logic não ativado no projeto (firebase/LEIA-ME.md).'; if(/quota|429|exhaust/i.test(m)) return 'Limite de uso da IA atingido. Tente mais tarde.'; return 'Falha na IA: '+m.slice(0,160); }
+function aiErr(e){
+  const m=String((e&&e.message)||e||''); const det=' · Detalhe técnico: '+m.replace(/\s+/g,' ').slice(0,300);
+  if(/app.?check|attestation|recaptcha/i.test(m)) return 'App Check recusou a chamada. Confira o registro do app no App Check (firebase/LEIA-ME.md).'+det;
+  if(/token count|exceeds the maximum|too (large|long)|payload size|request entity/i.test(m)) return 'O documento é grande demais para a IA (muitas páginas ou imagem pesada). Envie só a página do voucher ou uma foto menor.'+det;
+  if(/api.?key|not.?enabled|PERMISSION_DENIED|\b403\b/i.test(m)) return 'Firebase AI Logic não ativado no projeto (firebase/LEIA-ME.md).'+det;
+  if(/\b503\b|overload|unavailable|high demand|capacity/i.test(m)) return 'O modelo do Gemini está sobrecarregado agora (não é o seu limite). Tente de novo em instantes.'+det;
+  if(/\b429\b|RESOURCE_EXHAUSTED|quota|resource has been exhausted/i.test(m)){
+    if(/PerDay|per day|daily|limit: ?0/i.test(m)) return 'A cota diária do Gemini acabou para este modelo, ou o modelo não tem cota gratuita neste projeto. Tente sem "pesquisar na web" ou troque o modelo em GUIA_CONFIG.ai.model.'+det;
+    return 'Muitas chamadas em pouco tempo (limite por minuto do Gemini, vale para o projeto todo). Espere cerca de 1 minuto e tente de novo; a pesquisa na web consome mais.'+det; }
+  return 'Falha na IA: '+m.slice(0,300); }
 function jsonFrom(t){ const s=String(t||''); const a=s.indexOf('{'), b=s.lastIndexOf('}'); if(a<0||b<a) throw new Error('resposta sem JSON'); return JSON.parse(s.slice(a,b+1)); }
 const fileB64=f=>new Promise((ok,ko)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=ko; r.readAsDataURL(f); });
 
