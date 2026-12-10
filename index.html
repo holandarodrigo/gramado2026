@@ -487,6 +487,11 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .cpill .cpv{display:flex;flex-direction:column;align-items:flex-start;padding:5px 8px;background:none;border:0;color:inherit;min-width:0;text-align:left}
 .cpill .cpv code{font-size:14px;font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
 .cpill .cpv small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.cpill .cpo{display:flex;align-items:center;padding:0 10px;font-size:17px;text-decoration:none;border-left:1.5px solid var(--line);background:color-mix(in srgb,var(--c,#4ade80) 22%,transparent);min-width:44px;justify-content:center}
+.tkrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tkchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,#888) 16%,transparent);color:inherit;text-decoration:none;font-size:13px}
+.tkchip.grp{border-style:dashed}
+.tkchip i{font-style:normal;opacity:.7}
 .cpill .cpc{border:0;border-left:1.5px solid var(--line);background:none;padding:0 8px;font-size:14px}
 .cadd{display:flex;gap:6px;margin-top:6px}
 .cadd input{flex:1;min-width:0;border:1.5px dashed var(--line);border-radius:10px;padding:7px 9px;background:var(--field);font-size:16px}
@@ -1231,9 +1236,20 @@ const canUpload=()=>!!(CFG.firebase&&CLOUD.ready&&CLOUD.st);
 function filesOf(m){ return Object.entries(m||{}).filter(([,x])=>x&&x.url).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>String(a.em||'').localeCompare(String(b.em||''))); }
 function trvName(id){ const t=((S.meta&&S.meta.travelers)||{})[id]; return t&&t.nome? t.nome.split(' ')[0] : ''; }
 function fileRow(x,L,delAct,delId){
-  const ti=tipoInfo(L,x.tipo); const who=x.viajante?trvName(x.viajante):'';
+  const ti=tipoInfo(L,x.tipo); const who=x.viajante==='grupo'?'Grupo':x.viajante?trvName(x.viajante):'';
   return `<div class="frow"><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="emo">${ti[1]}</span><span class="grow"><b>${esc(ti[2])}${who?' · '+esc(who):''}</b><small>${esc(x.nome||'')}</small></span><span class="go">Abrir</span></a><button class="ied" data-act="${delAct}" data-id="${esc(delId)}" data-v="${esc(x.id)}" aria-label="Excluir arquivo">✕</button></div>`;
 }
+const isGroupF=x=>!x.viajante||x.viajante==='grupo';
+const TKT=['bilhete','ingresso','voucher'];
+/* Arquivo ligado a um número: o do mesmo viajante (bilhete/ingresso/voucher). Arquivo de grupo não prende número. */
+function fileOfCode(a,c){ if(!c.who) return null; return filesOf(a.files).find(x=>x.viajante===c.who&&TKT.includes(x.tipo))||null; }
+function matchTrav(name){ const nm=String(name||'').toLowerCase().trim(); if(!nm) return null; const tv=travelers(); const first=x=>x.nome.toLowerCase().split(' ')[0];
+  return tv.find(x=>nm.split(/\s+/).includes(first(x)))||tv.find(x=>nm.includes(x.nome.toLowerCase()))||null; }
+function ticketChipsHTML(a){
+  const used=new Set(getCodes(a).map(c=>{ const f=fileOfCode(a,c); return f&&f.id; }).filter(Boolean));
+  const L=filesOf(a.files).filter(x=>!used.has(x.id)); if(!L.length) return '';
+  return `<div class="tkrow">${L.map(x=>{ const ti=tipoInfo(FTIPOS,x.tipo); const g=isGroupF(x); const w=g?'Grupo':trvName(x.viajante);
+    return `<a class="tkchip ${g?'grp':''}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.nome||'')}"><span>${g?'👨‍👩‍👦':ti[1]}</span><b>${esc(ti[2].split(' ')[0])}${w?' · '+esc(w):''}</b><i>↗</i></a>`; }).join('')}</div>`; }
 function defTipo(cat){ return ['voo','onibus','trem','maritimo'].includes(cat)?'bilhete':cat==='atracao'?'ingresso':'reserva'; }
 function uploadSheet(kind,id){
   const isAct=kind==='act'; const o=isAct? S.acts[id] : ((S.meta.travelers||{})[id]||{});
@@ -1242,7 +1258,7 @@ function uploadSheet(kind,id){
   const tv=travelers();
   openSheet(`<h3>${isAct?'Arquivo da reserva':'Documento'} · ${esc(isAct?o.name:o.nome)}</h3><div id="fform" data-kind="${kind}" data-id="${esc(id)}">
    <div class="field"><label>Tipo</label><div class="opts">${L.map(([k,e,l])=>`<label><input type="radio" name="tipo" value="${k}" ${k===def?'checked':''}>${e} ${l}</label>`).join('')}</div></div>
-   ${isAct&&tv.length?`<div class="field"><label>De qual viajante (opcional)</label><select name="viajante"><option value="">Todos / família</option>${tv.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join('')}</select></div>`:''}
+   ${isAct&&tv.length?`<div class="field"><label>De quem é</label><select name="viajante"><option value="grupo">👨‍👩‍👦 Grupo / família (um arquivo para todos)</option>${tv.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join('')}</select></div>`:''}
    <div class="field"><label>Arquivos (PDF ou imagem, até 20 MB cada; pode escolher vários)</label><input type="file" id="fpick" accept="application/pdf,image/*" multiple></div>
    <div class="help">Fica guardado na nuvem do Firebase e abre em qualquer aparelho de vocês, mesmo se este celular sumir.</div>
    <div class="btns"><button class="btn pri" data-act="fsend">Enviar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
@@ -1404,7 +1420,7 @@ Responda SÓ com JSON neste formato (omita o que não estiver no documento; não
 {"cat":"uma de: ${cats}","name":"nome curto do serviço ou lugar","city":"cidade","date":"AAAA-MM-DD do uso/evento/check-in/retirada","time":"HH:MM","endDate":"AAAA-MM-DD (check-out/devolução, se houver)",
 "f":{ chaves possíveis por categoria: ${Object.entries(FIELDS).map(([c,L])=>c+': '+L.map(x=>x[0]).join('/')).join(' | ')} },
 "codes":[{"t":"título do grupo (ex.: Planetário, Admissão geral, Ida, Volta)","v":"número/localizador/código","traveler":"nome do passageiro ou titular, se houver"}],
-"paid":"valor total pago em reais, formato 1234,56","age":{"free":idade máxima grátis,"half":idade máxima meia/infantil},"details":[{"k":"rótulo","v":"regra importante: cancelamento, tolerância, o que levar"}]}
+"holder":"nome de quem é o documento (passageiro ou titular), só se for UMA pessoa; vazio se valer para várias","paid":"valor total pago em reais, formato 1234,56","age":{"free":idade máxima grátis,"half":idade máxima meia/infantil},"details":[{"k":"rótulo","v":"regra importante: cancelamento, tolerância, o que levar"}]}
 Regras: datas e horas exatamente como no documento; um item em "codes" para cada número; viajantes cadastrados: ${trav||'nenhum'}.
 ${cat?'Categoria atual do card: '+cat+'.':''} ${known?'Card atual: '+known:''}`;
 }
@@ -1446,7 +1462,9 @@ function aiSheet(actId,day){
    ${a?'':`<div class="field"><label>Ou só o nome do lugar (a IA pesquisa o resto)</label><input type="text" name="ainame" placeholder="Ex.: Casa da Velha Bruxa, Gramado"></div>
    <div class="field"><label>Categoria (se for só pelo nome)</label><select name="aicat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${k==='atracao'?'selected':''}>${v.icon} ${v.label}</option>`).join('')}</select></div>`}
    <label class="chkrow"><input type="checkbox" name="aiweb" checked><span>Pesquisar na web o que faltar (fontes oficiais primeiro)</span></label>
-   ${canUpload()?'<label class="chkrow"><input type="checkbox" name="aikeep" checked><span>Guardar o arquivo no card (📎)</span></label>':''}
+   ${canUpload()?`<label class="chkrow"><input type="checkbox" name="aikeep" checked><span>Guardar o arquivo no card (📎)</span></label>
+   <div class="two"><div class="field"><label>Tipo do arquivo</label><select name="aiftipo"><option value="">IA decide</option>${FTIPOS.map(([k,e,l])=>`<option value="${k}">${e} ${l}</option>`).join('')}</select></div>
+   <div class="field"><label>De quem é</label><select name="aifwho"><option value="">IA decide pelo nome</option><option value="grupo">👨‍👩‍👦 Grupo / família</option>${travelers().map(t=>`<option value="${t.id}">${esc(t.nome.split(' ')[0])}</option>`).join('')}</select></div></div>`:''}
    <div class="help">Nada é gravado antes da sua conferência. Campos já preenchidos não são trocados sem você marcar. Informação divergente entre fontes não é preenchida: vira pendência.</div>
    <div class="btns"><button class="btn pri" data-act="airun">✨ Analisar</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
@@ -1454,6 +1472,7 @@ let AIRUN=0;
 async function aiRun(){
   const r=$('#aiform'); const ctx=UI.aiCtx||{}; const file=($('#aifile').files||[])[0]||null;
   const web=r.querySelector('[name="aiweb"]').checked; const keep=!!(r.querySelector('[name="aikeep"]')||{}).checked;
+  const fTipo=(r.querySelector('[name="aiftipo"]')||{}).value||'', fWho=(r.querySelector('[name="aifwho"]')||{}).value||'';
   const nm=((r.querySelector('[name="ainame"]')||{}).value||'').trim(); const pcat=((r.querySelector('[name="aicat"]')||{}).value)||'';
   if(!file&&!ctx.actId&&!nm){ toast('Escolha um arquivo ou digite um nome'); return; }
   if(file&&!(file.type==='application/pdf'||/^image\//.test(file.type))){ toast('Só PDF ou imagem'); return; }
@@ -1488,9 +1507,15 @@ async function aiRun(){
         aiDecide(base,jsonFrom(w.text),chunks).filter(d=>need2.includes(d.k)).forEach(d=>props.push(Object.assign(d,{from:'web'}))); }
     }
     if(!alive()) return;
-    UI.aiRes={ctx,base,doc,props,entry,chunks,file:keep?file:null};
+    UI.aiRes={ctx,base,doc,props,entry,chunks,file:keep?file:null,ftipo:fTipo,fwho:fWho};
     aiReview();
   }catch(e){ console.error(e); if(!alive()) return; openSheet(`<h3>✨ Não deu certo</h3><div class="help">${esc(aiErr(e))}</div><div class="btns"><button class="btn" data-act="sheetclose">Fechar</button></div>`); }
+}
+function aiGuessWho(R){
+  if(R.fwho) return R.fwho;
+  const d=R.doc||{}; const h=matchTrav(d.holder); if(h) return h.id;
+  const ids=new Set((d.codes||[]).map(c=>{ const t=matchTrav(c&&c.traveler); return t?t.id:''; }));
+  const one=[...ids]; return ids.size===1&&one[0]?one[0]:'grupo';
 }
 function aiReview(){
   const R=UI.aiRes; const a=R.base; const ok=R.props.filter(p=>!p.conflict), bad=R.props.filter(p=>p.conflict);
@@ -1507,6 +1532,8 @@ function aiReview(){
    ${conflictHTML?`<div class="xsec"><h4>Não preenchido: vira pendência</h4>${conflictHTML}</div>`:''}
    <div class="help">Verde = oficial · azul = plataforma (Google, Tripadvisor, Booking) · cinza = imprensa · tracejado = blog ou fonte fraca (vem desmarcado).</div>
    ${R.entry?`<div class="gsugg">${R.entry}</div>`:''}
+   ${R.file?(()=>{ const tp=R.ftipo||defTipo(a.cat); const w=aiGuessWho(R); return `<div class="xsec"><h4>📎 Arquivo guardado no card</h4><div class="two"><div class="field"><label>Tipo</label><select name="aiftipo">${FTIPOS.map(([k,e,l])=>`<option value="${k}" ${k===tp?'selected':''}>${e} ${l}</option>`).join('')}</select></div>
+   <div class="field"><label>De quem é</label><select name="aifwho"><option value="grupo" ${w==='grupo'?'selected':''}>👨‍👩‍👦 Grupo / família</option>${travelers().map(t=>`<option value="${t.id}" ${w===t.id?'selected':''}>${esc(t.nome.split(' ')[0])}</option>`).join('')}</select></div></div>${R.fwho?'':`<div class="help">${w==='grupo'?'A IA não achou um dono único no documento.':'A IA leu o nome no documento.'} Confira.`+'</div>'}</div>`; })():''}
    <div class="btns"><button class="btn pri" data-act="aiapply">Aplicar no card</button><button class="btn" data-act="sheetclose">Cancelar</button></div></div>`);
 }
 function aiApply(){
@@ -1524,7 +1551,7 @@ function aiApply(){
   const upd={};
   const cbox=root.querySelector('[name="aicodes"]');
   if(cbox&&cbox.checked){ const cur=getCodes(a); const tv=travelers(); const have=new Set(cur.map(c=>normV(c.v)));
-    const add=(R.doc.codes||[]).filter(c=>c&&c.v&&!have.has(normV(c.v))).map(c=>{ const nm=String(c.traveler||'').toLowerCase(); const first=x=>x.nome.toLowerCase().split(' ')[0]; const t=nm?(tv.find(x=>nm.split(/\s+/).includes(first(x)))||tv.find(x=>nm.includes(x.nome.toLowerCase()))):null; return {id:'',t:c.t||'',v:String(c.v),who:t?t.id:''}; });
+    const add=(R.doc.codes||[]).filter(c=>c&&c.v&&!have.has(normV(c.v))).map(c=>{ const t=matchTrav(c.traveler)||(!c.traveler&&matchTrav(R.doc.holder))||null; return {id:'',t:c.t||'',v:String(c.v),who:t?t.id:''}; });
     const L=cur.concat(add); const map={}; L.forEach((x,i)=>{ map[x.id&&!/^c\d+$/.test(x.id)?x.id:'k'+uid()+i]={t:x.t||'',v:x.v,who:x.who||'',o:i}; }); a.codes=map; a.code=codesText(Object.entries(map).map(([id,x])=>Object.assign({id},x))); delete a.codeTrav; }
   const dbox=root.querySelector('[name="aidet"]');
   if(dbox&&dbox.checked){ a.details=(a.details||[]).concat((R.doc.details||[]).filter(d=>d&&d.v).map(d=>({k:String(d.k||''),v:String(d.v)}))); }
@@ -1535,9 +1562,9 @@ function aiApply(){
   if(isNew){ let day=R.ctx.day||UI.day; if(date&&DAYS.some(d=>d.iso===date)) day=date;
     const np={act:a.id,day,role:'fixo',slot:'',time:time||'',tag:'',done:false,order:0}; np.order=computeOrder(day,np);
     upd['plan.p_'+a.id+'_'+day.slice(8)]=np; UI.open.add('p_'+a.id+'_'+day.slice(8)); }
-  const keep=R.file; UI.aiRes=null; closeSheet(); commit(upd); toast(isNew?'Card criado com a IA':'Card atualizado com a IA');
+  const keep=R.file; const fTipo=(root.querySelector('[name="aiftipo"]')||{}).value||defTipo(a.cat), fWho=(root.querySelector('[name="aifwho"]')||{}).value||'grupo'; UI.aiRes=null; closeSheet(); commit(upd); toast(isNew?'Card criado com a IA':'Card atualizado com a IA');
   if(keep&&canUpload()){ const fid='f'+uid(); const path=`trips/${tripKey()}/acts/${a.id}/${fid}-${safeName(keep.name)}`;
-    stPut(path,keep,pct=>toast('Guardando o arquivo · '+pct+'%')).then(url=>{ commit({['acts.'+a.id+'.files.'+fid]:{tipo:defTipo(a.cat),nome:keep.name,path,url,size:keep.size,mime:keep.type,em:new Date().toISOString(),por:(UI.user&&UI.user.email)||''}}); toast('Arquivo guardado no card'); }).catch(e=>toast(stErr(e))); }
+    stPut(path,keep,pct=>toast('Guardando o arquivo · '+pct+'%')).then(url=>{ commit({['acts.'+a.id+'.files.'+fid]:Object.assign({tipo:fTipo,nome:keep.name,path,url,size:keep.size,mime:keep.type,em:new Date().toISOString(),por:(UI.user&&UI.user.email)||''},fWho?{viajante:fWho}:{})}); toast('Arquivo guardado no card'); }).catch(e=>toast(stErr(e))); }
 }
 /* Avisos no card para campos com divergência ainda em aberto */
 function aiPendChips(a){ const P=a.aiPend||{}; const I=(S.meta&&S.meta.issues)||{};
@@ -1671,7 +1698,6 @@ function chipsHTML(a,p){
   if(av==='maybe') c.push('<span class="chip maybe">❓ Confirmar funcionamento</span>');
   if((a.sched==='date'||a.sched==='time')&&a.schedDone&&a.schedDate&&a.schedDate!==p.day) c.push(`<span class="chip bad">⚠ Marcado para ${fmtDM(a.schedDate)}</span>`);
   const ap=aiPendChips(a); if(ap) c.push(ap);
-  const nf=filesOf(a.files).length; if(nf) c.push(`<span class="chip info">📎 ${nf} arquivo${nf>1?'s':''}</span>`);
   const wp=whoPaysChip(a,p.day); if(wp) c.push(wp);
   return c.length?`<div class="chips">${c.join('')}</div>`:'';
 }
@@ -1694,14 +1720,15 @@ function mapsURL(a){
 }
 const CODELBL={onibus:'Nº da passagem',trem:'Nº da passagem',maritimo:'Nº da passagem',voo:'Localizador',carro:'Nº da reserva',hotel:'Nº da reserva',atracao:'Nº do ingresso',refeicao:'Nº da reserva',outro:'Código'};
 function codeHTML(a){
-  const show = a.buy!=='na' || a.sched==='date' || a.sched==='time' || ['carro','hotel',...ROUTE].includes(a.cat) || getCodes(a).length;
+  const show = a.buy!=='na' || a.sched==='date' || a.sched==='time' || ['carro','hotel',...ROUTE].includes(a.cat) || getCodes(a).length || filesOf(a.files).length;
   if(!show) return '';
   const lbl=CODELBL[a.cat]||'Código'; const L=getCodes(a);
   const groups=[]; L.forEach(x=>{ let g=groups.find(y=>y.t===(x.t||'')); if(!g){ g={t:x.t||'',L:[]}; groups.push(g); } g.L.push(x); });
   const titles=[...new Set(L.map(x=>x.t).filter(Boolean))];
   UI.cpt=UI.cpt||{}; const curT=UI.cpt[a.id]!=null?UI.cpt[a.id]:(L.length?L[L.length-1].t||'':'');
   return `<div class="codeline" data-noexp><label>${lbl}${L.length>1?` · ${L.length}`:''}</label>
-   ${groups.map(g=>`<div class="cg">${g.t?`<div class="cgt">${esc(g.t)} · ${g.L.length}</div>`:''}<div class="cpills">${g.L.map(x=>`<span class="cpill"><button class="cpv" data-act="cpedit" data-id="${a.id}" data-v="${esc(x.id)}">${codeWho(x)?`<small>${esc(codeWho(x))}</small>`:''}<code>${esc(x.v)}</code></button><button class="cpc" data-act="copytxt" data-v="${esc(x.v)}" aria-label="Copiar">📋</button></span>`).join('')}</div></div>`).join('')}
+   ${groups.map(g=>`<div class="cg">${g.t?`<div class="cgt">${esc(g.t)} · ${g.L.length}</div>`:''}<div class="cpills">${g.L.map(x=>`<span class="cpill"><button class="cpv" data-act="cpedit" data-id="${a.id}" data-v="${esc(x.id)}">${codeWho(x)?`<small>${esc(codeWho(x))}</small>`:''}<code>${esc(x.v)}</code></button>${(()=>{ const ff=fileOfCode(a,x); return ff?`<a class="cpo" href="${esc(ff.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(tipoInfo(FTIPOS,ff.tipo)[2])}">${tipoInfo(FTIPOS,ff.tipo)[1]}</a>`:''; })()}<button class="cpc" data-act="copytxt" data-v="${esc(x.v)}" aria-label="Copiar">📋</button></span>`).join('')}</div></div>`).join('')}
+   ${ticketChipsHTML(a)}
    <div class="cadd"><input class="cpt" data-id="${a.id}" list="cptl-${a.id}" value="${esc(curT)}" placeholder="Título (ex.: Planetário)" autocomplete="off"><input class="cpn" data-id="${a.id}" placeholder="${a.cat==='voo'?'Localizador':'Nº'} e Enter" autocomplete="off" spellcheck="false" enterkeyhint="enter"><button class="btn" data-act="cpadd" data-id="${a.id}" aria-label="Adicionar">＋</button><datalist id="cptl-${a.id}">${titles.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>`;
 }
 function cpAdd(aid){
