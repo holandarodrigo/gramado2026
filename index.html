@@ -345,6 +345,11 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .tlt i.ok{background:var(--okfill);box-shadow:0 0 0 4px var(--snow)}
 .tlt:after{content:'';flex:1;width:2px;background:var(--line);margin:3px 0 0}
 .tli:last-child .tlt:after{background:transparent}
+.tli.open .tlt:after{width:4px;border-radius:2px;background:var(--c);margin-top:6px}
+.tli.open:last-child .tlt:after{background:var(--c)}
+.tli.open .tlc .card{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 8px 20px -12px var(--c)}
+.hidn{margin:0 0 12px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.hidn .tbtn{margin-top:6px;min-height:40px}
 .tlc{flex:1;min-width:0}
 .tlc .chead .time{display:none}
 .rainp{border-color:color-mix(in srgb,var(--info) 40%,var(--line))!important;background:var(--infobg)!important}
@@ -374,7 +379,7 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 :root[data-theme="dark"] .thm{background:var(--soft);color:var(--ink)}
 
 /* ---------- Despesas realizadas ---------- */
-.dexp{display:flex;align-items:stretch;gap:6px;margin-top:10px}
+.dexp{display:flex;align-items:stretch;gap:6px;margin:0 0 12px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
 .dexp .dsum{flex:1;min-width:0;text-align:left;padding:6px 10px;border-radius:12px;background:var(--soft);font-size:12px;color:var(--muted);line-height:1.25}
 .dexp .dsum b{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .dexp .dsum b.pos{color:var(--ok)}
@@ -996,8 +1001,11 @@ function replaceAll(ns){
 
 /* ---------- Modelo ---------- */
 function doneElsewhere(actId,day){ return Object.values(S.plan).some(o=>o.act===actId&&o.done&&o.day!==day); }
+function hiddenPlacements(day){
+  return Object.entries(S.plan).filter(([,p])=>p.day===day && S.acts[p.act] && S.acts[p.act].active!==false && !(p.done||p.keep||S.acts[p.act].repeat||p.role==='fixo'||!doneElsewhere(p.act,day)));
+}
 function placements(day){
-  return Object.entries(S.plan).filter(([,p])=>p.day===day && S.acts[p.act] && S.acts[p.act].active!==false && (p.done || S.acts[p.act].repeat || p.role==='fixo' || !doneElsewhere(p.act,day))).sort((a,b)=>(a[1].order||0)-(b[1].order||0));
+  return Object.entries(S.plan).filter(([,p])=>p.day===day && S.acts[p.act] && S.acts[p.act].active!==false && (p.done || p.keep || S.acts[p.act].repeat || p.role==='fixo' || !doneElsewhere(p.act,day))).sort((a,b)=>(a[1].order||0)-(b[1].order||0));
 }
 function actPlacements(id){ return Object.entries(S.plan).filter(([,p])=>p.act===id).sort((a,b)=>a[1].day.localeCompare(b[1].day)||(a[1].order-b[1].order)); }
 function avail(a,iso){
@@ -1173,21 +1181,21 @@ function diasView(){
   const opcDone=list.filter(([,p])=>p.role!=='fixo'&&p.done).length;
   const pendN=list.filter(([,p])=>p.role!=='opc'&&!p.done&&pendInfo(S.acts[p.act]).any).length;
   const pct=fx.length? Math.round(fd/fx.length*100):0;
-  let h=nextHTML(d.iso,list)+quickHTML(d.iso,list)+`<section class="hero"><div class="hrow"><h2>${WD[d.wd]} ${d.n} de ${MESES[d.m]}${dayTitle(d)?' · '+esc(dayTitle(d)):''}</h2><button class="hedit" data-act="editday" data-day="${d.iso}" aria-label="Editar título e nota do dia">✏️</button></div>
+  let h=nextHTML(d.iso,list)+quickHTML(d.iso,list)+dayExpHTML(d.iso)+`<section class="hero"><div class="hrow"><h2>${WD[d.wd]} ${d.n} de ${MESES[d.m]}${dayTitle(d)?' · '+esc(dayTitle(d)):''}</h2><button class="hedit" data-act="editday" data-day="${d.iso}" aria-label="Editar título e nota do dia">✏️</button></div>
    ${fx.length?`<div class="segbar" aria-hidden="true">${fx.map(([,p])=>`<i class="${p.done?'on':''}" style="--c:${(CAT[S.acts[p.act].cat]||CAT.outro).color}"></i>`).join('')}</div>`:''}
    <div class="prog">${fd} de ${fx.length} fixos concluídos${opcDone?` · ${opcDone} opcional(is) feito(s)`:''}${pendN?` · <b style="color:var(--warn)">${pendN} com compra ou reserva pendente</b>`:''}</div>
    ${wxHTML(d.iso)}
-   ${dayExpHTML(d.iso)}
    ${dayNote(d.iso)?`<div class="note">${md(dayNote(d.iso))}</div>`:''}</section>
    <div class="tools"><button class="tbtn ${UI.rain?'on':''}" data-act="rain">☔ Modo chuva</button><button class="tbtn" data-act="search">🔍 Buscar</button><button class="tbtn gold" data-act="openadd">＋ Adicionar</button></div>`;
   { const ks=list.map(([,p])=>sortKey(p)).filter(k=>k!=null); if(ks.some((k,i)=>i&&k<ks[i-1])) h+=`<div class="tools"><button class="tbtn warnb" data-act="sortbytime">⏱ Horários fora de ordem · Ordenar</button></div>`; }
   if(UI.rain) h+=rainPanel(d.iso);
+  { const hid=hiddenPlacements(d.iso); if(hid.length) h+=`<div class="hidn">👁 ${hid.length} atividade${hid.length>1?'s':''} deste dia ${hid.length>1?'estão ocultas':'está oculta'} por já ter${hid.length>1?'em':''} sido feita${hid.length>1?'s':''} em outro dia: ${hid.map(([,p])=>esc(S.acts[p.act].name)).join(', ')}. <button class="tbtn" data-act="unhide" data-day="${d.iso}">Mostrar neste dia</button></div>`; }
   const shown=list.filter(([,p])=>catMatch(S.acts[p.act]));
   if(!list.length) h+='<div class="empty">Nada neste dia ainda. Use “Adicionar” para trazer uma atividade.</div>';
   else if(!shown.length) h+='<div class="empty">Nada desta categoria neste dia.</div>';
   if(shown.length) h+='<ol class="tl">'+shown.map(([pid,p])=>{ const i=list.findIndex(([k])=>k===pid);
     const c=(CAT[S.acts[p.act].cat]||CAT.outro).color;
-    return `<li class="tli"><div class="tlt"><span>${esc(p.time||'')}</span><i class="${p.done?'ok':''} ${p.role==='opc'?'opc':''}" style="--c:${c}"></i></div><div class="tlc">${cardHTML(pid,p,i,list)}</div></li>`;
+    return `<li class="tli ${UI.open.has(pid)?'open':''}" style="--c:${c}"><div class="tlt"><span>${esc(p.time||'')}</span><i class="${p.done?'ok':''} ${p.role==='opc'?'opc':''}" style="--c:${c}"></i></div><div class="tlc">${cardHTML(pid,p,i,list)}</div></li>`;
   }).join('')+'</ol>';
   return h;
 }
@@ -1613,7 +1621,7 @@ function multiView(){
   let total=0; let h='';
   ds.forEach(iso=>{ const d=DAYS.find(x=>x.iso===iso); const list=placements(iso); const shown=list.filter(([,p])=>catMatch(S.acts[p.act])); if(!shown.length) return; total+=shown.length;
     h+=`<section class="mday"><h3><button data-act="day1" data-v="${iso}">${WD[d.wd]} ${d.n}${dayTitle(d)?' · '+esc(dayTitle(d)):''}</button><small>${shown.length}</small></h3><ol class="tl">`+shown.map(([pid,p])=>{ const i=list.findIndex(([k])=>k===pid); const c=(CAT[S.acts[p.act].cat]||CAT.outro).color;
-      return `<li class="tli"><div class="tlt"><span>${esc(p.time||'')}</span><i class="${p.done?'ok':''} ${p.role==='opc'?'opc':''}" style="--c:${c}"></i></div><div class="tlc">${cardHTML(pid,p,i,list)}</div></li>`; }).join('')+'</ol></section>'; });
+      return `<li class="tli ${UI.open.has(pid)?'open':''}" style="--c:${c}"><div class="tlt"><span>${esc(p.time||'')}</span><i class="${p.done?'ok':''} ${p.role==='opc'?'opc':''}" style="--c:${c}"></i></div><div class="tlc">${cardHTML(pid,p,i,list)}</div></li>`; }).join('')+'</ol></section>'; });
   const cl=(CATF.find(x=>x[0]===(UI.cat||'all'))||CATF[0])[1];
   return `<div class="msum">${ds.length} dia(s) · ${total} item(ns)${(UI.cat||'all')!=='all'?' · '+esc(cl):''}</div>`+(h||'<div class="empty">Nada desta categoria nos dias selecionados.</div>');
 }
@@ -2135,7 +2143,7 @@ function searchSheet(q){
 }
 function addPlace(actId,day,o){
   const a=S.acts[actId]; o=o||{};
-  const p={act:actId,day,role:o.role||'opc',slot:o.slot||(a.cat==='refeicao'?'almoco':a.cat==='atracao'?'tarde':''),time:o.time||'',tag:o.tag||'',done:false,order:0};
+  const p={act:actId,keep:true,day,role:o.role||'opc',slot:o.slot||(a.cat==='refeicao'?'almoco':a.cat==='atracao'?'tarde':''),time:o.time||'',tag:o.tag||'',done:false,order:0};
   p.order=computeOrder(day,p);
   let pid='p_'+actId+'_'+day.slice(8); while(S.plan[pid]) pid+='_'+Math.random().toString(36).slice(2,4);
   UI.open.add(pid);
@@ -2298,6 +2306,7 @@ document.addEventListener('click',e=>{
     case 'aicancel': AIRUN++; closeSheet(); toast('Análise cancelada'); break;
     case 'move': moveSheet(pid,'move'); break;
     case 'dup': moveSheet(pid,'dup'); break;
+    case 'unhide': { const upd={}; hiddenPlacements(day).forEach(([k])=>upd['plan.'+k+'.keep']=true); if(Object.keys(upd).length) commit(upd); break; }
     case 'moveto': { const p=S.plan[pid]; const np=Object.assign({},p,{day}); np.order=computeOrder(day,np,pid); closeSheet(); UI.day=day; saveUI(); commit({['plan.'+pid]:np}); toast('Movido para '+dayShort(day)); break; }
     case 'dupto': { const p=S.plan[pid]; closeSheet(); UI.day=day; saveUI(); addPlace(p.act,day,{role:p.role,slot:p.slot,time:p.time,tag:p.tag}); toast('Repetido em '+dayShort(day)); break; }
     case 'setrole': closeSheet(); commit({['plan.'+pid+'.role']:v}); break;
