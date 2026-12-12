@@ -1,0 +1,3847 @@
+{
+ "acts": {
+  "voo_ida": {
+   "id": "voo_ida",
+   "cat": "voo",
+   "name": "Voo de ida · LATAM",
+   "active": true,
+   "cover": null,
+   "cost": null,
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Ainda não comprado. R$ 1.321 ida e volta por pessoa.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "airline": "LATAM",
+    "from": "SDU",
+    "to": "POA",
+    "dep": "06:30",
+    "arr": "08:30",
+    "dur": "2h · sem escalas",
+    "flightNo": "",
+    "seats": ""
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Data",
+     "v": "sáb 5/12"
+    },
+    {
+     "k": "Saída",
+     "v": "06:30, Santos Dumont (SDU)"
+    },
+    {
+     "k": "Chegada",
+     "v": "08:30, Porto Alegre (POA)"
+    },
+    {
+     "k": "Duração",
+     "v": "2h, sem escalas"
+    },
+    {
+     "k": "Emissões",
+     "v": "21% menos que a média"
+    },
+    {
+     "k": "Tarifa",
+     "v": "R$ 1.321 ida e volta por pessoa (R$ 797 mais barato que o normal para Econômica). Viajam 3 pessoas: 2 adultos + Samuel (4 anos). Total de ~R$ 3.963 se os 3 pagarem a mesma tarifa; confirmar a do Samuel"
+    },
+    {
+     "k": "Bagagem",
+     "v": "1 de mão incluída; despachada cobrada à parte. As condições valem para a viagem toda e as tarifas podem ser mais altas no aeroporto"
+    },
+    {
+     "k": "Sono do Samuel",
+     "v": "acordar ~4h torna a soneca provável à tarde (único dia com soneca)"
+    },
+    {
+     "k": "Em Gramado",
+     "v": "janela livre a partir de ~12h"
+    }
+   ]
+  },
+  "voo_volta": {
+   "id": "voo_volta",
+   "cat": "voo",
+   "name": "Voo de volta · LATAM",
+   "active": true,
+   "cover": null,
+   "cost": null,
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Mesma compra da ida (ida e volta).",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "airline": "LATAM",
+    "from": "POA",
+    "to": "SDU",
+    "dep": "19:55",
+    "arr": "21:50",
+    "dur": "1h55 · sem escalas",
+    "flightNo": "",
+    "seats": ""
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Data",
+     "v": "sex 11/12"
+    },
+    {
+     "k": "Saída",
+     "v": "19:55, Porto Alegre (POA)"
+    },
+    {
+     "k": "Chegada",
+     "v": "21:50, Santos Dumont (SDU)"
+    },
+    {
+     "k": "Duração",
+     "v": "1h55 min, sem escalas"
+    },
+    {
+     "k": "Emissões",
+     "v": "média"
+    },
+    {
+     "k": "Tarifa",
+     "v": "mesma compra da ida (R$ 1.321 ida e volta por pessoa)"
+    },
+    {
+     "k": "Deslocamento",
+     "v": "POA fica a ~120 km de Gramado; sair de Gramado por volta das 14h"
+    },
+    {
+     "k": "Janela de sexta",
+     "v": "termina por volta das 14h"
+    }
+   ]
+  },
+  "carro": {
+   "id": "carro",
+   "cat": "carro",
+   "name": "Aluguel do carro (Movida, Aeroporto de Porto Alegre)",
+   "active": true,
+   "cover": null,
+   "cost": null,
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "💳 PAGAR NA RETIRADA: R$ 1.111,13 (valor do aluguel; ainda não pago). Devolução em 11/12: chegar até 17h (limite 17:30h).",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "company": "Movida",
+    "model": "VW Tera",
+    "price": "R$ 1.111,13 · PAGAR NA RETIRADA (ainda não pago)",
+    "pickup": "",
+    "dropoff": "",
+    "plate": "",
+    "phone": ""
+   },
+   "notes": "",
+   "repeat": true,
+   "mapq": "Movida Aeroporto Porto Alegre",
+   "details": [
+    {
+     "k": "💳 PAGAR NA RETIRADA",
+     "v": "R$ 1.111,13 (valor do aluguel). Ainda NÃO pago: o pagamento é feito no balcão, no dia 05/12"
+    },
+    {
+     "k": "Retirada",
+     "v": "sáb 5/12, após o voo (chega em POA às 08:30)"
+    },
+    {
+     "k": "Devolução",
+     "v": "sex 11/12, antes do voo das 19:55. Sair de Gramado por volta das 14h"
+    },
+    {
+     "k": "Percurso",
+     "v": "POA fica a ~120 km de Gramado"
+    },
+    {
+     "k": "Uso na viagem",
+     "v": "Canela (seg 7), Mini Mundo, Expogramado (Desfile), Serra Park (Nativitaten), Snowland"
+    },
+    {
+     "k": "Estacionamento",
+     "v": "Gramado é difícil na alta temporada; o Airbnb tem garagem coberta privativa, 1 vaga, gratuita"
+    },
+    {
+     "k": "Lembrete",
+     "v": "Samuel (4 anos) precisa de cadeirinha. Confirmar se a locadora inclui ou cobra à parte"
+    }
+   ]
+  },
+  "hotel": {
+   "id": "hotel",
+   "cat": "hotel",
+   "name": "AIRBNB - Storia Gramado",
+   "active": true,
+   "cover": null,
+   "cost": null,
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Passar a placa do carro ao anfitrião assim que possível",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "address": "Rua Senador Salgado Filho, 463, Centro, Gramado",
+    "checkin": "a partir das 14h",
+    "checkout": "até 11h",
+    "room": "Apto inteiro (1 suíte + sofá-cama)"
+   },
+   "notes": "",
+   "repeat": true,
+   "mapq": "Rua Senador Salgado Filho 463 Gramado, Centro",
+   "details": [
+    {
+     "k": "",
+     "v": "Apto inteiro no Centro, a ~400 m da Rua Coberta e a ~5 min a pé do Palácio dos Festivais"
+    },
+    {
+     "k": "",
+     "v": "1 suíte (cama queen) + sofá-cama na sala. Até 4 hóspedes"
+    },
+    {
+     "k": "",
+     "v": "Garagem coberta privativa, 1 vaga, gratuita"
+    },
+    {
+     "k": "",
+     "v": "Cozinha completa, churrasqueira, Wi-Fi, Smart TV, elevador"
+    },
+    {
+     "k": "Condomínio com reconhecimento facial",
+     "v": "pede foto de documento + placa do carro ~2 dias antes (por volta de 3/12)"
+    },
+    {
+     "k": "",
+     "v": "Cancelamento grátis até 30/11"
+    },
+    {
+     "k": "",
+     "v": "Ferro e secador 220V"
+    }
+   ]
+  },
+  "rua_coberta": {
+   "id": "rua_coberta",
+   "cat": "atracao",
+   "name": "Rua Coberta (palco de Natal)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Palco 18h30 (sáb e dom também 11h30)",
+    "openDays": "Terça a domingo (palco)",
+    "price": "Gratuito",
+    "address": "~5 min a pé do Airbnb"
+   },
+   "notes": "",
+   "mapq": "Rua Coberta Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Horário confirmado no site oficial. Blogs que citam 11h e 17h estão desatualizados"
+    },
+    {
+     "k": "",
+     "v": "A rua em si pode ser visitada a qualquer hora; o horário vale para o palco"
+    },
+    {
+     "k": "Sábado 5",
+     "v": "ida depois do Brilho; o palco das 18h30 já terá começado, então vale mais pela rua e pelo jantar. Quarta 9 às 18h30 também cabe"
+    }
+   ],
+   "dur": "30 a 60 min",
+   "durEst": true
+  },
+  "parada_natal": {
+   "id": "parada_natal",
+   "cat": "atracao",
+   "name": "Parada de Natal",
+   "active": true,
+   "cover": "a",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Domingo 6, 16h, fixa no roteiro.",
+   "openWd": [
+    5,
+    6,
+    0
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "16h (confirmado pelo usuário em 15/11/2026)",
+    "price": "Gratuito",
+    "openDays": "Sexta a domingo"
+   },
+   "notes": "",
+   "mapq": "Avenida Borges de Medeiros Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Cortejo com personagens natalinos pela Av. Borges de Medeiros, às sextas, sábados e domingos"
+    },
+    {
+     "k": "Agendamento",
+     "v": "não precisa"
+    }
+   ],
+   "dur": "30 a 45 min",
+   "durEst": true
+  },
+  "vila_natal": {
+   "id": "vila_natal",
+   "cat": "atracao",
+   "name": "Vila de Natal + Casa do Papai Noel (Gramado)",
+   "active": true,
+   "cover": "p",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Sábado 5, logo depois do check-in (14h) e antes do Brilho (acesso 17h).",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h às 21h",
+    "openDays": "Diário até 10/1",
+    "price": "Gratuito",
+    "address": "Praça das Etnias (~10 a 12 min a pé do Airbnb, estimativa)"
+   },
+   "notes": "",
+   "mapq": "Praça das Etnias Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Em 2025 o Papai Noel recebia na casa das 14h às 18h (conferir 2026)"
+    },
+    {
+     "k": "",
+     "v": "Horário do Papai Noel na casa varia e se vê na hora; não é crítico, porque ele aparece no Desfile"
+    },
+    {
+     "k": "Agendamento",
+     "v": "não precisa"
+    }
+   ],
+   "dur": "45 min a 1h30",
+   "durEst": true
+  },
+  "mini_mundo": {
+   "id": "mini_mundo",
+   "cat": "atracao",
+   "name": "Mini Mundo",
+   "active": true,
+   "cover": "p",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Online recomendado, não obrigatório.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h às 17h",
+    "openDays": "Diário",
+    "price": "Adulto ~R$ 98; 3 a 15 anos ~R$ 58 (2025)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Estimativa",
+     "v": "~R$ 255 para 2 adultos + Samuel (preço de 2025)"
+    },
+    {
+     "k": "Dado de preço",
+     "v": "só fonte de 2025"
+    }
+   ],
+   "dur": "1h a 1h30",
+   "durEst": true
+  },
+  "desfile": {
+   "id": "desfile",
+   "cat": "atracao",
+   "name": "Grande Desfile de Natal",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "2026-12-06",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Ingresso por data. Esgota. Plano B: quarta 9, às 20h.",
+   "openWd": [
+    3,
+    5,
+    0
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "20h, ~60 min · portões 18h30",
+    "openDays": "Quarta, sexta e domingo",
+    "price": "Inteira ~R$ 420 + 12% de taxa (~R$ 462). Meia a partir de 5 anos",
+    "address": "Expogramado (pavilhão coberto)"
+   },
+   "notes": "",
+   "mapq": "Expogramado Gramado RS",
+   "details": [
+    {
+     "k": "Samuel",
+     "v": "até 4 anos completos não paga se ficar no colo, sem assento. Com assento próprio precisa de ingresso. A meia só começa aos 5 anos: confirmar o valor para 4 anos"
+    },
+    {
+     "k": "Estimativa",
+     "v": "~R$ 940 (2 inteiras, arquibancada, com taxa). Decisão: Samuel no colo, sem assento (o que também melhora a visão dele)"
+    },
+    {
+     "k": "Exige",
+     "v": "documento do Samuel (certidão ou RG) na entrada"
+    },
+    {
+     "k": "Sono",
+     "v": "meta de estar no Airbnb por volta das 22h"
+    },
+    {
+     "k": "Plano B",
+     "v": "o Desfile também acontece às quartas, às 20h"
+    }
+   ],
+   "dur": "~1h"
+  },
+  "mundo_vapor": {
+   "id": "mundo_vapor",
+   "cat": "atracao",
+   "name": "Mundo a Vapor",
+   "active": true,
+   "cover": "p",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "open",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Ingresso do site vale 1 ano, sem data (exceto promocional com data). Chegar na abertura (9h): o primeiro tour é o mais tranquilo.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Diário, 9h às 19h (última entrada recomendada 17h)",
+    "openDays": "Todos os dias em dezembro, inclusive às quartas",
+    "price": "Adulto R$ 149,90; meia R$ 89 a 99; crianças até 4 anos não pagam, com documento",
+    "address": "Av. Dom Luiz Guanella, 1247, Canela (RS-235)"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Reabriu em abril de 2026 após obras de R$ 60 milhões",
+     "v": "10 salas imersivas, visita guiada de ~45 min em grupos que saem a cada 15 a 20 min, passeio de trem de 10 a 15 min e a Roda Canela (1 volta incluída)"
+    },
+    {
+     "k": "",
+     "v": "Visita completa de 1h30 a 2h"
+    },
+    {
+     "k": "",
+     "v": "Ingressos comprados no site valem 1 ano e podem ser usados em qualquer dia aberto, sem avisar; promocionais com data marcada não"
+    },
+    {
+     "k": "Cobertura",
+     "v": "salas fechadas e climatizadas (bom para chuva); trem e roda-gigante ao ar livre"
+    },
+    {
+     "k": "Samuel",
+     "v": "crianças até 4 anos não pagam, com comprovação de idade. Confirmado pelo usuário em 15/11/2026: vale para o Samuel (4 anos). Levar o documento"
+    },
+    {
+     "k": "Estimativa",
+     "v": "~R$ 300 (2 adultos, Samuel isento)"
+    },
+    {
+     "k": "O Espaço Gourmet serve pizza",
+     "v": "evite no dia do Nativitaten se quiserem manter a regra de sem pizza"
+    },
+    {
+     "k": "Estacionamento no local",
+     "v": "cortesia durante a visita, vagas limitadas"
+    }
+   ],
+   "dur": "1h30 a 2h"
+  },
+  "castelinho": {
+   "id": "castelinho",
+   "cat": "atracao",
+   "name": "Castelinho Caracol (café e museu)",
+   "active": false,
+   "cover": "p",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h30 às 13h e 14h20 às 17h30",
+    "openDays": "Diário",
+    "price": "R$ 20; até 10 anos não pagam (2025)"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Fora do roteiro",
+     "v": "substituído pelo Jardim Secreto do Capitão (decisão de 15/11/2026)"
+    },
+    {
+     "k": "",
+     "v": "Fecha para almoço das 13h às 14h20"
+    },
+    {
+     "k": "",
+     "v": "O café e o strudel fazem parte da atração e podem ser o almoço leve"
+    },
+    {
+     "k": "Samuel não paga (até 10 anos). Estimativa",
+     "v": "~R$ 40 para 2 adultos (2025)"
+    }
+   ]
+  },
+  "jardim_secreto": {
+   "id": "jardim_secreto",
+   "cat": "atracao",
+   "name": "Jardim Secreto do Capitão",
+   "active": true,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Terça 8, à tarde. Comprar só o Jardim Secreto (não o combo), online: R$ 89,90 contra R$ 199,00 na bilheteria. Ao ar livre: se chover, cai do dia.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h às 17h",
+    "openDays": "Diário",
+    "price": "Adulto R$ 89,90 online (R$ 199,00 na bilheteria); sênior R$ 85; 6 a 12 anos R$ 35; até 5 anos grátis",
+    "address": "Estrada Parque dos Pinheiros, Mato Queimado, Gramado (acesso pela lateral do Mundo Gelado do Capitão)"
+   },
+   "notes": "",
+   "mapq": "Jardim Secreto do Capitão Estrada Parque dos Pinheiros Gramado",
+   "details": [
+    {
+     "k": "",
+     "v": "Exposição ao ar livre com cerca de 40 aeronaves e viaturas militares em tamanho real"
+    },
+    {
+     "k": "Decisão do usuário em 15/11/2026",
+     "v": "comprar só o Jardim Secreto; o combo fica apenas como opção"
+    },
+    {
+     "k": "Samuel (4 anos)",
+     "v": "não paga (até 5 anos grátis). Estimativa: 2 adultos × R$ 89,90 = R$ 179,80"
+    },
+    {
+     "k": "",
+     "v": "Não inclui a exposição de miniaturas (Hotminis), que fica no Mundo Gelado do Capitão, com entrada separada"
+    },
+    {
+     "k": "Combo Mundo do Capitão (só como opção)",
+     "v": "a partir de R$ 149,90 por adulto, com 7 atrações (Jardim Secreto, Hotminis, Caverna de Gelo, Gigantes da Era do Gelo, Casa do Capitão Jack, Espaço Militar e IceBar com drinks inclusos)"
+    },
+    {
+     "k": "",
+     "v": "Sem cobertura (ao ar livre). Dados informados pelo usuário em 15/11/2026"
+    }
+   ],
+   "dur": "1h a 1h30",
+   "durEst": true
+  },
+  "catedral": {
+   "id": "catedral",
+   "cat": "atracao",
+   "name": "Centro de Canela e Catedral de Pedra",
+   "active": false,
+   "cover": "a",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "8h às 18h",
+    "openDays": "Diário",
+    "price": "Gratuito"
+   },
+   "notes": "",
+   "mapq": "Catedral de Pedra Canela RS",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Fora do roteiro",
+     "v": "como o almoço deve ser em Canela, vocês passam pelo centro de qualquer jeito (decisão de 15/11/2026)"
+    },
+    {
+     "k": "Agendamento",
+     "v": "não precisa"
+    }
+   ]
+  },
+  "show_catedral": {
+   "id": "show_catedral",
+   "cat": "atracao",
+   "name": "Show de luzes da Catedral",
+   "active": false,
+   "cover": "a",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "20h, diário (~6 min)",
+    "openDays": "Diário",
+    "price": "Gratuito"
+   },
+   "notes": "",
+   "mapq": "Catedral de Pedra Canela RS",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "",
+     "v": "Só vale se o Samuel aguentar a noite"
+    },
+    {
+     "k": "Dado",
+     "v": "uma fonte"
+    }
+   ]
+  },
+  "noel_canela": {
+   "id": "noel_canela",
+   "cat": "atracao",
+   "name": "Casa do Papai Noel (Canela)",
+   "active": false,
+   "cover": "p",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Horário de 2026 não encontrado (2025: 14h às 18h30)",
+    "openDays": "Diário de 15/11 a 3/1",
+    "price": "Gratuito",
+    "address": "Praça João Corrêa, Canela"
+   },
+   "notes": "",
+   "mapq": "Praça João Corrêa Canela RS",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Desativada",
+     "v": "relatos de que está decadente (decisão de 10/11/2026). Não tem relação com a Casa do Papai Noel da Vila de Natal de Gramado"
+    },
+    {
+     "k": "Datas",
+     "v": "confirmadas. Horário: a confirmar"
+    }
+   ]
+  },
+  "vale_dino": {
+   "id": "vale_dino",
+   "cat": "atracao",
+   "name": "Vale dos Dinossauros",
+   "active": false,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Online recomendado, não obrigatório.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h às 17h30",
+    "openDays": "Diário",
+    "price": "R$ 99 adulto (2025)"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Desativada",
+     "v": "a família já visitou atração parecida em Miguel Pereira (RJ)"
+    },
+    {
+     "k": "Dado de preço",
+     "v": "só fonte de 2025"
+    }
+   ]
+  },
+  "fabrica_florybal": {
+   "id": "fabrica_florybal",
+   "cat": "atracao",
+   "name": "Fábrica Mágica da Florybal",
+   "active": false,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "A partir das 8h; fecha entre 18h e 19h conforme a fonte",
+    "openDays": "Diário",
+    "price": "Gratuito",
+    "address": "Rua Tristão de Oliveira, 1200 (bairro Floresta), Gramado"
+   },
+   "notes": "",
+   "mapq": "Fábrica Mágica Florybal Rua Tristão de Oliveira 1200 Gramado",
+   "details": [
+    {
+     "k": "Fora do roteiro",
+     "v": "substituída pelo Reino do Chocolate (decisão de 15/11/2026)"
+    },
+    {
+     "k": "Decisão definitiva",
+     "v": "fica no lugar da Prawer (que está em Desativadas)"
+    },
+    {
+     "k": "",
+     "v": "Visita gratuita, sem agendamento, por um corredor de vidro, com cascata de chocolate e degustação rápida"
+    },
+    {
+     "k": "Atenção",
+     "v": "não confundir com o Parque Terra Mágica Florybal, em Canela, que é pago"
+    }
+   ]
+  },
+  "zoo": {
+   "id": "zoo",
+   "cat": "atracao",
+   "name": "Gramado Zoo",
+   "active": true,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "2026-12-08",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Ingresso por data, online (mínimo 1h antes). Ingresso único de R$ 115.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "10h às 16h (última entrada)",
+    "openDays": "Diário em dezembro, exceto 25/12",
+    "price": "Ingresso único R$ 115; menores de 3 anos não pagam (Samuel paga)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Em chuva forte pode não abrir"
+    },
+    {
+     "k": "",
+     "v": "Política de ingresso único de R$ 115; só menores de 3 anos são isentos, então o Samuel paga"
+    },
+    {
+     "k": "Estimativa",
+     "v": "R$ 345 (3 ingressos de R$ 115)"
+    },
+    {
+     "k": "Fonte",
+     "v": "oficial e informação do usuário em 10/11/2026"
+    }
+   ],
+   "dur": "~2h"
+  },
+  "olivas": {
+   "id": "olivas",
+   "cat": "atracao",
+   "name": "Olivas de Gramado (fazendinha)",
+   "active": true,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Comprar o ingresso com entrada até 13h (R$ 89) e almoçar na Trattoria assim que chegarem. Sair até 17h para trocar de roupa no Airbnb, comer e ir ao Nativitaten. Visitantes limitados por dia: compre antes.",
+   "openWd": [
+    4,
+    5,
+    6,
+    0,
+    1,
+    2
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Quinta: 10h30 às 18h (Olivas Sunset a partir das 16h)",
+    "openDays": "Quinta a terça (fecha na quarta)",
+    "price": "Adulto R$ 89 com entrada até 13h (~R$ 79,90 com cupons) ou R$ 129 depois das 13h. Crianças de 0 a 11 anos não pagam",
+    "address": "Rua Vereador José Alexandre Benetti, 1808, Linha Nova, Gramado (~14 km do centro)"
+   },
+   "notes": "",
+   "mapq": "Olivas de Gramado Rua Vereador José Alexandre Benetti 1808 Gramado",
+   "details": [
+    {
+     "k": "",
+     "v": "Visita de 3h30 a 4h"
+    },
+    {
+     "k": "Incluso",
+     "v": "Fazendinha, Casinha do Hobbit, playground, trilhas, mirantes e Olivas Sunset (a partir das 16h)"
+    },
+    {
+     "k": "Pago à parte",
+     "v": "Trattoria (serve até as 17h), cestas de piquenique, degustação, trenzinho, passeio a cavalo e bikes voadoras"
+    },
+    {
+     "k": "Samuel",
+     "v": "não paga (0 a 11 anos). Estimativa: 2 × R$ 89 = R$ 178 (R$ 258 se a entrada for depois das 13h)"
+    },
+    {
+     "k": "",
+     "v": "Estacionamento gratuito. Não pode entrar com comida de fora"
+    },
+    {
+     "k": "",
+     "v": "Fica em Linha Nova, a ~14 km do centro, de carro"
+    },
+    {
+     "k": "",
+     "v": "Dados informados pelo usuário em 15/11/2026"
+    }
+   ],
+   "dur": "3h30 a 4h"
+  },
+  "super_carros": {
+   "id": "super_carros",
+   "cat": "atracao",
+   "name": "Super Carros",
+   "active": false,
+   "cover": "p",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Online recomendado, não obrigatório.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h às 18h",
+    "openDays": "Diário",
+    "price": "R$ 99 por pessoa ou R$ 129 combo para 2; criança 4 a 12 anos ingresso infantil (2025: R$ 49,50)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Fora do roteiro",
+     "v": "pouco valor para uma criança de 4 anos e caro. Pode ser reativado (decisão de 15/11/2026)"
+    },
+    {
+     "k": "Carona em supercarro é paga à parte (ex.",
+     "v": "Ferrari R$ 590)"
+    }
+   ]
+  },
+  "caminho_luzes": {
+   "id": "caminho_luzes",
+   "cat": "atracao",
+   "name": "Caminho de Luzes",
+   "active": true,
+   "cover": "a",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    2
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "18h30 (site oficial)",
+    "openDays": "Só às terças",
+    "price": "Gratuito"
+   },
+   "notes": "",
+   "mapq": "Praça das Etnias Gramado RS",
+   "details": [
+    {
+     "k": "Opcional",
+     "v": "decisão de 15/11/2026. É uma caminhada e pode não servir a uma criança de 4 anos; decidir no dia entre os opcionais"
+    },
+    {
+     "k": "Como é",
+     "v": "procissão com velas. Na Praça das Etnias cada um recebe uma vela e há uma bênção do pároco; depois o grupo segue pela Av. Borges de Medeiros até a Rua Coberta, com coral"
+    },
+    {
+     "k": "Caráter religioso",
+     "v": "resgata a origem do Natal Luz, em 1986"
+    },
+    {
+     "k": "Duração",
+     "v": "não divulgada. Estimativa minha de 45 a 60 min, com a bênção e a caminhada"
+    },
+    {
+     "k": "Só acontece às terças",
+     "v": "não dá para mudar de dia"
+    },
+    {
+     "k": "",
+     "v": "Termina na Rua Coberta; o fondue vem depois, por volta das 20h30"
+    }
+   ],
+   "dur": "45 a 60 min",
+   "durEst": true
+  },
+  "bondinhos": {
+   "id": "bondinhos",
+   "cat": "atracao",
+   "name": "Bondinhos Aéreos (Parques da Serra)",
+   "active": true,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "2026-12-07",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Segunda 7, logo cedo (chegar ~9h30). O ingresso online é vendido com data escolhida no calendário; o horário dentro do dia é livre (9h às 17h).",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "9h às 17h (última entrada ~16h)",
+    "openDays": "Diário; pode parar com chuva ou vento",
+    "price": "Inteira R$ 130; Samuel (4 anos) paga R$ 65; 0 a 3 grátis"
+   },
+   "notes": "",
+   "mapq": "Bondinhos Aéreos Parques da Serra Canela RS",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "",
+     "v": "Eagle e Aerozuum exigem 1,10 m, então o Samuel provavelmente não entra"
+    },
+    {
+     "k": "",
+     "v": "Ingresso online com data marcada (escolhida no calendário na compra); horário livre dentro do dia. Não há voucher de data aberta na loja do parque"
+    },
+    {
+     "k": "Estimativa",
+     "v": "R$ 325 (2 inteiras R$ 130 + Samuel R$ 65, confirmado pelo usuário em 15/11/2026)"
+    }
+   ],
+   "dur": "1h a 1h30",
+   "durEst": true
+  },
+  "acquamotion": {
+   "id": "acquamotion",
+   "cat": "atracao",
+   "name": "Acquamotion",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "2026-12-09",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Ingresso por data. Dá para comprar na véspera com a previsão do tempo.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "10h às 18h (última entrada 16h)",
+    "openDays": "Diário em nov e dez",
+    "price": "Adulto ~R$ 149,90 a 189,90; 4 a 11 anos ~R$ 104,50 a 129,50. Armário R$ 25, estacionamento R$ 25"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Samuel paga infantil (4 a 11 anos) e precisa de comprovação de idade"
+    },
+    {
+     "k": "Plano de chuva",
+     "v": "3 a 4 horas"
+    }
+   ],
+   "dur": "3 a 4h"
+  },
+  "snowland": {
+   "id": "snowland",
+   "cat": "atracao",
+   "name": "Snowland",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "2026-12-09",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Quarta 9: chegar por volta das 12h e ficar até as 17h, depois do almoço. Funciona todos os dias em dezembro. Data marcada, esgota rápido. Reagendar só até 48h antes.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "10h às 17h (atrações até 16h30)",
+    "openDays": "Diário em nov e dez",
+    "price": "Adulto a partir de R$ 199,90; 4 a 17 anos a partir de R$ 129,50 (alta temporada ~R$ 185)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Samuel paga ingresso infantil (4 a 17 anos); só até 3 anos e 11 meses é grátis. Precisa de comprovação de idade"
+    },
+    {
+     "k": "Estimativa",
+     "v": "~R$ 530 a 600 (2 adultos + 1 infantil, a partir de)"
+    },
+    {
+     "k": "",
+     "v": "Preço depende de a data cair em média ou alta temporada"
+    },
+    {
+     "k": "Distância",
+     "v": "~7 km do centro (RS-235, saída para Nova Petrópolis), 10 a 15 min de carro do Airbnb"
+    },
+    {
+     "k": "Coberto",
+     "v": "bom também como plano de chuva"
+    },
+    {
+     "k": "",
+     "v": "Funciona todos os dias em dezembro (confirmado pelo usuário em 10/11/2026). Em baixa temporada algumas fontes dizem que fecha às quartas"
+    }
+   ],
+   "dur": "~5h (12h às 17h)"
+  },
+  "nativitaten": {
+   "id": "nativitaten",
+   "cat": "atracao",
+   "name": "Nativitaten (Show do Lago)",
+   "active": true,
+   "cover": "p",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "2026-12-10",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Comprar setor Ouro para qui 10, 20h (sessão confirmada). Sem lugar marcado: chegar na abertura dos portões (18h30) para pegar lugar central.",
+   "openWd": [
+    4,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "20h (portões 18h30), ~60 min",
+    "openDays": "Quintas e sábados (25 datas na temporada)",
+    "price": "Inteira: Prata R$ 360 · Ouro R$ 420 · VIP R$ 520 (+ ~12% de taxa)",
+    "sector": "Ouro: central, lugares não numerados",
+    "address": "Centro de Eventos Serra Park, Gramado"
+   },
+   "notes": "",
+   "mapq": "Serra Park Gramado RS",
+   "details": [
+    {
+     "k": "Samuel (4 anos)",
+     "v": "não paga. Regra oficial: até 4 anos não paga, sem direito a assento (no colo), com documento. A idade conta na data do show"
+    },
+    {
+     "k": "Estimativa",
+     "v": "2 × R$ 420 = R$ 840 + taxa ≈ R$ 940. Decisão: Samuel no colo, sem assento"
+    },
+    {
+     "k": "Setores",
+     "v": "Prata e Ouro sem lugar marcado (Ouro mais central em relação aos fogos e às projeções); VIP numerado, sobre as águas"
+    },
+    {
+     "k": "Cobertura",
+     "v": "fontes divergem. Uma revenda diz que só o VIP é descoberto; outra, que os setores são cobertos. O palco é o lago, ao ar livre, e o show pode ser cancelado em chuva intensa"
+    },
+    {
+     "k": "Frio e chuva",
+     "v": "show ao ar livre à noite. Leve gorro, casaco e capa de chuva"
+    },
+    {
+     "k": "Exige",
+     "v": "documento do Samuel na entrada"
+    },
+    {
+     "k": "",
+     "v": "Estacionamento do Serra Park é pago, à parte"
+    }
+   ],
+   "dur": "~1h"
+  },
+  "brilho_natal": {
+   "id": "brilho_natal",
+   "cat": "atracao",
+   "name": "O Brilho do Natal (LightWire)",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-05",
+   "schedTime": "18:00",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Plateia Central, fila L, assentos 13 e 14 (comprado). Não entra depois do início.",
+   "openWd": [
+    4,
+    5,
+    6,
+    0
+   ],
+   "warnWd": [
+    4
+   ],
+   "openDates": null,
+   "f": {
+    "hours": "Sessão escolhida: sáb 5 às 18h (acesso abre 17h) · 50 min",
+    "openDays": "Datas selecionadas, 15h e/ou 18h",
+    "price": "R$ 336 por ingresso (Central R$ 300 + taxa R$ 36) · total R$ 672",
+    "sector": "Plateia Central, fila L, assentos 13 e 14",
+    "address": "Palácio dos Festivais, Av. Borges de Medeiros, 2697 (~5 min a pé do Airbnb)"
+   },
+   "notes": "",
+   "mapq": "Palácio dos Festivais Gramado RS",
+   "details": [
+    {
+     "k": "Compra",
+     "v": "2 × R$ 336 (Central R$ 300 + taxa R$ 36) = R$ 672. Escolha: Plateia Central pela melhor visão. Samuel no colo, sem assento (não paga)"
+    },
+    {
+     "k": "Samuel",
+     "v": "até 4 anos não paga se não ocupar assento (no colo), com documento de identidade"
+    },
+    {
+     "k": "Espetáculo",
+     "v": "companhia LightWire (Rock in Rio, Golden Buzzer do America's Got Talent). Figurinos com LED e fibra óptica; história da busca pela Estrela Guia"
+    },
+    {
+     "k": "Local",
+     "v": "teatro fechado, 800 lugares, assento numerado escolhido na compra. Classificação livre"
+    },
+    {
+     "k": "Regras",
+     "v": "acesso 1h antes; proibido gravar; sem entrada após o início"
+    },
+    {
+     "k": "Atenção",
+     "v": "parte do show é no escuro e o ingresso alerta para luz estroboscópica"
+    },
+    {
+     "k": "Sono",
+     "v": "depois da soneca de sábado; termina por volta de 18h50"
+    }
+   ],
+   "dur": "50 min"
+  },
+  "quilombo": {
+   "id": "quilombo",
+   "cat": "atracao",
+   "name": "Vale do Quilombo (belvedere)",
+   "active": true,
+   "cover": "a",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Sem horário · 1 a 2 horas",
+    "openDays": "Sem restrição",
+    "price": "Gratuito"
+   },
+   "notes": "",
+   "mapq": "Vale do Quilombo Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Estacionamento ruim (dado de 2025)"
+    }
+   ],
+   "dur": "1 a 2h"
+  },
+  "vila_monica": {
+   "id": "vila_monica",
+   "cat": "atracao",
+   "name": "Vila da Mônica",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "date",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Plano de chuva. Ingresso por data; reagendamento até 48h antes.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": [
+    2
+   ],
+   "openDates": null,
+   "f": {
+    "hours": "9h45 às 17h",
+    "openDays": "Todos os dias em nov e dez (alta). A página oficial cita fecho às terças, com asterisco",
+    "price": "Adulto ~R$ 150 a 215 online (bilheteria R$ 298); 3 a 14 anos ~R$ 129 a 170"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Duração",
+     "v": "3 a 5 horas"
+    },
+    {
+     "k": "",
+     "v": "Samuel paga (3 a 14 anos)"
+    }
+   ],
+   "dur": "3 a 5h"
+  },
+  "reino_choc": {
+   "id": "reino_choc",
+   "cat": "atracao",
+   "name": "Reino do Chocolate (Caracol Chocolates)",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Terça 8, de manhã, antes do Zoo (10h30). Não precisa reservar.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Diário, 9h às 19h (última entrada ~18h)",
+    "openDays": "Diário",
+    "price": "Adulto (12 a 59 anos) R$ 39,90; 5 a 11 anos e 60+ R$ 19,90; até 4a11m grátis, com documento",
+    "address": "Av. das Hortênsias, 4965, bairro Carniel"
+   },
+   "notes": "",
+   "mapq": "Reino do Chocolate Caracol Chocolates Avenida das Hortênsias 4965 Gramado",
+   "details": [
+    {
+     "k": "",
+     "v": "Circuito fechado e climatizado (bom para chuva)"
+    },
+    {
+     "k": "",
+     "v": "Visita de 45 min a 1h; até 1h30 com cafeteria ou oficina"
+    },
+    {
+     "k": "Oficina \"Faça seu Chocolate\"",
+     "v": "paga no local"
+    },
+    {
+     "k": "",
+     "v": "Estacionamento gratuito; ponto do Bustour; acessível"
+    },
+    {
+     "k": "Samuel",
+     "v": "não paga (até 4a11m), levar documento. Estimativa: 2 × R$ 39,90 = R$ 79,80"
+    },
+    {
+     "k": "Agendamento",
+     "v": "não precisa"
+    },
+    {
+     "k": "",
+     "v": "Dados informados pelo usuário em 15/11/2026"
+    }
+   ],
+   "dur": "45 min a 1h (até 1h30)"
+  },
+  "space_adventure": {
+   "id": "space_adventure",
+   "cat": "atracao",
+   "name": "Space Adventure Canela (museu e planetário)",
+   "active": true,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Segunda 7, à tarde, depois do almoço em Canela. Estacionamento R$ 30 por até 2h30; não entra comida nem bebida de fora.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Diário, 10h às 18h (última entrada 17h)",
+    "openDays": "Diário",
+    "price": "Museu + Planetário 4K: R$ 129,90 por pessoa; até 2 anos grátis; Samuel paga o combo infantil: ~R$ 65 (metade de R$ 129,90)",
+    "address": "Av. Ernani Kroeff Fleck, 960, Vila Suíça, Canela"
+   },
+   "notes": "",
+   "city": "Canela",
+   "mapq": "Space Adventure Canela Avenida Ernani Kroeff Fleck 960",
+   "details": [
+    {
+     "k": "",
+     "v": "Visita sugerida de 2h30 a 3h"
+    },
+    {
+     "k": "Planetário 4K sem idade mínima, mas escuro e com som alto",
+     "v": "observar a reação do Samuel"
+    },
+    {
+     "k": "Extras pagos à parte",
+     "v": "realidade virtual, giroscópio e Projeto NAVE (a partir de 4 anos)"
+    },
+    {
+     "k": "Estimativa",
+     "v": "2 × R$ 129,90 + infantil do Samuel (R$ 65) ≈ R$ 325"
+    },
+    {
+     "k": "Coberto",
+     "v": "serve também como plano de chuva"
+    },
+    {
+     "k": "",
+     "v": "Dados informados pelo usuário em 15/11/2026"
+    }
+   ],
+   "dur": "2h30 a 3h"
+  },
+  "concert": {
+   "id": "concert",
+   "cat": "atracao",
+   "name": "Natal Luz in Concert",
+   "active": false,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {},
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Fora do roteiro (decisão da v4)"
+    }
+   ]
+  },
+  "pedalinho": {
+   "id": "pedalinho",
+   "cat": "atracao",
+   "name": "Pedalinho no Lago Negro",
+   "active": false,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {},
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Fora do roteiro (decisão da v4). Substituído pela Vila de Natal"
+    }
+   ]
+  },
+  "criamigos": {
+   "id": "criamigos",
+   "cat": "atracao",
+   "name": "Mundo Criamigos",
+   "active": false,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {},
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Fora do roteiro (decisão da v4)"
+    }
+   ]
+  },
+  "parque_caracol": {
+   "id": "parque_caracol",
+   "cat": "atracao",
+   "name": "Parque do Caracol (Cascata do Caracol)",
+   "active": false,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "todo",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Estava fora da v4. Atenção: os Bondinhos de quarta já mostram a mesma cascata.",
+   "openWd": [
+    4,
+    5,
+    6,
+    0,
+    1
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Seg a sex 9h às 17h; fim de semana até 18h",
+    "openDays": "Quinta a segunda (fecha terça e quarta)",
+    "price": "Adulto R$ 189,90; 6 a 12 anos R$ 122 (2026); até 5 anos isento",
+    "address": "RS-466, km 0, Canela (7 km do centro)"
+   },
+   "notes": "",
+   "city": "Canela",
+   "mapq": "Parque do Caracol Canela RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Novo mirante da cascata (131 m de queda), Recanto das Borboletas e parquinho para crianças"
+    },
+    {
+     "k": "",
+     "v": "Passeio mais contemplativo que interativo"
+    },
+    {
+     "k": "Escadaria de 927 degraus até o pé da cascata",
+     "v": "não é para criança pequena"
+    },
+    {
+     "k": "Redundância",
+     "v": "a vista da cascata é o ponto alto dos Bondinhos de quarta"
+    }
+   ]
+  },
+  "alpen_park": {
+   "id": "alpen_park",
+   "cat": "atracao",
+   "name": "Alpen Park",
+   "active": false,
+   "cover": "a",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Opção da tarde de segunda. Passaporte infantil é para crianças de 0,80 a 1,30 m.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Diariamente, 9h às 17h",
+    "openDays": "Todos os dias",
+    "price": "Entrada gratuita; atrações pagas avulsas ou em passaporte. Valores 2026 não encontrados",
+    "address": "Canela"
+   },
+   "notes": "",
+   "city": "Canela",
+   "mapq": "Alpen Park Canela RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Parque de aventura ao ar livre em 6 hectares de mata"
+    },
+    {
+     "k": "Passaporte infantil (0,80 a 1,30 m)",
+     "v": "Trenó Alpino, Alpen Car, Cinema 4D e Alpen Kids, à vontade"
+    },
+    {
+     "k": "",
+     "v": "Atrações radicais (montanha-russa, Turbo Drop, tirolesa) são para crianças maiores; guias o indicam mais para adolescentes"
+    },
+    {
+     "k": "",
+     "v": "Em 2025 houve Parada de Natal com personagens do Hector, só aos sábados"
+    },
+    {
+     "k": "Ao ar livre",
+     "v": "ruim com chuva"
+    }
+   ]
+  },
+  "acendimento": {
+   "id": "acendimento",
+   "cat": "atracao",
+   "name": "O Despertar das Luzes (show de acendimento)",
+   "active": true,
+   "cover": "a",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Todos os dias, 20h",
+    "openDays": "Diário",
+    "price": "Gratuito",
+    "address": "Em frente ao Palácio dos Festivais (~5 min a pé do Airbnb)"
+   },
+   "notes": "",
+   "mapq": "Palácio dos Festivais Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Show de acendimento das luzes da cidade, novo em 2026, gratuito e diário"
+    },
+    {
+     "k": "",
+     "v": "Fica ao lado da Rua Coberta e do Palácio dos Festivais, onde vocês estarão no sábado depois do Brilho"
+    },
+    {
+     "k": "Duração curta",
+     "v": "~15 a 20 min de apresentação (informação do usuário)"
+    }
+   ],
+   "dur": "15 a 20 min"
+  },
+  "prawer": {
+   "id": "prawer",
+   "cat": "atracao",
+   "name": "Fábrica da Prawer (tour)",
+   "active": false,
+   "cover": "c",
+   "cost": "paid",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Visitas 9h30, 10h10, 10h50, 14h10, 14h50, 15h30 e 16h10",
+    "openDays": "Todos os dias (fim de semana sem produção na linha)",
+    "price": "R$ 39 a 49; 0 a 4 anos não pagam",
+    "address": "Av. das Hortênsias, 4100, Gramado"
+   },
+   "notes": "",
+   "mapq": "Prawer Chocolates Avenida das Hortênsias 4100 Gramado",
+   "details": [
+    {
+     "k": "",
+     "v": "Substituída pela Fábrica Mágica da Florybal (decisão definitiva de 09/11/2026)"
+    },
+    {
+     "k": "",
+     "v": "Tour de 30 a 40 min pelos bastidores, com degustação"
+    },
+    {
+     "k": "",
+     "v": "Reserva pelo site da Prawer. Dados de fonte sem data, conferir"
+    }
+   ]
+  },
+  "serenissima": {
+   "id": "serenissima",
+   "cat": "refeicao",
+   "name": "Sereníssima Panetteria",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Cafeteria e padaria: massas e saladas no almoço, buffet de sopas à noite",
+    "rating": "4,8 (384 avaliações)",
+    "address": "Centro de Gramado"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa (não confirmado)"
+    }
+   ]
+  },
+  "casa_pietro": {
+   "id": "casa_pietro",
+   "cat": "refeicao",
+   "name": "Casa Di Pietro",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Buffet de sopas e opções variadas",
+    "rating": "4,7 (+5 mil avaliações)",
+    "address": "Perto da Rua Coberta"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa (não confirmado)"
+    }
+   ]
+  },
+  "mamma_mia": {
+   "id": "mamma_mia",
+   "cat": "refeicao",
+   "name": "Mamma Mia",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Rodízio de galeto, refeição farta e informal"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa (não confirmado)"
+    }
+   ]
+  },
+  "cantina": {
+   "id": "cantina",
+   "cat": "refeicao",
+   "name": "Cantina Pastasciutta Rua Coberta",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-05",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Vive cheia. Reservar para depois do palco das 18h30.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Massas artesanais, ambiente acolhedor",
+    "rating": "4,7 (+5 mil avaliações)",
+    "address": "A poucos passos da Rua Coberta"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "obrigatória na prática (vive cheia)"
+    }
+   ]
+  },
+  "neni": {
+   "id": "neni",
+   "cat": "refeicao",
+   "name": "NENI Café Bar Restaurante",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-05",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Regra de reserva: confirmar.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Na própria Rua Coberta; aquecedores, pelegos e pratos bem apresentados"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "regra a confirmar"
+    }
+   ]
+  },
+  "divino": {
+   "id": "divino",
+   "cat": "refeicao",
+   "name": "Divino Italy",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-05",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Reserva recomendável.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Casa requintada",
+    "rating": "5,0 (~170 avaliações)",
+    "priceRange": "Mais cara"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Boa se quiserem algo mais requintado"
+    }
+   ]
+  },
+  "bosko": {
+   "id": "bosko",
+   "cat": "refeicao",
+   "name": "Bosko Pizzeria",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Pizzaria",
+    "rating": "4,9 (+1.200 avaliações)",
+    "address": "Perto da Rua Coberta"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa (não confirmado)"
+    }
+   ]
+  },
+  "bela_vista": {
+   "id": "bela_vista",
+   "cat": "refeicao",
+   "name": "Bela Vista Café Colonial",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-06",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Reserva antecipada pelo site. É a refeição principal do dia.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Café colonial tradicional, bom chocolate quente",
+    "hours": "10h às 22h30 (fim de semana)",
+    "priceRange": "~R$ 115 a 129 por adulto (2025)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Samuel",
+     "v": "até 4 anos não pagam (dado de 2025); confirmar"
+    },
+    {
+     "k": "",
+     "v": "Almoço tardio, vira a refeição principal do dia"
+    }
+   ]
+  },
+  "torre_cafe": {
+   "id": "torre_cafe",
+   "cat": "refeicao",
+   "name": "Torre Café Colonial",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-06",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Regra de reserva e de criança: confirmar.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Café colonial",
+    "address": "Centro, perto da Igreja São Pedro"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Confirmar se um menino de 4 anos paga"
+    }
+   ]
+  },
+  "velha_bruxa": {
+   "id": "velha_bruxa",
+   "cat": "refeicao",
+   "name": "Casa da Velha Bruxa",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Clássico temático (+45 anos): chocolate Prawer, waffle e sorvete no cascão",
+    "address": "Perto da Rua Coberta (~5 min a pé do Airbnb)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "É o mais alinhado com o perfil de vocês"
+    },
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "dom_sucre": {
+   "id": "dom_sucre",
+   "cat": "refeicao",
+   "name": "Dom De Sucre Cafeteria",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Cafeteria",
+    "rating": "4,9 (128 avaliações)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "capannone": {
+   "id": "capannone",
+   "cat": "refeicao",
+   "name": "Capannone Sud",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Gelateria e cafeteria italiana, doces elaborados"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "innamorato": {
+   "id": "innamorato",
+   "cat": "refeicao",
+   "name": "Innamorato Caffè",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Cafeteria, boa para pausa rápida",
+    "address": "Largo da Borges"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "ita_caffe": {
+   "id": "ita_caffe",
+   "cat": "refeicao",
+   "name": "Ita Caffè (dentro do Serra Park)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Café e restaurante: carnes, costela, polenta e doces",
+    "rating": "4,7 (58 avaliações no Google)",
+    "hours": "11h às 19h30: fecha antes do show das 20h",
+    "address": "Centro de Eventos Serra Park, Rua Viação Férrea, 100"
+   },
+   "notes": "",
+   "mapq": "Ita Caffè Serra Park Gramado",
+   "details": [
+    {
+     "k": "É o mais perto possível",
+     "v": "dentro do local do Nativitaten"
+    },
+    {
+     "k": "Fecha às 19h30, antes do show das 20h",
+     "v": "lanche entre 17h30 e 18h30, antes de entrar"
+    },
+    {
+     "k": "",
+     "v": "Estacionamento do Serra Park é pago"
+    }
+   ]
+  },
+  "estacao_crepe": {
+   "id": "estacao_crepe",
+   "cat": "refeicao",
+   "name": "Estação do Crepe Lagare",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Crepes doces e salgados, dentro de um vagão de trem",
+    "rating": "4,7 (~2.300 avaliações no Google)",
+    "hours": "11h às 22h45",
+    "address": "Av. das Hortênsias, 1710 (~2,5 km do Serra Park)"
+   },
+   "notes": "",
+   "mapq": "Estação do Crepe Lagare Avenida das Hortênsias 1710 Gramado",
+   "details": [
+    {
+     "k": "Temático (vagão de trem)",
+     "v": "costuma agradar criança"
+    },
+    {
+     "k": "",
+     "v": "Opções sem glúten citadas em avaliações"
+    }
+   ]
+  },
+  "saint_honore": {
+   "id": "saint_honore",
+   "cat": "refeicao",
+   "name": "Saint Honoré Essência de Café",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Cafeteria: cappuccino, tortas, cookies, chocolate quente",
+    "rating": "4,9 (99 avaliações no Google)",
+    "hours": "Seg a sáb 8h às 19h (fecha domingo)",
+    "address": "Av. das Hortênsias, 1990 (~2,5 km do Serra Park)"
+   },
+   "notes": "",
+   "mapq": "Saint Honoré Essência de Café Avenida das Hortênsias 1990 Gramado",
+   "details": [
+    {
+     "k": "Fecha às 19h",
+     "v": "dá para lanchar e seguir para os portões das 18h30 se sair até umas 18h15"
+    }
+   ]
+  },
+  "pinolo": {
+   "id": "pinolo",
+   "cat": "refeicao",
+   "name": "Pinolo Caffè",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Cafeteria: salgados, tortas e bolos",
+    "rating": "4,7 (45 avaliações no Google)",
+    "hours": "Todos os dias, 8h às 19h",
+    "address": "Av. Borges de Medeiros, 2001 (~2 km do Serra Park)"
+   },
+   "notes": "",
+   "mapq": "Pinolo Caffè Avenida Borges de Medeiros 2001 Gramado",
+   "details": [
+    {
+     "k": "",
+     "v": "Uma avaliação recente reclama de demora no atendimento"
+    }
+   ]
+  },
+  "ceia": {
+   "id": "ceia",
+   "cat": "refeicao",
+   "name": "Ceia leve (sopa ou lanche)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Sopa ou lanche",
+    "hours": "Ver o horário de fechamento do lugar escolhido"
+   },
+   "notes": "",
+   "mapq": "-",
+   "details": [
+    {
+     "k": "",
+     "v": "Depois do Desfile (20h, ~60 min). Confirmar a duração do espetáculo"
+    }
+   ]
+  },
+  "maison_catedral": {
+   "id": "maison_catedral",
+   "cat": "refeicao",
+   "name": "Maison Catedral",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Bom para família",
+    "rating": "4,9 (+1.500 avaliações)",
+    "address": "Centro de Canela, perto da Catedral de Pedra"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "emporio_canela": {
+   "id": "emporio_canela",
+   "cat": "refeicao",
+   "name": "Empório Canela",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Culinária regional",
+    "rating": "4,7 (~3.800 avaliações)",
+    "address": "Canela"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "les_lys": {
+   "id": "les_lys",
+   "cat": "refeicao",
+   "name": "Les Lys Doré (Canela)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-07",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Aceita reserva. Fondue é a 2ª prioridade de reserva.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Fondue",
+    "rating": "4,8",
+    "address": "Canela"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "",
+     "v": "Citado como a melhor escolha em Canela para fondue em família"
+    },
+    {
+     "k": "",
+     "v": "Sugestão principal do dia do fondue"
+    }
+   ]
+  },
+  "le_chalet": {
+   "id": "le_chalet",
+   "cat": "refeicao",
+   "name": "Le Chalet de La Fondue (Gramado)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-07",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Regra de reserva não encontrada.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Fondue, premiado desde 1982",
+    "rating": "4,3 (serviço e comida 4,5; custo-benefício 3,5)"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Se o fondue for em Gramado, vale trocar com a janta de quarta"
+    }
+   ]
+  },
+  "chalezinho": {
+   "id": "chalezinho",
+   "cat": "refeicao",
+   "name": "Chalezinho (Gramado)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-08",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Fondue da terça, decidido: mais prático (Gramado). Reservar para ~20h30: serve se fizerem o Caminho de Luzes ou só a Rua Coberta.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Rodízio de fondue, piano ao vivo",
+    "rating": "4,6",
+    "priceRange": "Rodízio adulto: Tradicional R$ 197, Premium R$ 236, Super Premium R$ 269"
+   },
+   "notes": "",
+   "mapq": "Chalezinho Gramado RS",
+   "details": [
+    {
+     "k": "Decisão do usuário em 10/11/2026",
+     "v": "Chalezinho, por ser o mais prático"
+    },
+    {
+     "k": "",
+     "v": "Preços de adulto divulgados na abertura da casa em Gramado (CNN Brasil); conferir os atuais"
+    },
+    {
+     "k": "Criança",
+     "v": "nos cardápios da rede (unidade Itaim, 2024), até 5 anos não pagam o rodízio, 6 a 10 anos pagam 60%. Confirmar na reserva em Gramado"
+    },
+    {
+     "k": "Reserva",
+     "v": "regra não encontrada; reserve para ~20h30"
+    }
+   ]
+  },
+  "belle_valais": {
+   "id": "belle_valais",
+   "cat": "refeicao",
+   "name": "Belle du Valais (Gramado)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-07",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Regra de reserva não encontrada.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Fondue sofisticado, 35 anos de tradição",
+    "priceRange": "A mais cara"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Se o fondue for em Gramado, vale trocar com a janta de quarta"
+    }
+   ]
+  },
+  "ferrovia": {
+   "id": "ferrovia",
+   "cat": "refeicao",
+   "name": "Ferrovia Secreta",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-08",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Guias recomendam reserva antecipada pelo site.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Hamburgueria temática em formato de trem (grupo Hector)",
+    "rating": "Travellers' Choice 2026"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "Do mesmo grupo da janta (Hector), então pode ser repetitivo"
+    }
+   ]
+  },
+  "hector": {
+   "id": "hector",
+   "cat": "refeicao",
+   "name": "Hector Pizzaria Temática",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "todo",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-07",
+   "schedTime": "18:00",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Segunda 7, sessão das 18h (Espetáculo), termina ~20h20. Chegar até 18h15. O Samuel não paga, mas informe a criança na compra dos adultos (voucher de não pagante): obrigatório para garantir o lugar dele.",
+   "openWd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Escola de magia estilo Harry Potter, rodízio de pizzas",
+    "rating": "4,8 (~4.700 avaliações)",
+    "hours": "Todos os dias: dom a qui a partir das 18h; sex e sáb a partir das 17h",
+    "priceRange": "Adulto ~R$ 180 a 210; infantil a partir de R$ 89,90",
+    "address": "Av. Borges de Medeiros, 1791"
+   },
+   "notes": "",
+   "mapq": "Hector Pizzaria Avenida Borges de Medeiros 1791 Gramado",
+   "details": [
+    {
+     "k": "Modalidade Espetáculo",
+     "v": "mesa e horário reservados, salões do andar superior (escadas), espetáculo musical. Duração de ~140 min"
+    },
+    {
+     "k": "Sessões do Espetáculo",
+     "v": "dom a qui 18h e 21h; sex e sáb 17h05, 19h45 e 22h25. Taverna (sem horário de mesa): 18h15 e 20h45"
+    },
+    {
+     "k": "Sessão das 18h",
+     "v": "termina ~20h20. Sessão das 21h: termina ~23h20"
+    },
+    {
+     "k": "Horário",
+     "v": "revendas dizem que o horário escolhido na compra é uma preferência, confirmada pela casa depois do pagamento. Peça a confirmação por escrito"
+    },
+    {
+     "k": "Tolerância de 15 min",
+     "v": "depois disso a reserva vira no-show"
+    },
+    {
+     "k": "Taverna",
+     "v": "só garante o atendimento no dia, por ordem de chegada, com fila. Evite"
+    },
+    {
+     "k": "Samuel (4 anos)",
+     "v": "não paga o rodízio. Informe a presença da criança ou emita o voucher de não pagante na compra dos adultos (site oficial ou plataformas de desconto): obrigatório para garantir o lugar dele na mesa reservada"
+    },
+    {
+     "k": "Não inclui",
+     "v": "bebidas e taxa de serviço de 10%"
+    },
+    {
+     "k": "Antes dele",
+     "v": "Bondinhos e Space Adventure em Canela. Sair de Canela até 16h45 (limite 17h): ~15 min de carro sem trânsito, 25 a 30 min na alta temporada, mais deixar o carro no Airbnb e ir a pé"
+    }
+   ]
+  },
+  "la_estacion": {
+   "id": "la_estacion",
+   "cat": "refeicao",
+   "name": "La Estación Parrilla",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Churrasco, no complexo da Estação Campos de Canela",
+    "rating": "4,9"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "maquinista": {
+   "id": "maquinista",
+   "cat": "refeicao",
+   "name": "O Maquinista",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "No complexo da Estação Campos de Canela",
+    "rating": "4,7"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "dal_giorno": {
+   "id": "dal_giorno",
+   "cat": "refeicao",
+   "name": "Dal Giorno Pizzaria",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Pizzaria simples e boa para criança",
+    "rating": "4,9"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "Reserva",
+     "v": "provavelmente não precisa"
+    }
+   ]
+  },
+  "kongo": {
+   "id": "kongo",
+   "cat": "refeicao",
+   "name": "Kongo Pizzaria Temática (Gramado)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-09",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Jantar de quarta 9, decidido. Reservar pelo site oficial, sessão das 20h (ou 17h30 se o Snowland render o dia inteiro).",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Selva africana, show todas as noites, casa na árvore com monitoras, +100 sabores",
+    "rating": "4,8 (+6.500 avaliações)",
+    "hours": "Abre às 18h (site). Sessões 17h30, 20h, 21h e 22h (roteiro)",
+    "priceRange": "Adulto ~R$ 190 a 230 (2025)"
+   },
+   "notes": "",
+   "mapq": "Kongo Pizzaria Temática Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Crianças de 0 a 4 anos não pagam (site oficial); informe o Samuel na reserva"
+    },
+    {
+     "k": "",
+     "v": "É a janta mais voltada para criança pequena"
+    },
+    {
+     "k": "",
+     "v": "Decisão do usuário em 10/11/2026"
+    }
+   ]
+  },
+  "osteria": {
+   "id": "osteria",
+   "cat": "refeicao",
+   "name": "Osteria di Lucca (Gramado)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-09",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "Reserva obrigatória (segundo o roteiro original, não reverificado).",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Fine dining, Travellers' Choice 2026 (13ª do mundo)",
+    "rating": "5,0",
+    "hours": "Abre às 20h",
+    "priceRange": "A janta mais refinada da viagem"
+   },
+   "notes": "",
+   "details": [
+    {
+     "k": "",
+     "v": "É a janta mais refinada da viagem"
+    }
+   ]
+  },
+  "chez_lys": {
+   "id": "chez_lys",
+   "cat": "refeicao",
+   "name": "Chez Lys Blanc (Canela)",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "time",
+   "schedDone": false,
+   "schedDate": "2026-12-09",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "rec",
+   "hint": "Reserva recomendável.",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Cozinha francesa e suíça",
+    "rating": "4,7",
+    "priceRange": "Casa mais cara"
+   },
+   "notes": "",
+   "city": "Canela",
+   "details": [
+    {
+     "k": "",
+     "v": "Casa mais cara"
+    }
+   ]
+  },
+  "almoco_quilombo": {
+   "id": "almoco_quilombo",
+   "cat": "refeicao",
+   "name": "Almoço no Vale do Quilombo",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Almoço no próprio Vale do Quilombo (confirmado)",
+    "hours": "Sair de Gramado por volta das 14h"
+   },
+   "notes": "",
+   "mapq": "Vale do Quilombo Gramado RS",
+   "details": [
+    {
+     "k": "",
+     "v": "Confirmado e fixo no roteiro (decisão do usuário em 10/11/2026)"
+    }
+   ]
+  },
+  "lanche_aeroporto": {
+   "id": "lanche_aeroporto",
+   "cat": "refeicao",
+   "name": "Lanche no caminho ou no aeroporto",
+   "active": true,
+   "cover": "c",
+   "cost": "free",
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "cuisine": "Sem restaurante definido",
+    "hours": "Antes do voo das 19:55"
+   },
+   "notes": "",
+   "mapq": "-",
+   "details": [
+    {
+     "k": "",
+     "v": "Sem local definido"
+    }
+   ]
+  },
+  "saida_poa": {
+   "id": "saida_poa",
+   "cat": "outro",
+   "name": "Sair de Gramado rumo a POA",
+   "active": true,
+   "cover": null,
+   "cost": null,
+   "buy": "na",
+   "sched": "none",
+   "schedDone": false,
+   "schedDate": "",
+   "schedTime": "",
+   "code": "",
+   "paid": "",
+   "req": "must",
+   "hint": "",
+   "openWd": null,
+   "warnWd": null,
+   "openDates": null,
+   "f": {
+    "hours": "Por volta das 14h",
+    "address": "Gramado até o aeroporto de Porto Alegre (~120 km)"
+   },
+   "notes": "",
+   "mapq": "Aeroporto Internacional Salgado Filho Porto Alegre",
+   "details": [
+    {
+     "k": "",
+     "v": "Voo às 19:55 em POA"
+    },
+    {
+     "k": "",
+     "v": "Devolver o carro antes do voo"
+    }
+   ]
+  }
+ },
+ "plan": {
+  "p_voo_ida_05": {
+   "act": "voo_ida",
+   "day": "2026-12-05",
+   "order": 10,
+   "role": "fixo",
+   "slot": "desloc",
+   "time": "06:30",
+   "tag": "",
+   "done": false
+  },
+  "p_carro_05": {
+   "act": "carro",
+   "day": "2026-12-05",
+   "order": 20,
+   "role": "fixo",
+   "slot": "desloc",
+   "time": "",
+   "tag": "Retirada · pagar R$ 1.111,13 no balcão",
+   "done": false
+  },
+  "p_serenissima_05": {
+   "act": "serenissima",
+   "day": "2026-12-05",
+   "order": 30,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_casa_pietro_05": {
+   "act": "casa_pietro",
+   "day": "2026-12-05",
+   "order": 40,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_mamma_mia_05": {
+   "act": "mamma_mia",
+   "day": "2026-12-05",
+   "order": 50,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_hotel_05": {
+   "act": "hotel",
+   "day": "2026-12-05",
+   "order": 60,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "14:00",
+   "tag": "Check-in",
+   "done": false
+  },
+  "p_vila_natal_05": {
+   "act": "vila_natal",
+   "day": "2026-12-05",
+   "order": 70,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "",
+   "tag": "Após o check-in",
+   "done": false
+  },
+  "p_brilho_natal_05": {
+   "act": "brilho_natal",
+   "day": "2026-12-05",
+   "order": 80,
+   "role": "fixo",
+   "slot": "",
+   "time": "18:00",
+   "tag": "",
+   "done": false
+  },
+  "p_rua_coberta_05": {
+   "act": "rua_coberta",
+   "day": "2026-12-05",
+   "order": 90,
+   "role": "fixo",
+   "slot": "",
+   "time": "19:00",
+   "tag": "Depois do Brilho",
+   "done": false
+  },
+  "p_acendimento_05": {
+   "act": "acendimento",
+   "day": "2026-12-05",
+   "order": 100,
+   "role": "fixo",
+   "slot": "",
+   "time": "20:00",
+   "tag": "Ao lado da Rua Coberta",
+   "done": false
+  },
+  "p_cantina_05": {
+   "act": "cantina",
+   "day": "2026-12-05",
+   "order": 110,
+   "role": "sug",
+   "slot": "janta",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_neni_05": {
+   "act": "neni",
+   "day": "2026-12-05",
+   "order": 120,
+   "role": "opc",
+   "slot": "janta",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_divino_05": {
+   "act": "divino",
+   "day": "2026-12-05",
+   "order": 130,
+   "role": "opc",
+   "slot": "janta",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_mini_mundo_06": {
+   "act": "mini_mundo",
+   "day": "2026-12-06",
+   "order": 10,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_bela_vista_06": {
+   "act": "bela_vista",
+   "day": "2026-12-06",
+   "order": 20,
+   "role": "fixo",
+   "slot": "almoco",
+   "time": "",
+   "tag": "Almoço tardio · começar ~13h",
+   "done": false
+  },
+  "p_torre_cafe_06": {
+   "act": "torre_cafe",
+   "day": "2026-12-06",
+   "order": 30,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "Alternativa",
+   "done": false
+  },
+  "p_parada_natal_06": {
+   "act": "parada_natal",
+   "day": "2026-12-06",
+   "order": 40,
+   "role": "fixo",
+   "slot": "",
+   "time": "16:00",
+   "tag": "Av. Borges de Medeiros",
+   "done": false
+  },
+  "p_velha_bruxa_06": {
+   "act": "velha_bruxa",
+   "day": "2026-12-06",
+   "order": 50,
+   "role": "sug",
+   "slot": "lanche",
+   "time": "",
+   "tag": "Pré-Desfile",
+   "done": false
+  },
+  "p_dom_sucre_06": {
+   "act": "dom_sucre",
+   "day": "2026-12-06",
+   "order": 60,
+   "role": "opc",
+   "slot": "lanche",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_capannone_06": {
+   "act": "capannone",
+   "day": "2026-12-06",
+   "order": 70,
+   "role": "opc",
+   "slot": "lanche",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_innamorato_06": {
+   "act": "innamorato",
+   "day": "2026-12-06",
+   "order": 80,
+   "role": "opc",
+   "slot": "lanche",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_desfile_06": {
+   "act": "desfile",
+   "day": "2026-12-06",
+   "order": 90,
+   "role": "fixo",
+   "slot": "",
+   "time": "20:00",
+   "tag": "",
+   "done": false
+  },
+  "p_ceia_06": {
+   "act": "ceia",
+   "day": "2026-12-06",
+   "order": 100,
+   "role": "opc",
+   "slot": "ceia",
+   "time": "",
+   "tag": "Depois do Desfile",
+   "done": false
+  },
+  "p_bondinhos_07": {
+   "act": "bondinhos",
+   "day": "2026-12-07",
+   "order": 10,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "09:30",
+   "tag": "Chegar cedo",
+   "done": false
+  },
+  "p_maison_catedral_07": {
+   "act": "maison_catedral",
+   "day": "2026-12-07",
+   "order": 20,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_emporio_canela_07": {
+   "act": "emporio_canela",
+   "day": "2026-12-07",
+   "order": 30,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_la_estacion_07": {
+   "act": "la_estacion",
+   "day": "2026-12-07",
+   "order": 40,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_maquinista_07": {
+   "act": "maquinista",
+   "day": "2026-12-07",
+   "order": 50,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_dal_giorno_07": {
+   "act": "dal_giorno",
+   "day": "2026-12-07",
+   "order": 60,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_space_adventure_07": {
+   "act": "space_adventure",
+   "day": "2026-12-07",
+   "order": 70,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "13:30",
+   "tag": "Depois do almoço em Canela",
+   "done": false
+  },
+  "p_hector_07": {
+   "act": "hector",
+   "day": "2026-12-07",
+   "order": 80,
+   "role": "fixo",
+   "slot": "janta",
+   "time": "18:00",
+   "tag": "Espetáculo 18h",
+   "done": false
+  },
+  "p_reino_choc_08": {
+   "act": "reino_choc",
+   "day": "2026-12-08",
+   "order": 10,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "09:00",
+   "tag": "Antes do Zoo",
+   "done": false
+  },
+  "p_zoo_08": {
+   "act": "zoo",
+   "day": "2026-12-08",
+   "order": 20,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "10:30",
+   "tag": "",
+   "done": false
+  },
+  "p_mamma_mia_08": {
+   "act": "mamma_mia",
+   "day": "2026-12-08",
+   "order": 30,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_casa_pietro_08": {
+   "act": "casa_pietro",
+   "day": "2026-12-08",
+   "order": 40,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_ferrovia_08": {
+   "act": "ferrovia",
+   "day": "2026-12-08",
+   "order": 50,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_jardim_secreto_08": {
+   "act": "jardim_secreto",
+   "day": "2026-12-08",
+   "order": 60,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "",
+   "tag": "Ao ar livre, até as 17h",
+   "done": false
+  },
+  "p_caminho_luzes_08": {
+   "act": "caminho_luzes",
+   "day": "2026-12-08",
+   "order": 70,
+   "role": "opc",
+   "slot": "",
+   "time": "18:30",
+   "tag": "Só às terças · opcional",
+   "done": false
+  },
+  "p_rua_coberta_08": {
+   "act": "rua_coberta",
+   "day": "2026-12-08",
+   "order": 80,
+   "role": "opc",
+   "slot": "",
+   "time": "18:30",
+   "tag": "Palco 18h30 · opcional",
+   "done": false
+  },
+  "p_chalezinho_08": {
+   "act": "chalezinho",
+   "day": "2026-12-08",
+   "order": 90,
+   "role": "fixo",
+   "slot": "janta",
+   "time": "",
+   "tag": "Fondue, ~20h30",
+   "done": false
+  },
+  "p_les_lys_08": {
+   "act": "les_lys",
+   "day": "2026-12-08",
+   "order": 100,
+   "role": "opc",
+   "slot": "janta",
+   "time": "",
+   "tag": "Fondue (em Canela)",
+   "done": false
+  },
+  "p_le_chalet_08": {
+   "act": "le_chalet",
+   "day": "2026-12-08",
+   "order": 110,
+   "role": "opc",
+   "slot": "janta",
+   "time": "",
+   "tag": "Fondue",
+   "done": false
+  },
+  "p_belle_valais_08": {
+   "act": "belle_valais",
+   "day": "2026-12-08",
+   "order": 120,
+   "role": "opc",
+   "slot": "janta",
+   "time": "",
+   "tag": "Fondue",
+   "done": false
+  },
+  "p_chez_lys_08": {
+   "act": "chez_lys",
+   "day": "2026-12-08",
+   "order": 130,
+   "role": "opc",
+   "slot": "janta",
+   "time": "",
+   "tag": "Em Canela",
+   "done": false
+  },
+  "p_acendimento_08": {
+   "act": "acendimento",
+   "day": "2026-12-08",
+   "order": 140,
+   "role": "opc",
+   "slot": "noite",
+   "time": "",
+   "tag": "20h · opcional",
+   "done": false
+  },
+  "p_snowland_09": {
+   "act": "snowland",
+   "day": "2026-12-09",
+   "order": 10,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "12:00",
+   "tag": "Chegar ~12h, ficar até 17h",
+   "done": false
+  },
+  "p_casa_pietro_09": {
+   "act": "casa_pietro",
+   "day": "2026-12-09",
+   "order": 20,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_mamma_mia_09": {
+   "act": "mamma_mia",
+   "day": "2026-12-09",
+   "order": 30,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_serenissima_09": {
+   "act": "serenissima",
+   "day": "2026-12-09",
+   "order": 40,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_kongo_09": {
+   "act": "kongo",
+   "day": "2026-12-09",
+   "order": 50,
+   "role": "fixo",
+   "slot": "janta",
+   "time": "20:00",
+   "tag": "Jantar",
+   "done": false
+  },
+  "p_mundo_vapor_10": {
+   "act": "mundo_vapor",
+   "day": "2026-12-10",
+   "order": 10,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "09:00",
+   "tag": "Chegar na abertura (9h)",
+   "done": false
+  },
+  "p_serenissima_10": {
+   "act": "serenissima",
+   "day": "2026-12-10",
+   "order": 20,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "Leve e quente",
+   "done": false
+  },
+  "p_casa_pietro_10": {
+   "act": "casa_pietro",
+   "day": "2026-12-10",
+   "order": 30,
+   "role": "opc",
+   "slot": "almoco",
+   "time": "",
+   "tag": "Sopas",
+   "done": false
+  },
+  "p_olivas_10": {
+   "act": "olivas",
+   "day": "2026-12-10",
+   "order": 40,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "12:30",
+   "tag": "Entrada até 13h · almoço na Trattoria",
+   "done": false
+  },
+  "p_estacao_crepe_10": {
+   "act": "estacao_crepe",
+   "day": "2026-12-10",
+   "order": 50,
+   "role": "opc",
+   "slot": "janta",
+   "time": "17:30",
+   "tag": "~2,5 km do Serra Park",
+   "done": false
+  },
+  "p_saint_honore_10": {
+   "act": "saint_honore",
+   "day": "2026-12-10",
+   "order": 60,
+   "role": "opc",
+   "slot": "janta",
+   "time": "17:30",
+   "tag": "~2,5 km do Serra Park",
+   "done": false
+  },
+  "p_pinolo_10": {
+   "act": "pinolo",
+   "day": "2026-12-10",
+   "order": 70,
+   "role": "opc",
+   "slot": "janta",
+   "time": "17:30",
+   "tag": "~2 km do Serra Park",
+   "done": false
+  },
+  "p_dom_sucre_10": {
+   "act": "dom_sucre",
+   "day": "2026-12-10",
+   "order": 80,
+   "role": "opc",
+   "slot": "janta",
+   "time": "17:30",
+   "tag": "Fecha às 19h",
+   "done": false
+  },
+  "p_ita_caffe_10": {
+   "act": "ita_caffe",
+   "day": "2026-12-10",
+   "order": 90,
+   "role": "sug",
+   "slot": "janta",
+   "time": "17:30",
+   "tag": "Dentro do Serra Park; fecha 19h30",
+   "done": false
+  },
+  "p_nativitaten_10": {
+   "act": "nativitaten",
+   "day": "2026-12-10",
+   "order": 100,
+   "role": "fixo",
+   "slot": "",
+   "time": "20:00",
+   "tag": "",
+   "done": false
+  },
+  "p_hotel_11": {
+   "act": "hotel",
+   "day": "2026-12-11",
+   "order": 10,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "11:00",
+   "tag": "Check-out",
+   "done": false
+  },
+  "p_quilombo_11": {
+   "act": "quilombo",
+   "day": "2026-12-11",
+   "order": 20,
+   "role": "fixo",
+   "slot": "manha",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_almoco_quilombo_11": {
+   "act": "almoco_quilombo",
+   "day": "2026-12-11",
+   "order": 30,
+   "role": "fixo",
+   "slot": "almoco",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_saida_poa_11": {
+   "act": "saida_poa",
+   "day": "2026-12-11",
+   "order": 40,
+   "role": "fixo",
+   "slot": "",
+   "time": "14:00",
+   "tag": "",
+   "done": false
+  },
+  "p_carro_11": {
+   "act": "carro",
+   "day": "2026-12-11",
+   "order": 50,
+   "role": "fixo",
+   "slot": "tarde",
+   "time": "",
+   "tag": "Devolução",
+   "done": false
+  },
+  "p_lanche_aeroporto_11": {
+   "act": "lanche_aeroporto",
+   "day": "2026-12-11",
+   "order": 60,
+   "role": "opc",
+   "slot": "lanche",
+   "time": "",
+   "tag": "",
+   "done": false
+  },
+  "p_voo_volta_11": {
+   "act": "voo_volta",
+   "day": "2026-12-11",
+   "order": 70,
+   "role": "fixo",
+   "slot": "desloc",
+   "time": "19:55",
+   "tag": "",
+   "done": false
+  }
+ },
+ "meta": {
+  "checks": {},
+  "seedV": 11
+ }
+}

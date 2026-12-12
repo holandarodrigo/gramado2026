@@ -1,0 +1,18 @@
+{
+ "_sobre": "Complementos da viagem gramado-2026 que antes estavam no código. O app aplica uma vez o que faltar no documento da viagem.",
+ "meta": {
+  "trip": {
+   "photo": "img/capa-gramado-2026.jpg",
+   "theme": "natal"
+  },
+  "infoHide": [
+   "samuel",
+   "alertas",
+   "chuva",
+   "decisoes",
+   "fontes",
+   "confirmar",
+   "atencao"
+  ]
+ }
+}
