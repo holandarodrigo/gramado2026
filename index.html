@@ -759,6 +759,13 @@ nav.nav .bdg{top:6px;left:calc(50% + 7px);line-height:1.5}
 .trow .grow b{display:block;font-size:14.5px}.trow .grow small{color:var(--muted);font-size:12px}
 .rtc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:8px;position:relative;z-index:3}
 .tgl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:12px 0 6px}
+
+/* ===== v28: multicidade ===== */
+.dcity{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.cnt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;color:inherit;border-left:3px solid var(--warn,#f59e0b)}
+.cnt+.cnt{border-top:1px solid var(--line)}
+.cnt.info{border-left-color:var(--info)}
+.cnt b{flex:0 0 52px;font-size:12.5px}.cnt span{font-size:13px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1104,7 +1111,7 @@ function daysBar(){
   const dd=DAYS.find(x=>x.iso===UI.day)||DAYS[0]; const di=DAYS.indexOf(dd)+1;
   const ln=(()=>{ const x=new Date(dd.iso+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'}).replace('.',''); return x.charAt(0).toUpperCase()+x.slice(1); })();
   const lb= UI.multi?'VÁRIOS DIAS': dd.iso===t?'HOJE': dd.iso<t?'JÁ PASSOU':'DIA '+di;
-  let h='<div class="dwrap"><div class="dhd"><div><small>'+lb+'</small><b>'+(UI.multi?UI.sel.length+' dias selecionados':esc(ln))+'</b></div><div class="dpg"><span>dia '+di+' de '+DAYS.length+'</span><div class="dprog"><i style="width:'+Math.round(di/DAYS.length*100)+'%"></i></div></div></div><div class="days">'+`<button class="dchip dall ${all?'on':''}" data-act="dayall" aria-pressed="${all}"><small>Todos</small><b>${DAYS.length}d</b></button>`+DAYS.map(d=>{
+  let h='<div class="dwrap"><div class="dhd"><div><small>'+lb+'</small><b>'+(UI.multi?UI.sel.length+' dias selecionados':esc(ln))+'</b>'+(()=>{ if(UI.multi) return ''; const c=dayCities(dd.iso); return c.travel?'<span class="dcity">'+esc(c.from)+' → '+esc(c.to)+'</span>':c.to?'<span class="dcity">'+esc(c.to)+'</span>':''; })()+'</div><div class="dpg"><span>dia '+di+' de '+DAYS.length+'</span><div class="dprog"><i style="width:'+Math.round(di/DAYS.length*100)+'%"></i></div></div></div><div class="days">'+`<button class="dchip dall ${all?'on':''}" data-act="dayall" aria-pressed="${all}"><small>Todos</small><b>${DAYS.length}d</b></button>`+DAYS.map(d=>{
     const ls=placements(d.iso);
     const pend=ls.some(([,p])=>p.role!=='opc'&&!p.done&&pendInfo(S.acts[p.act]).any);
     const fx=ls.filter(([,p])=>p.role==='fixo'); const alld=fx.length&&fx.every(([,p])=>p.done);
@@ -1659,7 +1666,7 @@ function routeURL(iso,list){
 }
 /* ----- Cidades por período (viagens com várias cidades) ----- */
 function places(){ const m=(trip().places)||{}; return Object.entries(m).filter(([,x])=>x&&x.city).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>(a.start||'').localeCompare(b.start||'')); }
-function dayPlace(iso){ const t=trip(); const p=places().find(x=>(!x.start||x.start<=iso)&&(!x.end||iso<=x.end)); return p||{id:'main',city:t.city||'',lat:t.lat,lon:t.lon}; }
+function dayPlace(iso){ const t=trip(); const nc=typeof nightCity==='function'?nightCity(iso):''; if(nc) return {id:'night',city:nc}; const p=places().find(x=>(!x.start||x.start<=iso)&&(!x.end||iso<=x.end)); return p||{id:'main',city:t.city||'',lat:t.lat,lon:t.lon}; }
 /* ----- Previsão do tempo hora a hora (Open-Meteo, sem chave) ----- */
 const WX={};   // por cidade: {key,data,loading,err}
 const WXC={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',56:'🌧',57:'🌧',61:'🌦',63:'🌧',65:'🌧',66:'🌧',67:'🌧',71:'🌨',73:'🌨',75:'🌨',77:'🌨',80:'🌦',81:'🌧',82:'⛈',85:'🌨',86:'🌨',95:'⛈',96:'⛈',99:'⛈'};
@@ -1885,6 +1892,57 @@ function pendCard(x){
   return `<div class="prowcard ${rec?'recc':'mustc'}" style="--c:${cat.color}"><h4>${ico(a.cat)}${esc(a.name)}</h4><div class="where">${esc(where)}</div><div class="chips">${miss.join('')}</div>${a.hint?`<div class="hint">${esc(a.hint)}</div>`:''}
   <div class="btns" style="margin-top:10px">${x.needBuy?`<button class="btn pri" data-act="quickbuy" data-id="${a.id}">${ROUTE.includes(a.cat)||a.cat==='atracao'?'Marcar como comprado':'Marcar como reservado'}</button>`:''}${x.needSched?`<button class="btn pri" data-act="quicksched" data-id="${a.id}">${a.cat==='refeicao'?'Marcar mesa reservada':'Marcar agendado'}</button>`:''}<button class="btn" data-act="goto" data-pid="${first[0]}">Abrir card</button></div></div>`;
 }
+/* ===== Multicidade: cidade da noite e checagem de continuidade ===== */
+/* Hospedagens com início (check-in) e fim (check-out) pelos eventos do card. */
+function stays(){ return Object.values(S.acts).filter(a=>a.cat==='hotel'&&a.active!==false).map(a=>{ const pls=actPlacements(a.id); if(!pls.length) return null;
+    const st=pls.find(([pid,p])=>evOf(a,pid,p)==='start')||pls[0]; const en=pls.find(([pid,p])=>evOf(a,pid,p)==='end')||null;
+    return {a,st:st[1].day,en:en?en[1].day:null,stP:st,enP:en}; }).filter(Boolean); }
+function stayAt(iso){ return stays().filter(x=>x.st<=iso&&(x.en?iso<x.en:iso===x.st)); }
+/* Cidade onde se dorme na noite do dia (hotel > cidades por período > cidade padrão). */
+function nightCity(iso){ const h=stayAt(iso).find(x=>x.a.city); return h?h.a.city:''; }
+function dayCities(iso){ const prev=DAYS[DAYS.findIndex(d=>d.iso===iso)-1]; const a=prev?nightCity(prev.iso):'', b=nightCity(iso)||(isLastDay(iso)?'':'' );
+  return {from:a,to:b,travel:!!(a&&b&&nrm(a)!==nrm(b))}; }
+const isLastDay = iso => DAYS.length&&DAYS[DAYS.length-1].iso===iso;
+const pad2=n=>String(n).padStart(2,'0'); const isoOfMin=m=>{ const d=new Date(m*6e4); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }; const hmOfMin=m=>{ const d=new Date(m*6e4); return pad2(d.getHours())+':'+pad2(d.getMinutes()); };
+const tmin = (iso,t) => { const m=hm(t); return m==null?null:Math.round(new Date(iso+'T12:00:00').getTime()/6e4)+m-720; };
+/* Transportes com horário do dia (saída e chegada em minutos absolutos). */
+function legsOfTrip(){ const out=[]; Object.entries(S.plan).forEach(([pid,p])=>{ const a=S.acts[p.act]; if(!a||a.active===false||!ROUTE.includes(a.cat)||a.cat==='metro') return; const f=a.f||{};
+    const dep=tmin(p.day,p.time||f.dep); const r=arrOf(f); let arr=r?tmin(/^\d{4}-\d{2}-\d{2}$/.test(f.arrDate||'')?f.arrDate:p.day,r.t):null; if(arr!=null&&dep!=null&&arr<dep) arr+=1440;
+    out.push({pid,p,a,f,dep,arr,arrDay:arr!=null?isoOfMin(arr):p.day}); }); return out.sort((x,y)=>(x.dep??0)-(y.dep??0)); }
+const fmtGap = m => m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+function continuity(){
+  const W=[]; const add=(day,t,level)=>W.push({day,t,level:level||'warn'}); if(!DAYS.length) return W;
+  const ST=stays(), LG=legsOfTrip();
+  /* noites */
+  DAYS.slice(0,-1).forEach(d=>{ const h=ST.filter(x=>x.st<=d.iso&&(x.en?d.iso<x.en:d.iso===x.st));
+    const transit=LG.some(l=>l.dep!=null&&l.arr!=null&&l.p.day===d.iso&&l.arrDay>d.iso);
+    if(!h.length&&!transit) add(d.iso,`Noite sem hospedagem (${dayShort(d.iso)} para ${dayShort(DAYS[DAYS.indexOf(d)+1].iso)}).`);
+    if(h.length>1) add(d.iso,`Duas hospedagens na mesma noite: ${h.map(x=>x.a.name).join(' e ')}.`); });
+  ST.filter(x=>!x.en).forEach(x=>add(x.st,`${x.a.name}: falta o check-out (data de saída).`,'info'));
+  /* check-out × saída do transporte (vale o horário da atividade de check-out no roteiro) */
+  ST.filter(x=>x.enP).forEach(x=>{ const t=tmin(x.en,x.enP[1].time); if(t==null) return;
+    LG.filter(l=>l.p.day===x.en&&l.dep!=null&&isBooked(l.a)).forEach(l=>{ if(t>l.dep) add(x.en,`Check-out de ${x.a.name} às ${x.enP[1].time}, depois da saída de ${l.a.name} (${l.p.time||l.f.dep}).`); }); });
+  /* check-in × chegada do transporte (inclui chegada no dia seguinte) */
+  ST.forEach(x=>{ const t=tmin(x.st,x.stP[1].time); if(t==null) return;
+    const L=LG.filter(l=>l.arr!=null&&l.arrDay===x.st&&isBooked(l.a)); if(!L.length) return; const first=L.reduce((m,l)=>l.arr<m.arr?l:m);
+    if(t<first.arr) add(x.st,`Check-in de ${x.a.name} às ${x.stP[1].time}, antes de chegar com ${first.a.name} (${hmOfMin(first.arr)}).`); });
+  /* carro: folga até o embarque e devolução em outra cidade */
+  Object.values(S.acts).filter(a=>a.cat==='carro'&&a.active!==false).forEach(a=>{ const pls=actPlacements(a.id); const en=pls.find(([pid,p])=>evOf(a,pid,p)==='end'); if(!en) return;
+    const t=tmin(en[1].day,en[1].time||evTime(a,'end')); if(t!=null){ const nx=LG.filter(l=>l.p.day===en[1].day&&l.dep!=null&&l.dep>=t&&isBooked(l.a)).sort((x,y)=>x.dep-y.dep)[0];
+      if(nx){ const gap=nx.dep-t, need=nx.a.cat==='voo'?120:30; if(gap<need) add(en[1].day,`Só ${fmtGap(gap)} entre devolver o carro e ${nx.a.name}${nx.a.cat==='voo'?' (para voo, o ideal é 2h)':''}.`); } }
+    const P=geoOf(a,pls[0][1]), D=geoOf(a,en[1]); if(P&&D&&!P.miss&&!D.miss&&hav(P,D)>30) add(en[1].day,`${a.name}: devolução em outra cidade (${Math.round(hav(P,D))} km da retirada). Confira a taxa de devolução.`,'info'); });
+  /* chega numa cidade e dorme em outra (sem carro alugado no dia; bate-volta não conta) */
+  DAYS.forEach(d=>{ const st=stayAt(d.iso)[0]; if(!st) return; if(carOn(d.iso)) return;
+    const L=LG.filter(l=>l.arrDay===d.iso&&l.arr!=null); if(!L.length) return; const last=L.reduce((m,l)=>l.arr>m.arr?l:m);
+    const A=geoOf(last.a,Object.assign({},last.p,{ev:'end'})), H=geoOf(st.a,st.stP[1]); if(!A||!H||A.miss||H.miss) return;
+    const km=hav(A,H); if(km>60) add(d.iso,`Chega com ${last.a.name} a ${Math.round(km)} km de ${st.a.name}, onde dorme. Falta um deslocamento?`); });
+  return W.sort((x,y)=>x.day.localeCompare(y.day));
+}
+function contHTML(){ const W=continuity(); if(!DAYS.length) return '';
+  let h=`<h2 class="sec sech">🧭 Continuidade da viagem</h2>`;
+  if(!W.length) return h+'<div class="empty">Hospedagens, transportes e horários encaixados.</div>';
+  return h+`<div class="isscard">${W.map(w=>`<button class="cnt ${w.level}" data-act="goday" data-day="${w.day}"><b>${dayShort(w.day)}</b><span>${esc(w.t)}</span></button>`).join('')}</div>`; }
+
 function pendView(){
   const L=pendList(); const need=L.filter(x=>x.any); const done=L.filter(x=>x.done);
   const must=need.filter(x=>x.ess&&x.a.req!=='rec'); const rec=need.filter(x=>x.ess&&x.a.req==='rec'); const opt=need.filter(x=>!x.ess);
@@ -1894,6 +1952,7 @@ function pendView(){
   h+= must.length? must.map(pendCard).join('') : '<div class="empty">Nada obrigatório pendente. 🎉</div>';
   if(rec.length) h+=rec.map(pendCard).join('');
   if(opt.length) h+=`<h2 class="sec">Só se escolher <small>opções do roteiro</small></h2>`+opt.map(pendCard).join('');
+  h+=contHTML();
   h+=`<h2 class="sec sech">⚠️ Problemas a resolver</h2>`;
   h+= iOpen.length? `<div class="isscard">${iOpen.map(issueRow).join('')}</div>` : '<div class="empty">Nenhum problema em aberto.</div>';
   h+=`<div class="btns" style="margin:-2px 0 6px"><button class="btn" data-act="issnew">＋ Novo ponto</button></div>`;
@@ -2361,6 +2420,7 @@ function editSheet(pid,newDay){
   ${grp('Básico',`
    <div class="field"><label>Categoria</label>${optc('cat',a.cat,Object.entries(CAT).map(([k,v])=>[k,ico(k)+' '+v.label,v.color]))}</div>
    <div class="field"><label>Nome</label><input type="text" name="name" value="${esc(a.name)}"></div>
+   <div class="field"><label>Cidade</label><input type="text" name="acity" value="${esc(a.city||'')}" placeholder="Ex.: Florença (para viagens com várias cidades)"></div>
    <div class="two"><div class="field"><label>Dia</label>${sel('day',p.day,DAYS.map(d=>[d.iso,WD[d.wd]+' '+d.n]))}</div><div class="field"><label>Horário no dia</label><input type="time" name="time" value="${esc(p.time)}"></div></div>
    <div class="two"><div class="field"><label>Período</label>${sel('slot',p.slot,[['','—'],...SLOTS.map(s=>[s[0],s[1]])])}</div><div class="field"></div></div>
    <div class="field"><label>Papel no dia</label>${optc('role',p.role,[['fixo','📌 Fixo'],['sug','★ Sugestão principal'],['opc','◌ Opção','var(--muted)']])}</div>
@@ -2412,6 +2472,7 @@ function saveEdit(){
   if(buy==='done'&&old.buy!=='done'&&sched==='date'&&!schedDone) schedDone=true;
   const act=Object.assign({},old,{cat,name,cover:g('cover')||null,cost:g('cost')||null,buy,sched,schedDone,schedDate:(sched==='date'||sched==='time')?g('schedDate'):'',schedTime:sched==='time'?g('schedTime'):'',code:old.code||'',paid:g('paid').trim(),est:g('est').trim(),req:g('req'),hint:g('hint').trim(),mapq:g('mapq').trim(),openWd:wd.length?wd:null,f,details,notes:g('notes'),dur:g('dur').trim(),durEst:(g('dur').trim()===(old.dur||''))?!!old.durEst:false});
   if(sched==='date'&&schedDone&&!act.schedDate) act.schedDate=day;
+  { const c=g('acity').trim(); if(c) act.city=c; else delete act.city; }
   { const af=g('ageFree').trim(), ah=g('ageHalf').trim(); act.age=(af===''&&ah==='')?null:{free:af===''?null:+af,half:ah===''?null:+ah}; }
   const upd={};
   const pl={day,time:g('time'),slot:g('slot'),role:g('role'),tag:g('tag').trim()};
@@ -2464,6 +2525,7 @@ document.addEventListener('click',e=>{
     case 'metro': metroSheet(day); break;
     case 'metrotxt': dayTextSheet(day); break;
     case 'addend': UI.addEnd=pid; moveSheet(pid,'dup'); break;
+    case 'goday': UI.tab='dias'; UI.multi=false; UI.day=day; UI.sel=[day]; saveUI(); render(); scrollTo(0,0); break;
     case 'trips': tripsSheet(); break;
     case 'tripnew': tripNewSheet(); break;
     case 'tripcreate': tripCreate(); break;
