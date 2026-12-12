@@ -412,9 +412,27 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .sheet.dlg .btns .btn{flex:1;min-height:44px}
 .sheet.dlg .btns .btn.pri{flex:2}
 
+
+/* Seletor de horário do app (substitui o relógio do sistema, que no Android escondia o botão Definir) */
+input.tin{cursor:pointer;font-variant-numeric:tabular-nums;caret-color:transparent}
+#tpk{position:fixed;inset:0;z-index:9000;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+#tpk.on{display:flex}
+#tpk .tpb{width:100%;max-width:520px;max-height:100dvh;overflow:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+#tpk .tph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+#tpk .tph b{font-size:13px;color:var(--muted);font-weight:700}
+#tpk .tpv{font-size:38px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+#tpk .tpv span{padding:0 4px;border-radius:8px}#tpk .tpv span.on{background:var(--soft);color:var(--gold)}
+#tpk .tpl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
+#tpk .tpg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#tpk .tpg button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft2);color:var(--ink);font:inherit;font-weight:700;font-variant-numeric:tabular-nums}
+#tpk .tpg button.on{background:var(--gold);border-color:var(--gold);color:#111}
+#tpk .tpf{display:flex;gap:8px;align-items:center;margin-top:10px}
+#tpk .tpf button{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700}
+#tpk .btns{margin-top:12px;display:flex;gap:8px}#tpk .btns .btn{flex:1;min-height:46px}#tpk .btns .btn.pri{flex:2}
 /* ---------- Foto no topo ---------- */
 .top{padding-top:env(safe-area-inset-top)!important}
-.hphoto{position:relative;margin:0 -18px;aspect-ratio:868/289;max-height:260px;min-height:120px;background:linear-gradient(135deg,#1f3b4d,#0d1117 70%) center/cover;position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(to bottom,transparent,var(--head));pointer-events:none}
+.hphoto{position:relative;margin:0 -18px;aspect-ratio:868/289;max-height:260px;min-height:120px;background:linear-gradient(135deg,#1f3b4d,#0d1117 70%);background-size:cover;background-position:center 30%;background-repeat:no-repeat}
+.hphoto:after{content:'';position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(to bottom,transparent,var(--head));pointer-events:none}
 .hphoto .tr{position:absolute;z-index:2;top:10px;right:12px;display:flex;align-items:center;gap:8px}
 .hphoto .sync,.hphoto .thm{background:rgba(8,14,18,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hphoto .thm{color:#F4D58A}
@@ -767,7 +785,7 @@ nav.nav .bdg{top:6px;left:calc(50% + 7px);line-height:1.5}
 .hphoto .tsw{color:#fff;background:rgba(8,14,18,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:8px;color:inherit}
 .trow.cur{border-color:var(--gold)}
-.trow .ph{width:54px;height:40px;border-radius:10px;background:linear-gradient(135deg,#1f3b4d,#0d1117) center/cover;flex:none}
+.trow .ph{width:84px;height:46px;border-radius:10px;background:linear-gradient(135deg,#1f3b4d,#0d1117);background-size:cover;background-position:center 30%;background-repeat:no-repeat;flex:none}
 .trow .grow b{display:block;font-size:14.5px}.trow .grow small{color:var(--muted);font-size:12px}
 .rtc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:8px;position:relative;z-index:3}
 .tgl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:12px 0 6px}
@@ -1118,7 +1136,7 @@ function headerHTML(){
   const dk=document.documentElement.dataset.theme==='dark';
   const tb=`<button class="thm" data-act="theme" aria-label="${dk?'Usar tema claro':'Usar tema escuro'}" title="${dk?'Tema claro':'Tema escuro'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dk?SVG_SUN:SVG_MOON}"/></svg></button>`;
   const T=trip();
-  return `<header class="top"><div class="hphoto" role="img" aria-label="Foto da viagem"${T.photo?` style="background-image:url('${T.photo}')"`:''}><div class="tr">${tb}</div></div>
+  return `<header class="top"><div class="hphoto" role="img" aria-label="Foto da viagem"${T.photo?` style="background-image:url('${T.photo}');background-position:${photoPos(T)} 30%"`:''}><div class="tr">${tb}</div></div>
   <div class="row"><div><h1>${esc(T.title)}</h1><div class="sub">${esc(T.sub||'')}</div></div><div class="rtc"><span class="sync ${s[1]}">${s[0]}</span><button class="tsw" data-act="trips" aria-label="Trocar de viagem">Viagens ▾</button></div></div>
   <div class="count">${countdownHTML()}</div>${T.theme==="natal"?'<div class="lights" aria-hidden="true"></div>':''}</header>`;
 }
@@ -1980,7 +1998,7 @@ function expandHTML(pid,p,a){
   if(a.sched==='open') h+='<div class="prow"><label>Agenda</label><span>Sem data: vale quando quiser (ver detalhes sobre validade).</span></div>';
   if(a.sched==='date'||a.sched==='time'){
     h+=`<div class="prow"><label>${a.cat==='refeicao'?'Mesa':'Agenda'}</label><div class="seg"><button class="${!a.schedDone?'on r':''}" data-act="setstatus" data-id="${a.id}" data-field="schedDone" data-v="0">Pendente</button><button class="${a.schedDone?'on g':''}" data-act="setstatus" data-id="${a.id}" data-field="schedDone" data-v="1">${a.sched==='time'?'Horário marcado':'Data marcada'}</button></div></div>
-    <div class="prow"><label>${a.schedDone?(a.sched==='time'?'Data e hora marcadas':'Data marcada'):(a.sched==='time'?'Data e hora a marcar':'Data a marcar')}</label><input class="fi" type="date" data-bind="acts.${a.id}.schedDate" value="${esc(a.schedDate)}">${a.sched==='time'?`<input class="fi" type="time" data-bind="acts.${a.id}.schedTime" value="${esc(a.schedTime)}">`:''}</div>`; }
+    <div class="prow"><label>${a.schedDone?(a.sched==='time'?'Data e hora marcadas':'Data marcada'):(a.sched==='time'?'Data e hora a marcar':'Data a marcar')}</label><input class="fi" type="date" data-bind="acts.${a.id}.schedDate" value="${esc(a.schedDate)}">${a.sched==='time'?`<input class="fi tin" type="text" inputmode="none" readonly placeholder="--:--" autocomplete="off" data-bind="acts.${a.id}.schedTime" value="${esc(a.schedTime)}">`:''}</div>`; }
   if(hasBook) h+=`<div class="prow"><label>Valor gasto</label><input class="fi" type="text" inputmode="decimal" placeholder="R$" data-bind="acts.${a.id}.paid" value="${esc(a.paid)}"></div>`;
   h+=`<div class="prow"><label>Estimativa</label><input class="fi" type="text" inputmode="decimal" placeholder="R$ (para orçar)" data-bind="acts.${a.id}.est" value="${esc(a.est||'')}"></div>`;
   h+='</div></div>';
@@ -2231,7 +2249,9 @@ function editConfirmSheet(){
 /* ----- Mais ----- */
 /* ===== Viagens: índice, seletor, nova viagem, arquivo de complementos ===== */
 const tripSlug=t=>String(t||'viagem').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,28)||'viagem';
-function tripSummary(){ const t=trip(); return {title:t.title||'Viagem',start:t.start||'',end:t.end||'',city:t.city||'',photo:/^(https?:|img\/)/.test(t.photo||'')?t.photo:''}; }
+function tripSummary(){ const t=trip(); return {title:t.title||'Viagem',start:t.start||'',end:t.end||'',city:t.city||'',photo:/^(https?:|img\/)/.test(t.photo||'')?t.photo:'',pos:photoPos(t)}; }
+/* Enquadramento horizontal da foto (onde estão as pessoas): vale para a capa e para a miniatura da lista. */
+const photoPos = t => /^\d{1,3}%$/.test((t||{}).photoPos||'')?t.photoPos:'50%';
 function tripStatus(x){ const td=todayISO(); return x.end&&x.end<td?'done':x.start&&x.start<=td?'now':'plan'; }
 const LS_TRIPS='voyager_trips';
 function localTrips(){ try{ return JSON.parse(localStorage.getItem(LS_TRIPS)||'{}'); }catch(e){ return {}; } }
@@ -2245,7 +2265,7 @@ async function tripList(){ let m={};
 async function tripsSheet(){
   openSheet(`<h3>Viagens</h3><div class="help">Carregando…</div>`);
   const L=await tripList(); const G={now:'Em andamento',plan:'Planejadas',done:'Realizadas'};
-  const row=x=>`<button class="trow ${x.id===tripKey()?'cur':''}" data-act="tripgo" data-v="${esc(x.id)}"><span class="ph" ${x.photo?`style="background-image:url('${esc(x.photo)}')"`:''}></span><span class="grow"><b>${esc(x.title)}</b><small>${x.start?fmtDM(x.start)+' a '+fmtDM(x.end):'sem datas'}${x.city?' · '+esc(x.city):''}${x.id===tripKey()?' · aberta':''}</small></span></button>`;
+  const row=x=>`<button class="trow ${x.id===tripKey()?'cur':''}" data-act="tripgo" data-v="${esc(x.id)}"><span class="ph" ${x.photo?`style="background-image:url('${esc(x.photo)}');background-position:${esc(x.pos||'50%')} 30%"`:''}></span><span class="grow"><b>${esc(x.title)}</b><small>${x.start?fmtDM(x.start)+' a '+fmtDM(x.end):'sem datas'}${x.city?' · '+esc(x.city):''}${x.id===tripKey()?' · aberta':''}</small></span></button>`;
   let h='<h3>Viagens</h3>';
   ['now','plan','done'].forEach(g=>{ const R=L.filter(x=>tripStatus(x)===g).sort((a,b)=>g==='done'?(b.start||'').localeCompare(a.start||''):(a.start||'').localeCompare(b.start||'')); if(R.length) h+=`<div class="tgl">${G[g]}</div>`+R.map(row).join(''); });
   h+=`<div class="btns" style="margin-top:6px"><button class="btn pri" data-act="tripnew">＋ Nova viagem</button><button class="btn" data-act="sheetclose">Fechar</button></div>`;
@@ -2300,7 +2320,7 @@ function maisView(){
   let h='<h2 class="sec">Mais</h2>';
   h+=`<h2 class="sec">Viagens</h2><div class="acc"><div class="ab" style="padding-top:12px"><div class="btns"><button class="btn pri" data-act="trips">Trocar de viagem</button><button class="btn" data-act="tripnew">＋ Nova viagem</button></div></div></div>`;
   h+=`<h2 class="sec">Sem internet</h2><div class="acc"><div class="ab" style="padding-top:12px"><p class="help" style="margin:0 0 8px">Ingressos, vouchers e bilhetes ficam guardados neste aparelho e abrem sem sinal.${UI.offline?` Guardados: <b>${UI.offline.ok} de ${UI.offline.total}</b>.`:''}</p><div class="btns"><button class="btn" data-act="offsave">Guardar arquivos da viagem</button></div></div></div>`;
-  h+=`<h2 class="sec">Esta viagem</h2><div class="acc"><div class="ab" style="padding-top:12px"><p><b>${esc(trip().title)}</b> · ${fmtDM(trip().start)} a ${fmtDM(trip().end)}</p><div class="btns"><button class="btn" data-act="tripedit">Título e datas</button><label class="btn">Trocar foto do topo<input type="file" accept="image/*" id="photofile" style="display:none"></label>${trip().photo?'<button class="btn" data-act="photodel">Foto padrão</button>':''}</div>
+  h+=`<h2 class="sec">Esta viagem</h2><div class="acc"><div class="ab" style="padding-top:12px"><p><b>${esc(trip().title)}</b> · ${fmtDM(trip().start)} a ${fmtDM(trip().end)}</p><div class="btns"><button class="btn" data-act="tripedit">Título e datas</button><label class="btn">Trocar foto do topo<input type="file" accept="image/*" id="photofile" style="display:none"></label>${trip().photo?'<button class="btn" data-act="photodel">Foto padrão</button>':''}</div>${trip().photo?`<div class="field" style="margin-top:8px"><label>Enquadramento da miniatura</label><div class="seg pfoc">${[['15%','Esquerda'],['50%','Centro'],['85%','Direita']].map(([v,l])=>`<button class="${photoPos(trip())===v?'on g':''}" data-act="photopos" data-v="${v}">${l}</button>`).join('')}</div><div class="help">Escolha o lado da foto onde estão as pessoas. A miniatura da lista de viagens corta as laterais.</div></div>`:''}
   <div class="lblg" style="margin-top:12px">Cidades por período</div>${places().map(x=>`<div class="trv"><div class="grow"><b>${esc(x.city)}</b><small>${x.start?fmtDM(x.start):'…'} a ${x.end?fmtDM(x.end):'…'}</small></div><button class="btn" data-act="placeedit" data-id="${x.id}">✏️</button></div>`).join('')||`<div class="help">Só a cidade padrão: ${esc(trip().city||'não definida')}. Para viagens com várias cidades, cadastre cada período.</div>`}
   <div class="btns" style="margin-top:6px"><button class="btn" data-act="placenew">＋ Cidade e período</button></div>
   <div class="lblg" style="margin-top:12px">Casa</div><div class="trv"><div class="grow"><b>${esc(homeAddr()||'Não cadastrada')}</b><small>Partida do 1º dia e chegada do último, na linha do dia</small></div><button class="btn" data-act="homeedit">${icn('edit')}</button></div>${fxConfigHTML()}</div></div>`;
@@ -2587,7 +2607,7 @@ const HKIND=[['hotel','Hotel ou pousada'],['casa','Airbnb, apartamento ou casa']
 const hkind=f=>{ const v=String((f&&f.kind)||'').toLowerCase(); return v==='casa'||/airbnb|apart|apto|casa|aluguel|flat|loft|chal/.test(v)?'casa':v?'hotel':''; };
 function catFieldsHTML(cat,f){ const pk=(PRICEK[cat]||[])[0]; return (FIELDS[cat]||[]).filter(([k])=>k!==pk&&k!=='openDays').map(([k,l])=>{
   if(k==='svc') return `<div class="field"><label>${l}</label><select name="f_svc">${SVC.map(([v,t])=>`<option value="${v}" ${(f.svc||'reserva')===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
-  if((ROUTE.includes(cat)&&['dep','arr','checkinBy'].includes(k)||cat==='carro'&&['pickupTime','dropoffTime'].includes(k))&&(!f[k]||/^\d{1,2}:\d{2}$/.test(f[k]))) return `<div class="field"><label>${l}</label><input type="time" name="f_${k}" value="${esc(f[k]?String(f[k]).padStart(5,'0'):'')}"></div>`;
+  if((ROUTE.includes(cat)&&['dep','arr','checkinBy'].includes(k)||cat==='carro'&&['pickupTime','dropoffTime'].includes(k))&&(!f[k]||/^\d{1,2}:\d{2}$/.test(f[k]))) return `<div class="field"><label>${l}</label><input type="text" inputmode="none" readonly class="tin" placeholder="--:--" autocomplete="off" name="f_${k}" value="${esc(f[k]?String(f[k]).padStart(5,'0'):'')}"></div>`;
   if(cat==='hotel'&&k==='kind') return `<div class="field"><label>${l}</label><select name="f_kind"><option value="">—</option>${HKIND.map(([v,t])=>`<option value="${v}" ${hkind(f)===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
   return `<div class="field" ${cat==='hotel'&&HK[k]?`data-hk="${HK[k]}"`:''} ${['pnr','seats','coach','cabin','vehicle'].includes(k)&&f.svc!==undefined||['pnr','seats','coach','cabin','vehicle'].includes(k)&&['onibus','trem','maritimo'].includes(cat)?'data-sv="reserva"':''}><label>${l}</label><input type="text" name="f_${k}" value="${esc(f[k]||'')}"></div>`; }).join(''); }
 function syncHK(){ const r=$('#editform'); if(!r) return; const sv=r.querySelector('[name="f_svc"]'); r.querySelectorAll('[data-sv]').forEach(x=>{ x.style.display=sv&&sv.value==='regular'?'none':''; }); const s=r.querySelector('[name="f_kind"]'); const v=s?s.value:''; r.querySelectorAll('[data-hk]').forEach(x=>{ x.style.display=!v||x.dataset.hk===v?'':'none'; }); }
@@ -2605,7 +2625,7 @@ function editSheet(pid,newDay){
    <div class="field"><label>Categoria</label>${optc('cat',a.cat,Object.entries(CAT).map(([k,v])=>[k,ico(k)+' '+v.label,v.color]))}</div>
    <div class="field"><label>Nome</label><input type="text" name="name" value="${esc(a.name)}"></div>
    <div class="field"><label>Cidade</label><input type="text" name="acity" value="${esc(a.city||'')}" placeholder="Ex.: Florença (para viagens com várias cidades)"></div>
-   <div class="two"><div class="field"><label>Dia</label>${sel('day',p.day,DAYS.map(d=>[d.iso,WD[d.wd]+' '+d.n]))}</div><div class="field"><label>Horário no dia</label><input type="time" name="time" value="${esc(p.time)}"></div></div>
+   <div class="two"><div class="field"><label>Dia</label>${sel('day',p.day,DAYS.map(d=>[d.iso,WD[d.wd]+' '+d.n]))}</div><div class="field"><label>Horário no dia</label><input type="text" inputmode="none" readonly class="tin" placeholder="--:--" autocomplete="off" name="time" value="${esc(p.time)}"></div></div>
    <div class="field"><label>Papel no dia</label>${optc('role',p.role,[['fixo','📌 Fixo'],['sug','★ Sugestão principal'],['opc','◌ Opção','var(--muted)']])}</div>
    <div class="field"><label>Etiqueta neste dia (opcional)</label><input type="text" name="tag" value="${esc(p.tag)}" placeholder="Ex.: Plano B, Retirada"><div class="help">Marca curta que vale só para este dia.</div></div>
    <div class="field" data-cats="atracao,outro"><label>Tempo de visita sugerido (opcional)</label><input type="text" name="dur" value="${esc(a.dur||'')}" placeholder="Ex.: 2h30 a 3h"><div class="help">Aparece logo abaixo do nome, no card fechado.</div></div>
@@ -2619,7 +2639,7 @@ function editSheet(pid,newDay){
    <div class="field"><label>Compra antecipada</label>${optc('buy',a.buy,[['na','Não precisa','var(--muted)'],['todo','🎟 A comprar ou reservar','var(--must)'],['done','✔ Já comprado ou reservado','var(--okfill)']])}</div>
    <div class="field"><label>Agendamento</label>${optc('sched',a.sched,[['none','Nenhum','var(--muted)'],['open','∞ Bilhete aberto (sem data)'],['date','📅 Data marcada'],['time','⏰ Horário marcado']])}</div>
    <div id="schedbox"><div class="field"><label>Situação</label>${optc('schedDone',a.schedDone?'1':'0',[['0','A marcar','var(--must)'],['1','Já marcado','var(--okfill)']])}</div>
-   <div class="two"><div class="field" id="fdate"><label id="ldate">Data</label><input type="date" name="schedDate" value="${esc(a.schedDate)}"></div><div class="field" id="ftime"><label id="ltime">Hora</label><input type="time" name="schedTime" value="${esc(a.schedTime)}"></div></div></div>
+   <div class="two"><div class="field" id="fdate"><label id="ldate">Data</label><input type="date" name="schedDate" value="${esc(a.schedDate)}"></div><div class="field" id="ftime"><label id="ltime">Hora</label><input type="text" inputmode="none" readonly class="tin" placeholder="--:--" autocomplete="off" name="schedTime" value="${esc(a.schedTime)}"></div></div></div>
    <div class="help">${CODELBL[a.cat]||'Códigos'}: ${isNew?'salve a atividade e adicione os números direto no card, um por vez (Enter cria cada um).':'ficam no card, em pílulas: digite o título uma vez e cada Enter cria um número.'}</div>
    <div class="field"><label>Prioridade da compra ou reserva</label>${optc('req',a.req||'must',[['must','Obrigatória ou esgota','var(--must)'],['rec','Recomendada','var(--recc)']])}</div>
    <div class="field"><label>Aviso curto (aparece em destaque)</label><input type="text" name="hint" value="${esc(a.hint)}"><div class="help">Texto em destaque no card, por exemplo: levar documento.</div></div>`,(a.buy&&a.buy!=='na')||(a.sched&&a.sched!=='none'))}
@@ -2738,6 +2758,7 @@ document.addEventListener('click',e=>{
     case 'cpfshow': UI.cpf=UI.cpf||{}; UI.cpf[id]=!UI.cpf[id]; render(); break;
     case 'tripedit': tripSheet(); break;
     case 'tripsave': { const r=$('#tripform'); const q=n=>r.querySelector(`[name="${n}"]`).value.trim(); const st=q('start'), en=q('end'); if(!st||!en||en<st){ toast('Confira as datas'); break; } closeSheet(); const la=parseFloat(q('lat').replace(',','.')), lo=parseFloat(q('lon').replace(',','.')); commit({'meta.trip.title':q('title')||'Viagem','meta.trip.sub':q('sub'),'meta.trip.start':st,'meta.trip.end':en,'meta.trip.city':q('city'),'meta.trip.lat':isFinite(la)?la:DEL,'meta.trip.lon':isFinite(lo)?lo:DEL}); toast('Viagem atualizada'); break; }
+    case 'photopos': commit({'meta.trip.photoPos':v}); IDX_LAST=''; setTimeout(tripIndexSync,300); toast('Enquadramento salvo'); break;
     case 'photodel': stDel(trip().photoPath); commit({'meta.trip.photo':DEL,'meta.trip.photoPath':DEL}); toast('Foto padrão'); break;
     case 'toggle': UI.open.has(pid)?UI.open.delete(pid):UI.open.add(pid); render(); break;
     case 'done': { const p=S.plan[pid]; commit({['plan.'+pid+'.done']:!p.done}); break; }
@@ -2824,6 +2845,27 @@ document.addEventListener('click',e=>{
     case 'tripgo': if(v&&v!==tripKey()){ try{ localStorage.setItem('voyager_trip',v); }catch(e){} location.reload(); } break;
   }
 });
+
+/* ===== Seletor de horário (hora e minuto em grade; ±1 min para horários quebrados) ===== */
+const TPK={el:null,inp:null,h:null,m:null};
+function tpkOpen(inp){ TPK.inp=inp; const m=String(inp.value||'').match(/^(\d{1,2}):(\d{2})/); TPK.h=m?+m[1]:null; TPK.m=m?+m[2]:null;
+  let el=$('#tpk'); if(!el){ el=document.createElement('div'); el.id='tpk'; document.body.appendChild(el);
+    el.addEventListener('click',e=>{ if(e.target===el){ tpkClose(); return; } const b=e.target.closest('button'); if(!b) return; e.preventDefault(); e.stopPropagation(); const k=b.dataset.k, v=b.dataset.v;
+      if(k==='h'){ TPK.h=+v; if(TPK.m==null) TPK.m=0; } else if(k==='m'){ TPK.m=+v; if(TPK.h==null) TPK.h=12; }
+      else if(k==='d'){ if(TPK.h==null){ TPK.h=12; TPK.m=0; } let t=TPK.h*60+TPK.m+(+v); t=(t+1440)%1440; TPK.h=Math.floor(t/60); TPK.m=t%60; }
+      else if(k==='ok'){ tpkSet(TPK.h==null?'':pad2(TPK.h)+':'+pad2(TPK.m)); return; } else if(k==='clr'){ tpkSet(''); return; } else if(k==='x'){ tpkClose(); return; }
+      tpkPaint(); }); }
+  TPK.el=el; const lab=(inp.closest('.field,.prow')||{}).querySelector?((inp.closest('.field,.prow').querySelector('label')||{}).textContent||'Horário'):'Horário'; TPK.lab=lab; tpkPaint(); el.classList.add('on'); }
+function tpkPaint(){ const h=TPK.h, m=TPK.m; const g=(k,arr,cur)=>arr.map(x=>`<button type="button" data-k="${k}" data-v="${x}" class="${cur===x?'on':''}">${pad2(x)}</button>`).join('');
+  const mins=[0,5,10,15,20,25,30,35,40,45,50,55]; const mOdd=m!=null&&!mins.includes(m);
+  TPK.el.innerHTML=`<div class="tpb" role="dialog" aria-label="Escolher horário"><div class="tph"><b>${esc(TPK.lab)}</b><div class="tpv"><span>${h==null?'--':pad2(h)}</span>:<span>${m==null?'--':pad2(m)}</span></div></div>
+  <div class="tpl">Hora</div><div class="tpg">${g('h',Array.from({length:24},(_,i)=>i),h)}</div>
+  <div class="tpl">Minuto${mOdd?' · '+pad2(m):''}</div><div class="tpg">${g('m',mins,m)}</div>
+  <div class="tpf"><button type="button" data-k="d" data-v="-1">−1 min</button><button type="button" data-k="d" data-v="1">+1 min</button><span style="flex:1"></span><button type="button" data-k="clr">Limpar</button></div>
+  <div class="btns"><button type="button" class="btn" data-k="x">Cancelar</button><button type="button" class="btn pri" data-k="ok">Definir</button></div></div>`; }
+function tpkSet(v){ const i=TPK.inp; tpkClose(); if(!i) return; if(i.value===v) return; i.value=v; i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); }
+function tpkClose(){ if(TPK.el) TPK.el.classList.remove('on'); }
+document.addEventListener('click',e=>{ const i=e.target.closest&&e.target.closest('input.tin'); if(i){ e.preventDefault(); i.blur(); tpkOpen(i); } },true);
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='importfile'){ const fl=el.files[0]; if(!fl) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.acts||!d.plan) throw new Error('arquivo inválido'); replaceAll(d); toast('Backup importado'); }catch(err){ toast('Não foi possível importar: '+err.message); } }; r.readAsText(fl); return; }
@@ -2865,6 +2907,7 @@ function normalizeUpd(upd){
 }
 let migrating=false;
 const DATA_PATCHES=[
+ {id:'foto-enquadramento',trip:'gramado-2026',run(){ return (S.meta.trip||{}).photoPos?{}:{'meta.trip.photoPos':'15%'}; }},
  {id:'carro-hora-local',run(){ const u={};
    /* separa "09:30h - Av. ..." em hora (campo de hora) e local */
    const split=v=>{ const m=String(v||'').match(/^\s*(\d{1,2})[:h](\d{2})?\s*h?\s*[,\-–·]*\s*(.*)$/); return m?[String(m[1]).padStart(2,'0')+':'+(m[2]||'00'),m[3].replace(/^[,\-–·\s]+/,'').trim()]:null; };
