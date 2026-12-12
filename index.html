@@ -729,6 +729,8 @@ nav.nav .fab .ico svg{width:28px;height:28px;stroke-width:2.2}
 .xgrp summary b,.xgrp .exr b{white-space:nowrap}
 .xgrp .exr{padding:9px 12px;width:100%}
 .xctl .seg{flex:1 1 100%}
+
+.extop b,.exr b,.exday span,.dsum b,.spent,.xgrp summary b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2320,7 +2322,7 @@ function parseBRL(x){
   const n=parseFloat(t); return isFinite(n)&&n>0? Math.round(n*100)/100 : 0;
 }
 const fmtNum = n => n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtBRL = n => 'R$ '+fmtNum(n||0);
+const fmtBRL = n => 'R$\u00a0'+fmtNum(n||0); /* espaço que não quebra: R$ e valor sempre na mesma linha */
 const dayKey = iso => 'd'+String(iso).replace(/-/g,'');
 const EXCAT=new Proxy({},{get:(_,c)=>exK(CARDX[c]||'outros')[2]});
 function firstDay(id){ const pl=actPlacements(id); return pl.length? pl[0][1].day : ''; }
@@ -2466,8 +2468,8 @@ function despesasHTML(){
   } else {
     let days=DAYS.map(d=>[d.iso,sumV(L.filter(x=>x.day===d.iso))]).filter(([,v])=>v>0);
     if(UI.exS&&UI.exS!=='data') days.sort(byV);
-    days.forEach(([iso,v])=>{ h+=`<div class="exday"><span>${dayShort(iso)}</span><span>${fmtBRL(v)}</span></div>`+L.filter(x=>x.day===iso).sort(so).map(x=>exRow(x,'dia')).join(''); });
-    const orphan=L.filter(x=>!DAYS.some(d=>d.iso===x.day)); if(orphan.length) h+=`<div class="exday"><span>Fora do roteiro</span><span>${fmtBRL(sumV(orphan))}</span></div>`+orphan.sort(so).map(x=>exRow(x,'dia')).join('');
+    days.forEach(([iso,v])=>{ const R=L.filter(x=>x.day===iso); h+=`<details class="xgrp" ${UI.exOpen&&UI.exOpen['d'+iso]?'open':''} data-xg="d${iso}"><summary><span class="grow">${dayShort(iso)}<small>${R.length} lançamento${R.length>1?'s':''}</small></span><b>${fmtBRL(v)}</b></summary>${R.sort(so).map(x=>exRow(x,'dia')).join('')}</details>`; });
+    const orphan=L.filter(x=>!DAYS.some(d=>d.iso===x.day)); if(orphan.length) h+=`<details class="xgrp" data-xg="dfora"><summary><span class="grow">Fora do roteiro</span><b>${fmtBRL(sumV(orphan))}</b></summary>${orphan.sort(so).map(x=>exRow(x,'dia')).join('')}</details>`;
   }
   return h+'<p class="help" style="margin-top:8px">Cards do roteiro entram pela categoria do card. Combustível, pedágio e estacionamento vão para o carro alugado enquanto ele estiver com vocês.</p>';
 }
