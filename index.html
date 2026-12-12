@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --snow:#EEF2F3; --paper:#FFFFFF; --field:#FFFFFF; --soft:#EDF1F2; --soft2:#F4F7F8; --track:#DDE6E8;
@@ -28,8 +28,8 @@
   --bad:#B3263E; --badbg:#FCE3E7; --info:#22508F; --infobg:#E2EBF8; --slate:#3E5260; --slatebg:#E6ECF0;
   --c-voo:#0E7490; --c-carro:#A3213F; --c-hotel:#8A6A00; --c-atracao:#A21CAF; --c-refeicao:#C2410C; --c-outro:#475569;
   --shadow:0 6px 18px rgba(18,38,42,.08);
-  --serif:'DM Serif Display',Georgia,'Times New Roman',serif; --serifw:400;
-  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --serifw:700;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   color-scheme:light;
 }
 /* Tema escuro: Painel Noturno */
@@ -44,8 +44,8 @@
   --bad:#FF8A9B; --badbg:#3A1A21; --info:#A9C8F5; --infobg:#1B2E4A; --slate:#C8D3DE; --slatebg:#2B3440;
   --c-voo:#22D3EE; --c-carro:#BE3455; --c-hotel:#C9A227; --c-atracao:#E879F9; --c-refeicao:#EF6A4C; --c-outro:#94A3B8;
   --shadow:none;
-  --serif:'DM Serif Display',Georgia,'Times New Roman',serif; --serifw:400;
-  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --serifw:700;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -638,6 +638,57 @@ nav.nav .fab .ico{color:#1A1405;width:28px;height:28px}
 nav.nav .fab .ico svg{width:28px;height:28px;stroke-width:2.2}
 .dexp .db .ico{width:18px;height:18px;margin-right:4px;vertical-align:-3px}.dexp .db .ico svg{width:17px;height:17px}
 .mapb .ico{color:var(--info)}
+
+/* ===== v21: Plus Jakarta, quarto na linha, lista piscante, selos do voo, bagagens em lista, linha do dia ===== */
+.qr{position:relative}
+.qr.live:before,.qr.evt:before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--c)}
+.qr.live:before{animation:qbar 1.6s ease-in-out infinite}
+.qr.live{background:color-mix(in srgb,var(--c) 9%,transparent)}
+@keyframes qbar{50%{opacity:.2}}
+.qtag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 7px;background:var(--c);color:#111;margin-left:6px;vertical-align:2px}
+.qr.qh{display:flex;align-items:center;gap:6px;padding:0 12px 0 0}
+.qh .qrb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 0 9px 12px;text-align:left;color:inherit}
+.rmi{display:flex;gap:8px;flex:none}
+.rmi label{display:flex;flex-direction:column;align-items:flex-end;cursor:text}
+.rmi small{font-size:9.5px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.rmi input{width:5.2ch;border:0;border-bottom:1.5px dashed transparent;background:transparent;color:var(--ink);text-align:right;font:700 17px var(--sans);padding:0}
+.rmi input:placeholder-shown{border-bottom-color:var(--line)}
+.rmi input:focus{outline:none;border-bottom-color:var(--c-hotel)}
+.cbody .rmi{justify-content:flex-start;margin:6px 0 2px}.cbody .rmi label{align-items:flex-start}.cbody .rmi input{text-align:left}
+@media (prefers-reduced-motion:reduce){.qr.live:before,.dchip.today,.dchip.today.on{animation:none}}
+.sels{display:flex;gap:6px;margin:6px 0 8px}
+.sels>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px;padding:7px 8px;min-height:52px;justify-content:center}
+.sels small{font-size:9.5px;letter-spacing:.14em;font-weight:800;opacity:.75}
+.sels b{font:800 18px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+.sel1{background:var(--c-voo);color:#04222a}
+.sel1.off{background:transparent;border:1.5px dashed var(--c-voo);color:var(--ink)}
+.sel1 input{width:100%;border:0;background:transparent;text-align:center;font:800 17px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:inherit;text-transform:uppercase}
+.sel2{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.bagl{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:10px 0}
+.bgh{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--c-voo) 22%,var(--paper));border-bottom:1px solid color-mix(in srgb,var(--c-voo) 45%,transparent);color:color-mix(in srgb,var(--c-voo) 75%,var(--ink))}
+.bgh .ico{color:inherit;width:18px;height:18px}.bgh .ico svg{width:16px;height:16px}
+.bgr{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.bgr+.bgr{border-top:1px solid var(--line)}
+.bgr .ico{color:var(--c-voo)}
+.bgr.none{opacity:.5}
+.bgr .t{flex:1;font-size:13.5px;font-weight:700}.bgr .t small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.bgr .v{text-align:right;font-weight:800;font-size:16px}.bgr .v small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mhd{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:-4px 0 10px}
+.metro{margin-bottom:8px}
+.mst{display:flex;align-items:center;gap:10px;min-height:40px}
+.mst .tm,.msg .tm{width:42px;flex:none;font-size:12px;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.mst .nd{width:22px;flex:none;display:grid;place-items:center}
+.mst .nd i{width:18px;height:18px;border-radius:50%;background:var(--snow);border:4px solid var(--k)}
+.mst.ok .nd i{background:var(--k)}
+.mst.ok .tx b{text-decoration:line-through;opacity:.7}
+.mst .tx{flex:1;min-width:0}.mst .tx b{display:block;font-size:14px;line-height:1.2}
+.mst .tx small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{display:flex;align-items:center;gap:10px}
+.msg .ln{width:22px;flex:none;align-self:stretch;display:flex;justify-content:center}
+.msg .ln i{width:6px;border-radius:3px}
+.msg .d{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.msg .d em{font-style:normal}
+.mmode{min-height:30px;font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:0 8px}
 </style>
 </head>
 <body>
@@ -984,11 +1035,11 @@ const CAT={
   outro:{label:'Outro',icon:'📌',color:'var(--c-outro)',svg:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0ZM12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6'}
 };
 const TRANSP=['voo','carro','onibus','trem','maritimo']; const ROUTE=['voo','onibus','trem','maritimo'];
-const IC={cal:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',pend:'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8',info:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 16v-4M12 8h.01',mais:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',plus:'M12 5v14M5 12h14',msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',map:'M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15',receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM8 8h8M8 12h8M8 16h5',wallet:'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',key:'M2.6 18.4A2 2 0 0 0 2 19.8V22h3v-2h2v-2h2l1.4-1.4a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01',tix:'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2',go:'M9 18l6-6-6-6'};
+const IC={metro:'M8 3h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM4 11h16M8 15h.01M16 15h.01M7 22l2-3M17 22l-2-3',lug:'M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14M10 20h4M6 20v1M18 20v1',brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',pack:'M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 10h8M8 18h8M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2',cal:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',pend:'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8',info:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 16v-4M12 8h.01',mais:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',plus:'M12 5v14M5 12h14',msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',map:'M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15',receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM8 8h8M8 12h8M8 16h5',wallet:'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',key:'M2.6 18.4A2 2 0 0 0 2 19.8V22h3v-2h2v-2h2l1.4-1.4a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01',tix:'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2',go:'M9 18l6-6-6-6'};
 const icn = k => `<span class="ico icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IC[k]||''}"/></svg></span>`;
 const ico = k => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${(CAT[k]||CAT.outro).svg}"/></svg></span>`;
 const FIELDS={
-  voo:[['airline','Companhia'],['from','Origem (aeroporto)'],['to','Destino (aeroporto)'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['flightNo','Nº do voo'],['legs','Trechos (ex.: SDU 06:30 → GRU 07:45; GRU 09:10 → POA 11:20)'],['seats','Assentos'],['bagHoldQty','Bagagem de porão: quantidade (família)'],['bagHoldKg','Porão: peso total admitido (kg)'],['bagCabQty','Bagagem de cabine: quantidade (família)'],['bagCabKg','Cabine: peso por pessoa (kg)'],['bagHandQty','Item pessoal: quantidade (família)'],['bagHandKg','Item pessoal: peso por pessoa (kg)']],
+  voo:[['pnr','Localizador (código da reserva)'],['airline','Companhia'],['from','Origem (aeroporto)'],['to','Destino (aeroporto)'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['flightNo','Nº do voo'],['legs','Trechos (ex.: SDU 06:30 → GRU 07:45; GRU 09:10 → POA 11:20)'],['seats','Assentos'],['bagHoldQty','Bagagem de porão: quantidade (família)'],['bagHoldKg','Porão: peso total admitido (kg)'],['bagCabQty','Bagagem de cabine: quantidade (família)'],['bagCabKg','Cabine: peso por pessoa (kg)'],['bagHandQty','Item pessoal: quantidade (família)'],['bagHandKg','Item pessoal: peso por pessoa (kg)']],
   onibus:[['company','Empresa'],['from','Origem'],['to','Destino'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['number','Linha ou nº'],['seats','Poltronas']],
   trem:[['company','Empresa'],['from','Origem'],['to','Destino'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['number','Trem ou nº'],['seats','Assentos']],
   maritimo:[['company','Empresa'],['from','Origem'],['to','Destino'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['number','Embarcação ou nº'],['seats','Cabine ou assentos']],
@@ -1307,15 +1358,31 @@ function stayActs(iso,cats){
     out.push({a,pid:pl[0],p:pl[1],lab,st,en}); });
   return out.sort((x,y)=>(x.lab==='Check-out'||x.lab==='Devolução'?0:1)-(y.lab==='Check-out'||y.lab==='Devolução'?0:1));
 }
-function roomHTML(a){ const f=a.f||{}; const ed=UI.lockEd===a.id||!f.lockCode;
-  return `<div class="rkey" data-noexp><label class="plate"><small>QUARTO</small><input class="hfld" data-id="${a.id}" data-k="roomNo" value="${esc(f.roomNo||'')}" placeholder="—" maxlength="8" autocomplete="off" aria-label="Número do quarto"></label><div class="pad"><small>${icn('key')}Senha da fechadura</small>${ed?`<input class="hfld kin" data-id="${a.id}" data-k="lockCode" value="${esc(f.lockCode||'')}" placeholder="toque para digitar" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Senha da fechadura">`:`<button class="keys" data-act="locked" data-id="${a.id}" aria-label="Editar senha">${[...String(f.lockCode)].map(k=>`<i>${esc(k)}</i>`).join('')}</button>`}</div></div>`; }
+/* B5: quarto e senha dentro da linha (editáveis sem abrir o card) */
+function roomInline(a){ const f=a.f||{};
+  return `<div class="rmi" data-noexp><label><small>QTO</small><input class="hfld" data-id="${a.id}" data-k="roomNo" value="${esc(f.roomNo||'')}" placeholder="—" maxlength="8" autocomplete="off" aria-label="Número do quarto"></label><label><small>SENHA</small><input class="hfld" data-id="${a.id}" data-k="lockCode" value="${esc(f.lockCode||'')}" placeholder="—" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Senha da fechadura"></label></div>`; }
+const hm=t=>{ const m=String(t||'').match(/(\d{1,2})[:h](\d{2})/); return m? (+m[1])*60+(+m[2]) : null; };
+const nowM=()=>{ const d=new Date(); return d.getHours()*60+d.getMinutes(); };
+/* E3: lista rápida. Eventos do dia (voo, carro retirada/devolução, check-in/out) piscam até serem
+   marcados como feitos; fica na frente o próximo pelo horário marcado no roteiro. */
 function quickHTML(iso,list){
-  const b=[]; const row=(c,ic,t,sub,v,vl,attrs,tag)=>`<${tag||'button'} class="qr" style="--c:${c}" ${attrs}>${ic}<span class="t">${t}<small>${sub}</small></span><span class="v">${vl?`<small>${vl}</small>`:''}${v}</span></${tag||'button'}>`;
-  stayActs(iso,['hotel']).forEach(x=>{ const f=x.a.f||{}; b.push(`<div class="qh" style="--c:${CAT.hotel.color}">${row(CAT.hotel.color,ico('hotel'),esc(x.a.name),x.lab+(f.checkout&&x.lab!=='Check-out'?' · saída '+esc(f.checkout):''),icn('go'),'',`data-act="qopen" data-pid="${x.pid}"`)}${roomHTML(x.a)}</div>`); });
-  stayActs(iso,['carro']).forEach(x=>{ const f=x.a.f||{}; b.push(row(CAT.carro.color,ico('carro'),esc(x.a.name),x.lab+(f.model?' · '+esc(f.model):''),f.plate?esc(f.plate):icn('go'),f.plate?'placa':'',`data-act="qopen" data-pid="${x.pid}"`)); });
-  const tk=ticketItems(iso,list).length; if(tk) b.push(row('var(--gold)',icn('tix'),'Ingressos do dia','com código ou reserva',tk,tk>1?'itens':'item',`data-act="tickets" data-day="${iso}"`));
-  if(list&&list.length) b.push(row('var(--okfill)',icn('msg'),'Resumo do dia','Texto para o WhatsApp',icn('go'),'',`data-act="daytext" data-day="${iso}"`));
-  const r=routeURL(iso,list); if(r) b.push(row('var(--info)',icn('map'),'Rota do dia','Abrir no Google Maps',r.n,'paradas',`href="${r.url}" target="_blank" rel="noopener"`,'a'));
+  const td=todayISO(); const ev=[], st=[];
+  const passed=t=>{ if(iso<td) return true; if(iso>td) return false; const m=hm(t); return m!=null&&m<nowM(); };
+  const push=(o)=>{ (o.event?ev:st).push(o); };
+  placements(iso).forEach(([pid,p])=>{ const a=S.acts[p.act]; if(a.cat!=='voo') return; const f=a.f||{};
+    push({event:true,done:p.done,time:p.time||f.dep,html:(live,tag)=>`<button class="qr ${live}" style="--c:${CAT.voo.color}" data-act="qopen" data-pid="${pid}">${ico('voo')}<span class="t">${esc(f.flightNo?'Voo '+f.flightNo:a.name)}${tag}<small>${esc([f.from&&f.to?f.from+' → '+f.to:'',f.pnr?'loc. '+f.pnr:''].filter(Boolean).join(' · ')||a.name)}</small></span><span class="v"><small>${p.done?'feito':'embarque'}</small>${esc(p.time||f.dep||'—')}</span></button>`}); });
+  stayActs(iso,['hotel']).forEach(x=>{ const f=x.a.f||{}; const e=x.p.day===iso&&x.lab!=='Hospedado';
+    push({event:e,done:e&&x.p.done,time:x.p.time,html:(live,tag)=>`<div class="qr qh ${live}" style="--c:${CAT.hotel.color}"><button class="qrb" data-act="qopen" data-pid="${x.pid}">${ico('hotel')}<span class="t">${esc(x.a.name)}${tag}<small>${x.lab}${e&&x.p.time?' · '+esc(x.p.time):f.checkout&&x.lab!=='Check-out'?' · saída '+esc(f.checkout):''}</small></span></button>${roomInline(x.a)}</div>`}); });
+  stayActs(iso,['carro']).forEach(x=>{ const f=x.a.f||{}; const e=x.p.day===iso&&x.lab!=='Alugado';
+    push({event:e,done:e&&x.p.done,time:x.p.time,html:(live,tag)=>`<button class="qr ${live}" style="--c:${CAT.carro.color}" data-act="qopen" data-pid="${x.pid}">${ico('carro')}<span class="t">${e?(x.lab==='Devolução'?'Devolver carro':'Retirar carro'):esc(x.a.name)}${tag}<small>${esc([e?x.a.name:x.lab,e&&x.p.time?'às '+x.p.time:''].filter(Boolean).join(' · '))}</small></span><span class="v"><small>placa</small>${esc(f.plate||'—')}</span></button>`}); });
+  const live=ev.filter(o=>!o.done), dn=ev.filter(o=>o.done);
+  const tk=(o)=>hm(o.time)==null?9999:hm(o.time);
+  const front=live.filter(o=>!passed(o.time)).sort((a,b)=>tk(a)-tk(b)), late=live.filter(o=>passed(o.time)).sort((a,b)=>tk(a)-tk(b));
+  const blink=iso<=td;
+  const b=[...front,...late].map((o,i)=>o.html(blink?'live':'evt',`<span class="qtag">${i===0&&front.includes(o)?'agora':'hoje'}</span>`))
+    .concat(st.concat(dn).map(o=>o.html('','')));
+  const n=ticketItems(iso,list).length; if(n) b.push(`<button class="qr" style="--c:var(--gold)" data-act="tickets" data-day="${iso}">${icn('tix')}<span class="t">Ingressos do dia<small>com código ou reserva</small></span><span class="v"><small>${n>1?'itens':'item'}</small>${n}</span></button>`);
+  if(list&&list.length) b.push(`<button class="qr" style="--c:var(--okfill)" data-act="metro" data-day="${iso}">${icn('metro')}<span class="t">Resumo do dia<small>Linha do dia · enviar no WhatsApp</small></span><span class="v">${icn('go')}</span></button>`);
   return b.length?`<div class="quick">${b.join('')}</div>`:'';
 }
 function quickSheet(pid){
@@ -1341,6 +1408,9 @@ const TKT=['bilhete','embarque','ingresso','voucher'];
 function fileOfCode(a,c){ if(!c.who) return null; return filesOf(a.files).find(x=>x.viajante===c.who&&TKT.includes(x.tipo))||null; }
 function matchTrav(name){ const nm=String(name||'').toLowerCase().trim(); if(!nm) return null; const tv=travelers(); const first=x=>x.nome.toLowerCase().split(' ')[0];
   return tv.find(x=>nm.split(/\s+/).includes(first(x)))||tv.find(x=>nm.includes(x.nome.toLowerCase()))||null; }
+function pnrHTML(a){ const f=a.f||{};
+  const pnr=f.pnr?`<button class="sel1" data-act="copytxt" data-v="${esc(f.pnr)}" aria-label="Copiar localizador"><small>LOCALIZADOR</small><b>${esc(f.pnr)}</b></button>`:`<label class="sel1 off"><small>LOCALIZADOR</small><input class="hfld" data-id="${a.id}" data-k="pnr" placeholder="adicionar" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Localizador"></label>`;
+  return `<div class="sels">${pnr}${f.flightNo?`<button class="sel2" data-act="copytxt" data-v="${esc(f.flightNo)}"><small>VOO</small><b>${esc(f.flightNo)}</b></button>`:''}</div>`; }
 function paxHTML(a){
   const tv=travelers(); if(!tv.length) return ''; const fl=filesOf(a.files); const seat=a.seat||{}; const lbl=a.cat==='voo'?'Assento':'Poltrona';
   const mk=(t,k,ico,nm)=>{ const f=fl.find(x=>x.viajante===t.id&&x.tipo===k);
@@ -1447,6 +1517,60 @@ function dayText(iso){
   if(alt.length) out.push('', '_Opções e planos B:_', ...alt.map(([,p])=>{ const a=S.acts[p.act]; return '◌ '+(p.time?p.time+' · ':'')+a.name+(p.tag?' ('+p.tag+')':''); }));
   const n=dayNote(iso); if(n&&n.trim()) out.push('', '📝 '+n.replace(/\*\*/g,'*').trim());
   return out.join('\n');
+}
+/* ===== Coordenadas e linha do dia (metrô) =====
+   Coordenadas: link/texto com lat,lng → senão OpenStreetMap (Nominatim, grátis, 1 consulta/s).
+   Distância: a pé e carro pela malha viária real (OSRM/FOSSGIS); avião, trem e barco em linha reta. */
+function geoKey(a,p){ return a.cat==='carro'? (/^dev/i.test((p&&p.tag)||'')?'d':'p') : 'm'; }
+function geoQ(a,p){ const f=a.f||{}; const city=a.city||trip().city||'';
+  if(a.cat==='carro') return geoKey(a,p)==='d'?(f.dropoff||f.pickup||''):(f.pickup||'');
+  if(a.cat==='voo') return f.from?('Aeroporto '+f.from):'';
+  if(a.mapq&&a.mapq!=='-') return a.mapq;
+  return f.address? f.address : (a.name.replace(/\s*\(.*?\)\s*/g,' ').trim()+(city?' '+city:'')); }
+function geoOf(a,p){ const g=(a.geo||{})[geoKey(a,p)]; return g&&g.q===geoQ(a,p)?g:null; }
+const GEOQ=[]; let geoBusy=false, geoLast=0;
+function geocode(a,p){ const q=geoQ(a,p); if(!q||geoOf(a,p)) return; const k=geoKey(a,p);
+  if(GEOQ.some(x=>x.id===a.id&&x.k===k)) return; GEOQ.push({id:a.id,k,q}); geoRun(); }
+async function geoRun(){ if(geoBusy) return; geoBusy=true;
+  while(GEOQ.length){ const it=GEOQ.shift(); let r=null;
+    const m=it.q.match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);
+    if(m) r={lat:+m[1],lng:+m[2],src:'texto'};
+    else { const w=1100-(Date.now()-geoLast); if(w>0) await new Promise(ok=>setTimeout(ok,w)); geoLast=Date.now();
+      try{ const j=await (await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=pt-BR&q='+encodeURIComponent(it.q))).json();
+        if(j&&j[0]) r={lat:+j[0].lat,lng:+j[0].lon,src:'osm'}; }catch(e){ console.warn('geo',e); } }
+    commit({['acts.'+it.id+'.geo.'+it.k]: r?Object.assign(r,{q:it.q}):{q:it.q,miss:true}}); if(UI.metro&&$('#sheet .metro')) metroSheet(UI.metro,true); }
+  geoBusy=false; }
+const MODES=[['pe','A pé'],['carro','Carro'],['aviao','Avião'],['trem','Trem'],['barco','Barco']];
+const LEGC={};
+function hav(A,B){ const R=6371, r=x=>x*Math.PI/180; const dl=r(B.lat-A.lat), dn=r(B.lng-A.lng); const h=Math.sin(dl/2)**2+Math.cos(r(A.lat))*Math.cos(r(B.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function legMode(pa,aa,pb,ab,A,B){ if(pb.mode) return pb.mode; if(aa.cat==='voo'&&ab.cat==='voo') return 'aviao'; if(A&&B&&hav(A,B)<1.2) return 'pe'; return 'carro'; }
+function legGet(A,B,mode){ const k=[A.lat,A.lng,B.lat,B.lng,mode].map(x=>typeof x==='number'?x.toFixed(4):x).join('|');
+  if(LEGC[k]) return LEGC[k].km!=null?LEGC[k]:null;
+  const line=hav(A,B);
+  if(['aviao','trem','barco'].includes(mode)){ const v={aviao:650,trem:80,barco:25}[mode]; LEGC[k]={km:line,min:line/v*60+(mode==='aviao'?40:0),est:true}; return LEGC[k]; }
+  LEGC[k]={km:null}; const prof=mode==='pe'?'routed-foot/route/v1/foot':'routed-car/route/v1/driving';
+  fetch(`https://routing.openstreetmap.de/${prof}/${A.lng},${A.lat};${B.lng},${B.lat}?overview=false`).then(r=>r.json()).then(j=>{
+    const rt=j&&j.routes&&j.routes[0]; LEGC[k]= rt?{km:rt.distance/1000,min:rt.duration/60}:{km:line*1.3,min:line*1.3/(mode==='pe'?4.5:45)*60,est:true};
+    if(UI.metro) metroSheet(UI.metro,true); }).catch(()=>{ LEGC[k]={km:line*1.3,min:line*1.3/(mode==='pe'?4.5:45)*60,est:true}; if(UI.metro) metroSheet(UI.metro,true); });
+  return null; }
+const fkm=k=>k<1?Math.round(k*1000)+' m':(k<10?k.toFixed(1).replace('.',','):Math.round(k))+(k<1?'':' km');
+const fmn=m=>m<60?Math.max(1,Math.round(m))+' min':Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0');
+function metroSheet(iso,refresh){
+  UI.metro=iso; const L=placements(iso).filter(([,p])=>p.role==='fixo');
+  L.forEach(([,p])=>geocode(S.acts[p.act],p));
+  let tot=0, h='';
+  L.forEach(([pid,p],i)=>{ const a=S.acts[p.act]; const cat=CAT[a.cat]||CAT.outro; const f=a.f||{};
+    if(i){ const [ppid,pp]=L[i-1]; const pa=S.acts[pp.act]; const A=geoOf(pa,pp), B=geoOf(a,p); const md=legMode(pp,pa,p,a,A,B);
+      const lg=(A&&B&&!A.miss&&!B.miss)?legGet(A,B,md):null; if(lg) tot+=lg.km;
+      const gap=lg?Math.round(14+20*Math.log(1+lg.km)):30;
+      const why=!A||!B?'localizando…':(A.miss||B.miss)?'sem localização':'calculando…';
+      h+=`<div class="msg" style="height:${Math.max(gap,30)}px"><span class="tm"></span><span class="ln"><i style="background:${cat.color}"></i></span><span class="d"><select class="mmode" data-pid="${pid}" aria-label="Deslocamento">${MODES.map(([k,l])=>`<option value="${k}" ${k===md?'selected':''}>${l}</option>`).join('')}</select><em>${lg?(lg.est?'≈ ':'')+fkm(lg.km)+' · '+fmn(lg.min):why}</em></span></div>`; }
+    const sub=a.cat==='voo'?[f.from&&f.to?f.from+' → '+f.to:'',f.pnr?'loc. '+f.pnr:''].filter(Boolean).join(' · '):a.cat==='hotel'?[p.tag||'',f.roomNo?'qto '+f.roomNo:''].filter(Boolean).join(' · '):(p.tag||f.address||'');
+    h+=`<div class="mst ${p.done?'ok':''}" style="--k:${cat.color}"><span class="tm">${esc(p.time||'')}</span><span class="nd"><i></i></span><span class="tx"><b>${esc(a.name)}</b><small>${esc(sub)}</small></span></div>`; });
+  const body=`<h3 data-back="metro">${icn('metro')} Linha do dia · ${dayShort(iso)}</h3><div class="mhd"><span>${L.length} estações${tot?' · '+fkm(tot):''}</span><span>espaço cresce com o log da distância</span></div>${L.length?`<div class="metro">${h}</div>`:'<p class="help">Nenhuma atividade fixa neste dia.</p>'}
+  <div class="btns"><button class="btn pri" data-act="metrotxt" data-day="${iso}">Texto para o WhatsApp</button><button class="btn" data-act="sheetclose">Fechar</button></div>`;
+  if(refresh){ const sh=$('#sheet'); if(!sh||!sh.querySelector('.metro')) return; const y=sh.scrollTop; sheetPaint(body); sh.scrollTop=y; return; }
+  openSheet(body);
 }
 function dayTextSheet(iso){
   const t=dayText(iso);
@@ -1844,7 +1968,7 @@ function codeHTML(a){
   const groups=[]; L.forEach(x=>{ let g=groups.find(y=>y.t===(x.t||'')); if(!g){ g={t:x.t||'',L:[]}; groups.push(g); } g.L.push(x); });
   const titles=[...new Set(L.map(x=>x.t).filter(Boolean))];
   UI.cpt=UI.cpt||{}; const curT=UI.cpt[a.id]!=null?UI.cpt[a.id]:(L.length?L[L.length-1].t||'':'');
-  return `<div class="codeline" data-noexp><label>${lbl}${L.length>1?` · ${L.length}`:''}</label>${ROUTE.includes(a.cat)?paxHTML(a):''}
+  return `<div class="codeline" data-noexp><label>${lbl}${L.length>1?` · ${L.length}`:''}</label>${a.cat==='voo'?pnrHTML(a):''}${ROUTE.includes(a.cat)?paxHTML(a):''}
    ${groups.map(g=>`<div class="cg">${g.t?`<div class="cgt">${esc(g.t)} · ${g.L.length}</div>`:''}<div class="cpills">${g.L.map(x=>`<span class="cpill"><button class="cpv" data-act="cpedit" data-id="${a.id}" data-v="${esc(x.id)}">${codeWho(x)?`<small>${esc(codeWho(x))}</small>`:''}<code>${esc(x.v)}</code></button>${(()=>{ const ff=ROUTE.includes(a.cat)?null:fileOfCode(a,x); return ff?`<a class="cpo" href="${esc(ff.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(tipoInfo(FTIPOS,ff.tipo)[2])}">${tipoInfo(FTIPOS,ff.tipo)[1]}</a>`:''; })()}<button class="cpc" data-act="copytxt" data-v="${esc(x.v)}" aria-label="Copiar">📋</button></span>`).join('')}</div></div>`).join('')}
    ${ticketChipsHTML(a)}
    <div class="cadd"><input class="cpt" data-id="${a.id}" list="cptl-${a.id}" value="${esc(curT)}" placeholder="Título (ex.: Planetário)" autocomplete="off"><input class="cpn" data-id="${a.id}" placeholder="${a.cat==='voo'?'Localizador':'Nº'} e Enter" autocomplete="off" spellcheck="false" enterkeyhint="enter"><button class="btn" data-act="cpadd" data-id="${a.id}" aria-label="Adicionar">＋</button><datalist id="cptl-${a.id}">${titles.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>`;
@@ -1871,7 +1995,7 @@ function cardHTML(pid,p,i,list){
   const rainA = UI.rain && !p.done && a.cat==='atracao' && a.cover==='a';
   let h=`<article class="card cat-${a.cat} role-${p.role} st-${cardStatus(a,p)} ${p.done?'done':''} ${sib?'sibdone':''} ${rainA?'rain-a':''}" style="--c:${cat.color}" data-pid="${pid}">
   <div class="chead">${ico(a.cat)}<span>${cat.label}${p.tag?` · ${esc(p.tag)}`:''}</span><span class="grow"></span><span class="pill ${p.role}">${ROLE[p.role]||''}</span>${p.time?`<span class="time">${esc(p.time)}</span>`:''}</div>
-  <div class="cbody" data-act="toggle" data-pid="${pid}"><div class="main"><h3 class="cname">${esc(a.name)}</h3>${durHTML(a)}${subHTML(a,p)}${a.cat==='hotel'?roomHTML(a):''}${chipsHTML(a,p)}${spendHTML(a,p)}${ROUTE.includes(a.cat)?'':codeHTML(a)}</div>
+  <div class="cbody" data-act="toggle" data-pid="${pid}"><div class="main"><h3 class="cname">${esc(a.name)}</h3>${durHTML(a)}${subHTML(a,p)}${a.cat==='hotel'?roomInline(a):''}${chipsHTML(a,p)}${spendHTML(a,p)}${ROUTE.includes(a.cat)?'':codeHTML(a)}</div>
   <div class="side"><button class="chk" data-act="done" data-pid="${pid}" aria-label="${p.done?'Desmarcar':'Concluir'}">✓</button><button class="kebab" data-act="menu" data-pid="${pid}" aria-label="Mais ações">⋮</button>${mapsURL(a)?`<a class="mapb" href="${mapsURL(a)}" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">${icn('map')}</a>`:''}</div></div>${ROUTE.includes(a.cat)?`<div class="vstub">${codeHTML(a)}</div>`:''}`;
   if(open) h+=expandHTML(pid,p,a);
   return h+'</article>';
@@ -1888,10 +2012,10 @@ function expandHTML(pid,p,a){
   // 3. custo (o status já aparece no card e no painel de reserva)
   if(a.cost && a.cat==='atracao') h+=`<div class="chips" style="margin:0 0 6px">${a.cost==='free'?'<span class="chip free">🆓 Grátis</span>':'<span class="chip paid">💰 Pago</span>'}</div>`;
   // 4. informações
-  const SHOWN={refeicao:['cuisine','rating','priceRange','hours'],atracao:['hours','sector'],outro:['hours'],carro:['company','model','pickup','dropoff'],hotel:['room']}[a.cat]||[]; const rows=(FIELDS[a.cat]||[]).filter(([k])=>f[k]&&!k.startsWith('bag')&&!SHOWN.includes(k)&&!(ROUTE.includes(a.cat)&&['from','to','dep','arr','dur'].includes(k))&&!(k==='legs'&&parseLegs(f.legs).length)&&!['roomNo','lockCode'].includes(k)).map(([k,l])=>`<div class="xrow"><dt>${l}</dt><dd>${esc(f[k])}</dd></div>`).join('');
+  const SHOWN={refeicao:['cuisine','rating','priceRange','hours'],atracao:['hours','sector'],outro:['hours'],carro:['company','model','pickup','dropoff'],hotel:['room']}[a.cat]||[]; const rows=(FIELDS[a.cat]||[]).filter(([k])=>f[k]&&!k.startsWith('bag')&&!SHOWN.includes(k)&&!(ROUTE.includes(a.cat)&&['from','to','dep','arr','dur'].includes(k))&&!(k==='legs'&&parseLegs(f.legs).length)&&!['roomNo','lockCode','pnr'].includes(k)).map(([k,l])=>`<div class="xrow"><dt>${l}</dt><dd>${esc(f[k])}</dd></div>`).join('');
   if(rows) h+=`<dl class="xgrid" style="margin:10px 0">${rows}</dl>`;
-  if(a.cat==='voo'&&(f.bagHoldQty||f.bagCabQty||f.bagHandQty)){ const b=(cls,ico,l,q,kg,u)=>`<div class="bg ${cls} ${+q?'':'none'}"><i>${ico}</i><em>${l}</em><b>${esc(q||'0')}<small>×</small></b>${kg?`<strong>até ${esc(kg)} kg</strong>`:'<strong class="nokg">sem limite informado</strong>'}<span>${u}</span></div>`;
-    h+=`<div class="xsec"><h4>🧳 Bagagens</h4><div class="bag2">${b('hold','🧳','Despachada',f.bagHoldQty,f.bagHoldKg,'no total, para a família')}${b('cab','💼','Cabine',f.bagCabQty,f.bagCabKg,'por pessoa')}${b('hand','🎒','Item pessoal',f.bagHandQty,f.bagHandKg,'por pessoa')}</div></div>`; }
+  if(a.cat==='voo'&&(f.bagHoldQty||f.bagCabQty||f.bagHandQty)){ const b=(ic,l,q,kg,u)=>`<div class="bgr ${+q?'':'none'}">${icn(ic)}<span class="t">${l}<small>${u}</small></span><span class="v"><small>qtd · peso</small>${esc(q||'0')}×${kg?' '+esc(kg)+' kg':''}</span></div>`;
+    h+=`<div class="bagl"><div class="bgh">${icn('lug')}Bagagens</div>${b('lug','Despachada',f.bagHoldQty,f.bagHoldKg,'no total, para a família')}${b('brief','Cabine',f.bagCabQty,f.bagCabKg,'por pessoa')}${b('pack','Item pessoal',f.bagHandQty,f.bagHandKg,'por pessoa')}</div>`; }
   // 5. compra e reserva (com código e gasto)
   const hasBook=a.buy!=='na'||a.sched!=='none';
   h+='<div class="xsec"><h4>Compra e reserva</h4><div class="panel">';
@@ -2375,6 +2499,7 @@ function saveEdit(){
   }
   if(isNew){ UI.tab='dias'; UI.day=day; UI.open.add('p_'+act.id+'_'+day.slice(8)); saveUI(); }
   closeSheet(); commit(upd); toast('Salvo');
+  setTimeout(()=>{ try{ geocode(S.acts[act.id],Object.assign({},pl)); }catch(e){} },300);
 }
 
 /* ---------- Eventos ---------- */
@@ -2407,7 +2532,8 @@ document.addEventListener('click',e=>{
     case 'travsave': { const r=$('#travform'); const tid=r.dataset.id||('t'+uid()); const nome=r.querySelector('[name="nome"]').value.trim(); if(!nome){ toast('Informe o nome'); break; } const cpf=r.querySelector('[name="cpf"]').value.replace(/\D/g,''); const nasc=r.querySelector('[name="nasc"]').value; const cur=((S.meta.travelers||{})[tid])||{o:Date.now()}; closeSheet(); commit({['meta.travelers.'+tid]:Object.assign({},cur,{nome,cpf,nasc})}); toast('Viajante salvo'); break; }
     case 'travdel': if(confirm('Excluir este viajante e os documentos dele?')){ closeSheet(); filesOf(((S.meta.travelers||{})[id]||{}).docs).forEach(d=>stDel(d.path)); commit({['meta.travelers.'+id]:DEL}); } break;
     case 'fadd': uploadSheet('act',id); break;
-    case 'locked': UI.lockEd=id; render(); setTimeout(()=>{ const i=document.querySelector(`.kin[data-id="${id}"]`); if(i){ i.focus(); i.select(); } },30); break;
+    case 'metro': metroSheet(day); break;
+    case 'metrotxt': dayTextSheet(day); break;
     case 'paxup': uploadSheet('act',id,{tipo:t.dataset.k,viajante:t.dataset.t}); break;
     case 'dadd': uploadSheet('trav',id); break;
     case 'fsend': sendFiles(); break;
@@ -2511,7 +2637,8 @@ document.addEventListener('change',e=>{
   if(el.id==='photofile'){ const fl=el.files[0]; if(fl) photoUpload(fl); return; }
   if((el.name==='sched'||el.name==='schedDone') && el.closest('#editform')){ syncSched(); return; }
   if(el.name==='cat' && el.closest('#editform')){ const cf=$('#catfields'); $('#editform').querySelectorAll('input[name^="f_"]').forEach(i=>{ if(i.value) EDF[i.name.slice(2)]=i.value; else delete EDF[i.name.slice(2)]; }); const cur=EDF; cf.innerHTML=catFieldsHTML(el.value,cur); $('#pricef').innerHTML=priceFieldHTML(el.value,cur); syncCat(); return; }
-  if(el.classList&&el.classList.contains('hfld')){ const v=el.value.trim(); if(el.dataset.k==='lockCode') UI.lockEd=null; commit({['acts.'+el.dataset.id+'.f.'+el.dataset.k]:v||DEL}); return; }
+  if(el.classList&&el.classList.contains('mmode')){ commit({['plan.'+el.dataset.pid+'.mode']:el.value}); setTimeout(()=>UI.metro&&metroSheet(UI.metro,true),50); return; }
+  if(el.classList&&el.classList.contains('hfld')){ const v=el.dataset.k==='pnr'?el.value.trim().toUpperCase():el.value.trim(); commit({['acts.'+el.dataset.id+'.f.'+el.dataset.k]:v||DEL}); return; }
   if(el.classList&&el.classList.contains('seat')){ const v=el.value.trim().toUpperCase(); commit({['acts.'+el.dataset.id+'.seat.'+el.dataset.t]:v||DEL}); return; }
   const b=el.dataset&&el.dataset.bind; if(!b) return;
   const val= el.type==='checkbox'? el.checked : el.value;
