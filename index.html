@@ -26,7 +26,7 @@
   --navbg:#0E2A2F; --navline:#284C52; --navink:#A9C0C3; --navon:#16393F; --navonink:#FFFFFF;
   --ok:#17663A; --okbg:#DFF1E5; --okfill:#1F8A4C; --warn:#8A5200; --warnbg:#FFF0CF; --noteink:#5A3A00;
   --bad:#B3263E; --badbg:#FCE3E7; --info:#22508F; --infobg:#E2EBF8; --slate:#3E5260; --slatebg:#E6ECF0;
-  --c-voo:#0E7490; --c-carro:#A3213F; --c-hotel:#8A6A00; --c-atracao:#A21CAF; --c-refeicao:#C2410C; --c-outro:#475569;
+  --c-voo:#0E7490; --c-carro:#047857; --c-hotel:#8A6A00; --c-atracao:#A21CAF; --c-refeicao:#C2410C; --c-outro:#475569;
   --shadow:0 6px 18px rgba(18,38,42,.08);
   --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --serifw:700;
   --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -40,9 +40,9 @@
   --pri:#EEF2F6; --onpri:#0B0F14; --onc:#0B0F14;
   --head:#0D1117; --head2:#1F2630; --headink:#EEF2F6; --headsub:#94A0AD; --barbg:rgba(13,17,23,.92);
   --navbg:#161B22; --navline:#2B3440; --navink:#94A0AD; --navon:#EEF2F6; --navonink:#0B0F14;
-  --ok:#8FE0AE; --okbg:#122A1D; --okfill:#1F8A4C; --warn:#F2C46B; --warnbg:#33290F; --noteink:#F2D9A6;
+  --ok:#4ADE80; --okbg:#122A1D; --okfill:#1F8A4C; --warn:#ECCA58; --warnbg:#33290F; --noteink:#F2D9A6;
   --bad:#FF8A9B; --badbg:#3A1A21; --info:#A9C8F5; --infobg:#1B2E4A; --slate:#C8D3DE; --slatebg:#2B3440;
-  --c-voo:#22D3EE; --c-carro:#BE3455; --c-hotel:#C9A227; --c-atracao:#E879F9; --c-refeicao:#EF6A4C; --c-outro:#94A3B8;
+  --c-voo:#22D3EE; --c-carro:#34D399; --c-hotel:#E3B52F; --c-atracao:#E879F9; --c-refeicao:#EF6A4C; --c-outro:#94A3B8;
   --shadow:none;
   --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --serifw:700;
   --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -126,7 +126,7 @@ main{padding:12px 12px 4px;max-width:720px;margin:0 auto}
 .xweek summary h4:after{content:' ＋';color:var(--muted)}
 .xweek[open] summary h4:after{content:' −'}
 .pill{border-radius:20px;padding:2px 9px;font-size:11.5px;font-weight:700}
-.pill.fixo{background:var(--c);color:var(--onc)}
+.pill.fixo{background:var(--roleFixo);color:var(--onfixo)}
 .pill.sug{border:1.5px solid var(--c);color:color-mix(in srgb,var(--c) 70%,var(--ink));background:transparent}
 .pill.opc{border:1px dashed var(--muted);color:var(--muted)}
 .cbody{display:flex;gap:10px;padding:12px 12px 12px 14px;cursor:pointer}
@@ -429,6 +429,14 @@ input.tin{cursor:pointer;font-variant-numeric:tabular-nums;caret-color:transpare
 #tpk .tpf{display:flex;gap:8px;align-items:center;margin-top:10px}
 #tpk .tpf button{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700}
 #tpk .btns{margin-top:12px;display:flex;gap:8px}#tpk .btns .btn{flex:1;min-height:46px}#tpk .btns .btn.pri{flex:2}
+
+/* Paleta das subcategorias de gasto (12/12/2026). Sem cor própria: refeição/hospedagem/compras seguem o grupo. */
+:root{--x-rest:#923109;--xo-rest:#FFFFFF;--x-refeic:#B23C0B;--xo-refeic:#FFFFFF;--x-lanche:#C75120;--xo-lanche:#FFFFFF;--x-mercado:#D17149;--xo-mercado:#FFFFFF;--x-aereo:#0E7490;--xo-aereo:#FFFFFF;--x-carro:#059669;--xo-carro:#FFFFFF;--x-onibus:#1F5F69;--xo-onibus:#FFFFFF;--x-trem:#65A30D;--xo-trem:#FFFFFF;--x-barco:#1D4ED8;--xo-barco:#FFFFFF;--x-publico:#DB2777;--xo-publico:#FFFFFF;--x-estac:#292524;--xo-estac:#FFFFFF;--x-uber:#FBBF24;--xo-uber:#0B0F14;--x-comb:#16393F;--xo-comb:#FFFFFF;--x-pedagio:#57534E;--xo-pedagio:#FFFFFF;--x-extra:#B955C3;--xo-extra:#FFFFFF;--x-passeio:#A21CAF;--xo-passeio:#FFFFFF;--x-ingresso:#7A1583;--xo-ingresso:#FFFFFF;--x-saude:#35404F;--xo-saude:#FFFFFF;--x-gorjeta:#475569;--xo-gorjeta:#FFFFFF;--x-outros:#75808F;--xo-outros:#FFFFFF;--x-hosp:var(--c-hotel);--xo-hosp:var(--onc);--x-compras:var(--gold);--xo-compras:#2A1D00;--x-souvenir:var(--gold);--xo-souvenir:#2A1D00}
+:root[data-theme="dark"]{--x-rest:#DC2626;--xo-rest:#FFFFFF;--x-refeic:#EF4444;--xo-refeic:#FFFFFF;--x-lanche:#F87171;--xo-lanche:#0B0F14;--x-mercado:#FCA5A5;--xo-mercado:#0B0F14;--x-aereo:#22D3EE;--xo-aereo:#0B0F14;--x-carro:#34D399;--xo-carro:#0B0F14;--x-onibus:#7FB6BF;--xo-onibus:#0B0F14;--x-trem:#A3E635;--xo-trem:#0B0F14;--x-barco:#3B82F6;--xo-barco:#FFFFFF;--x-publico:#F9A8D4;--xo-publico:#0B0F14;--x-estac:#D6D3D1;--xo-estac:#0B0F14;--x-uber:#FDE68A;--xo-uber:#0B0F14;--x-comb:#CA8A04;--xo-comb:#0B0F14;--x-pedagio:#A8A29E;--xo-pedagio:#0B0F14;--x-extra:#F0ABFC;--xo-extra:#0B0F14;--x-passeio:#E879F9;--xo-passeio:#0B0F14;--x-ingresso:#D946EF;--xo-ingresso:#FFFFFF;--x-saude:#64748B;--xo-saude:#FFFFFF;--x-gorjeta:#94A3B8;--xo-gorjeta:#0B0F14;--x-outros:#CBD5E1;--xo-outros:#0B0F14}
+.xsubs label{--c:var(--xk);--onc:var(--xok)}
+.exr .xd{width:10px;height:10px;border-radius:3px;flex:none;background:var(--xk)}
+.xsub span{display:flex;align-items:center;gap:6px}.xsub span .xd{width:9px;height:9px;border-radius:3px;background:var(--xk)}
+.xsb{display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px;margin:2px 0 8px}
 /* ---------- Foto no topo ---------- */
 .top{padding-top:env(safe-area-inset-top)!important}
 .hphoto{position:relative;margin:0 -18px;aspect-ratio:868/289;max-height:260px;min-height:120px;background:linear-gradient(135deg,#1f3b4d,#0d1117 70%);background-size:cover;background-position:center 30%;background-repeat:no-repeat}
@@ -440,8 +448,8 @@ input.tin{cursor:pointer;font-variant-numeric:tabular-nums;caret-color:transpare
 .top h1{font-size:28px!important}
 
 /* ===== v12: filtros, pendências, conflitos, viajantes ===== */
-:root{--c-onibus:#C2416B;--c-trem:#9F1239;--c-metro:#B4637E;--c-maritimo:#1D4ED8;--must:#C2410C;--mustbg:#FFEDD5;--recc:#6D5BD0;--recbg:#EDE9FE;--issue:#B3263E;--issuebg:#FCE3E7}
-:root[data-theme="dark"]{--c-onibus:#F07A98;--c-trem:#E2446C;--c-metro:#F7A8BE;--c-maritimo:#4F8CF7;--must:#FDBA74;--mustbg:#3A2412;--recc:#C4B5FD;--recbg:#2A2347;--issue:#FF8A9B;--issuebg:#3A1A21}
+:root{--c-onibus:#174C54;--c-trem:#4D7C0F;--c-metro:#B4637E;--c-maritimo:#1D4ED8;--roleFixo:#4D7C0F;--onfixo:#FFFFFF;--must:#C2410C;--mustbg:#FFEDD5;--recc:#6D5BD0;--recbg:#EDE9FE;--issue:#B3263E;--issuebg:#FCE3E7}
+:root[data-theme="dark"]{--c-onibus:#7FB6BF;--c-trem:#A3E635;--c-metro:#F7A8BE;--c-maritimo:#3B82F6;--roleFixo:#84CC16;--onfixo:#0B0F14;--must:#FDBA74;--mustbg:#3A2412;--recc:#C4B5FD;--recbg:#2A2347;--issue:#FF8A9B;--issuebg:#3A1A21}
 .dwrap{position:sticky;top:0;z-index:20;background:var(--barbg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .dwrap .days{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding-bottom:6px}
 .dchip.dall b,.dchip.dmulti b{font-size:15px}
@@ -2428,7 +2436,7 @@ function extraSheet(iso,id,link){
   const car=carOn(iso); const lk=id?(e.a||''):(link||''); const opts=[...new Set(placements(iso).map(([,p])=>p.act).concat(lk?[lk]:[]).concat(car?[car]:[]))].filter(x=>S.acts[x]);
   openSheet(`<h3>${id?'Editar despesa':'Despesa'} · ${dayShort(iso)}</h3><div id="exform" data-day="${iso}" data-id="${id||''}">
   <div class="xcats">${XCAT.map(([x,l])=>`<button type="button" class="${x===c?'on':''}" data-act="xcat" data-v="${x}">${xIco(x)}<span>${l}</span></button>`).join('')}</div>
-  <div class="opts xsubs">${EXK.map(([s2,x,l])=>`<label data-xc="${x}" ${x===c?'':'hidden'}><input type="radio" name="exk" value="${s2}" ${s2===k?'checked':''}>${l}</label>`).join('')}</div>
+  <div class="opts xsubs">${EXK.map(([s2,x,l])=>`<label data-xc="${x}" style="--xk:var(--x-${s2});--xok:var(--xo-${s2})" ${x===c?'':'hidden'}><input type="radio" name="exk" value="${s2}" ${s2===k?'checked':''}>${l}</label>`).join('')}</div>
   <div class="field"><label for="exd">Descrição (opcional)</label><input id="exd" type="text" autocomplete="off" value="${esc(e.d||'')}" placeholder="Ex.: Uber até o Serra Park"></div>
   ${fxBlockHTML('ex',id?(e.cur||'BRL'):dayCur(iso),id?(e.vo!=null?e.vo:e.v):'',e.fx||'')}
   <div class="field"><label for="exday">Dia</label><select id="exday">${DAYS.map(d=>`<option value="${d.iso}" ${d.iso===iso?'selected':''}>${WD[d.wd]} ${d.n}</option>`).join('')}</select></div>
@@ -2463,8 +2471,8 @@ const isCarCost = x => x.k==='carro' || (CARK.includes(x.k)&&x.a&&S.acts[x.a]&&S
 function exSorter(){ const s=UI.exS||'data'; return s==='desc'?(a,b)=>b.v-a.v : s==='asc'?(a,b)=>a.v-b.v : (a,b)=>(a.day||'9').localeCompare(b.day||'9')||a.ts-b.ts; }
 function exRow(x,ctx){ const sub=exK(x.k)[2]; const la=x.t==='ex'&&x.a&&S.acts[x.a]&&ctx!=='act'?' · '+esc(S.acts[x.a].name):''; const dd=ctx!=='dia'&&x.day?' · '+dayShort(x.day):'';
   return x.t==='card'
-    ? `<button class="exr" data-act="spend" data-id="${x.id}"><span class="grow">${esc(x.d)}<small>${ctx==='cat'?'reserva':sub} · roteiro${dd}</small></span><b>${fmtBRL(x.v)}</b></button>`
-    : `<button class="exr" data-act="extraedit" data-day="${x.day}" data-id="${x.id}"><span class="grow">${esc(x.d)}<small>${sub}${la}${dd}${x.cur&&x.cur!=='BRL'?' · '+fmtCur(x.vo,x.cur):''}</small></span><b>${fmtBRL(x.v)}</b></button>`; }
+    ? `<button class="exr" data-act="spend" data-id="${x.id}"><i class="xd" style="--xk:var(--x-${x.k})"></i><span class="grow">${esc(x.d)}<small>${ctx==='cat'?'reserva':sub} · roteiro${dd}</small></span><b>${fmtBRL(x.v)}</b></button>`
+    : `<button class="exr" data-act="extraedit" data-day="${x.day}" data-id="${x.id}"><i class="xd" style="--xk:var(--x-${x.k})"></i><span class="grow">${esc(x.d)}<small>${sub}${la}${dd}${x.cur&&x.cur!=='BRL'?' · '+fmtCur(x.vo,x.cur):''}</small></span><b>${fmtBRL(x.v)}</b></button>`; }
 const sumV = L => L.reduce((s,x)=>s+x.v,0);
 /* ===== Moedas e câmbio =====
    Cada despesa pode ser em qualquer moeda. Padrão: moeda da cidade do dia > moeda da viagem > real.
@@ -2522,7 +2530,8 @@ function despesasHTML(){
           EXK.filter(e=>car.some(x=>x.k===e[0])).forEach(e=>{ const R=car.filter(x=>x.k===e[0]).sort(so); inner+=`<div class="xsub2"><span>${e[0]==='carro'?'Aluguel':e[2]}</span><b>${fmtBRL(sumV(R))}</b></div>`+R.map(x=>exRow(x,'cat')).join(''); }); } }
       const rest=I.filter(x=>!(c[0]==='transp'&&isCarCost(x)));
       EXK.filter(e=>e[1]===c[0]).map(e=>[e,rest.filter(x=>x.k===e[0])]).filter(([,R])=>R.length).sort((a,b)=>UI.exS==='data'?0:(UI.exS==='asc'?sumV(a[1])-sumV(b[1]):sumV(b[1])-sumV(a[1])))
-        .forEach(([e,R])=>{ inner+=`<div class="xsub"><span>${e[2]}</span><b>${fmtBRL(sumV(R))}</b></div>`+R.sort(so).map(x=>exRow(x,'cat')).join(''); });
+        .forEach(([e,R])=>{ inner+=`<div class="xsub"><span><i class="xd" style="--xk:var(--x-${e[0]})"></i>${e[2]}</span><b>${fmtBRL(sumV(R))}</b></div>`+R.sort(so).map(x=>exRow(x,'cat')).join(''); });
+      { const SB=EXK.filter(e=>e[1]===c[0]).map(e=>[e[0],sumV(I.filter(x=>x.k===e[0]))]).filter(([,v])=>v>0); if(SB.length>1) inner=`<div class="xsb">${SB.map(([k,v])=>`<i style="flex:${v};background:var(--x-${k})"></i>`).join('')}</div>`+inner; }
       h+=`<details class="xgrp" ${UI.exOpen&&UI.exOpen[c[0]]?'open':''} data-xg="${c[0]}"><summary>${xIco(c[0])}<span class="grow">${c[1]}</span><small>${Math.round(v/T*100)}%</small><b>${fmtBRL(v)}</b></summary>${inner}</details>`; });
   } else if(V==='act'){
     const G={}; L.forEach(x=>{ const k=x.a&&S.acts[x.a]?x.a:'_'; (G[k]=G[k]||[]).push(x); });
