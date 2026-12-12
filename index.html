@@ -437,6 +437,20 @@ input.tin{cursor:pointer;font-variant-numeric:tabular-nums;caret-color:transpare
 .exr .xd{width:10px;height:10px;border-radius:3px;flex:none;background:var(--xk)}
 .xsub span{display:flex;align-items:center;gap:6px}.xsub span .xd{width:9px;height:9px;border-radius:3px;background:var(--xk)}
 .xsb{display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px;margin:2px 0 8px}
+
+/* Pendências: progresso + abas internas (opção C) */
+.pprog{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:4px 0 10px}
+.pprog .ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--okfill) calc(var(--p)*1%),var(--track) 0)}
+.pprog .ring span{width:50px;height:50px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:15px}
+.pprog b{display:block;font-size:15px}.pprog small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);padding:4px;border-radius:13px;margin-bottom:12px;position:sticky;top:0;z-index:3}
+.ptabs button{min-width:0;border:0;border-radius:10px;padding:7px 2px;background:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.ptabs button b{display:block;font-size:17px;color:var(--k)}
+.ptabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* Cabeçalho fino fora da aba Dias */
+.top.slim .hphoto{aspect-ratio:auto;height:64px;min-height:0}
+.top.slim .row h1{font-size:19px!important}.top.slim .sub,.top.slim .count,.top.slim .lights{display:none}
+.top.slim{padding-bottom:8px}
 /* ---------- Foto no topo ---------- */
 .top{padding-top:env(safe-area-inset-top)!important}
 .hphoto{position:relative;margin:0 -18px;aspect-ratio:868/289;max-height:260px;min-height:120px;background:linear-gradient(135deg,#1f3b4d,#0d1117 70%);background-size:cover;background-position:center 30%;background-repeat:no-repeat}
@@ -1146,7 +1160,7 @@ function headerHTML(){
   const dk=document.documentElement.dataset.theme==='dark';
   const tb=`<button class="thm" data-act="theme" aria-label="${dk?'Usar tema claro':'Usar tema escuro'}" title="${dk?'Tema claro':'Tema escuro'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dk?SVG_SUN:SVG_MOON}"/></svg></button>`;
   const T=trip();
-  return `<header class="top"><div class="hphoto" role="img" aria-label="Foto da viagem"${T.photo?` style="background-image:url('${T.photo}');background-position:${photoPos(T)} 30%"`:''}><div class="tr">${tb}</div></div>
+  return `<header class="top ${UI.tab!=='dias'?'slim':''}"><div class="hphoto" role="img" aria-label="Foto da viagem"${T.photo?` style="background-image:url('${T.photo}');background-position:${photoPos(T)} 30%"`:''}><div class="tr">${tb}</div></div>
   <div class="row"><div><h1>${esc(T.title)}</h1><div class="sub">${esc(T.sub||'')}</div></div><div class="rtc"><span class="sync ${s[1]}">${s[0]}</span><button class="tsw" data-act="trips" aria-label="Trocar de viagem">Viagens ▾</button></div></div>
   <div class="count">${countdownHTML()}</div>${T.theme==="natal"?'<div class="lights" aria-hidden="true"></div>':''}</header>`;
 }
@@ -2111,17 +2125,27 @@ function pendView(){
   const L=pendList(); const need=L.filter(x=>x.any); const done=L.filter(x=>x.done);
   const must=need.filter(x=>x.ess&&x.a.req!=='rec'); const rec=need.filter(x=>x.ess&&x.a.req==='rec'); const opt=need.filter(x=>!x.ess);
   const IS=issues(); const iOpen=IS.filter(x=>!x.done&&!x.ign), iDone=IS.filter(x=>x.done||x.ign);
-  let h=`<div class="kpis k4"><div class="kpi must"><b>${must.length}</b><span>obrigatórios</span></div><div class="kpi recc"><b>${rec.length+opt.length}</b><span>recomendados</span></div><div class="kpi isk"><b>${iOpen.length}</b><span>problemas</span></div><div class="kpi grn"><b>${done.length+iDone.length}</b><span>resolvidos ou ignorados</span></div></div>`;
-  h+=`<h2 class="sec sech">Falta comprar ou reservar</h2>`;
-  h+= must.length? must.map(pendCard).join('') : '<div class="empty">Nada obrigatório pendente. 🎉</div>';
-  if(rec.length) h+=rec.map(pendCard).join('');
-  if(opt.length) h+=`<h2 class="sec">Só se escolher <small>opções do roteiro</small></h2>`+opt.map(pendCard).join('');
-  h+=contHTML();
-  h+=`<h2 class="sec sech">Problemas a resolver</h2>`;
-  h+= iOpen.length? `<div class="isscard">${iOpen.map(issueRow).join('')}</div>` : '<div class="empty">Nenhum problema em aberto.</div>';
-  h+=`<div class="btns" style="margin:-2px 0 6px"><button class="btn" data-act="issnew">＋ Novo ponto</button></div>`;
-  if(done.length||iDone.length){ h+=`<h2 class="sec">Resolvidos e ignorados</h2>`+done.map(x=>`<div class="prowcard" style="--c:var(--ok)"><h4>✔ ${esc(x.a.name)}</h4><div class="where">${x.a.code?'Nº '+esc(x.a.code)+' · ':''}${x.pls.map(([,p])=>dayShort(p.day)).join(', ')}</div></div>`).join('');
-    if(iDone.length) h+=`<div class="isscard" style="border-left-color:var(--ok)">${iDone.map(issueRow).join('')}</div>`; }
+  const W=DAYS.length?continuity():[];
+  /* Progresso: o que já foi resolvido sobre tudo o que conta (compras essenciais, encaixe e problemas). Opções do roteiro não entram. */
+  const nBuy=must.length+rec.length, nDone=done.length+iDone.length, nLeft=nBuy+W.length+iOpen.length, nAll=nDone+nLeft;
+  const pc=nAll?Math.round(nDone/nAll*100):100;
+  const tabs=[['buy','Comprar',nBuy,'must'],['fit','Encaixe',W.length,'warn'],['iss','Problemas',iOpen.length,'issue'],['done','Feitos',nDone,'ok']];
+  let T=UI.pendTab; if(!tabs.some(t=>t[0]===T)) T=(tabs.find(t=>t[0]!=='done'&&t[2])||tabs[3])[0];
+  let h=`<div class="pprog"><div class="ring" style="--p:${pc}"><span>${pc}%</span></div><div class="grow"><b>${nLeft?`${nDone} de ${nAll} resolvidos`:'Viagem pronta'}</b><small>${nLeft?`Faltam ${nLeft} ${nLeft===1?'item':'itens'}${must.length?` · ${must.length} obrigatório${must.length>1?'s':''}`:''}`:'Nada para comprar, encaixar ou resolver.'}</small></div></div>`;
+  h+=`<div class="ptabs" role="tablist">${tabs.map(([k,l,n,c])=>`<button role="tab" class="${T===k?'on':''}" data-act="pendtab" data-v="${k}" style="--k:var(--${c})"><b>${n}</b>${l}</button>`).join('')}</div>`;
+  if(T==='buy'){
+    h+= must.length||rec.length? must.concat(rec).map(pendCard).join('') : '<div class="empty">Nada obrigatório ou recomendado para comprar.</div>';
+    if(opt.length) h+=`<h2 class="sec">Só se escolher <small>opções do roteiro</small></h2>`+opt.map(pendCard).join('');
+  } else if(T==='fit'){
+    h+= W.length? `<div class="isscard">${W.map(w=>`<button class="cnt ${w.level}" data-act="goday" data-day="${w.day}"><b>${dayShort(w.day)}</b><span>${esc(w.t)}</span></button>`).join('')}</div>` : '<div class="empty">Hospedagens, transportes e horários encaixados.</div>';
+  } else if(T==='iss'){
+    h+= iOpen.length? `<div class="isscard">${iOpen.map(issueRow).join('')}</div>` : '<div class="empty">Nenhum problema em aberto.</div>';
+    h+=`<div class="btns" style="margin:6px 0"><button class="btn" data-act="issnew">＋ Novo ponto</button></div>`;
+  } else {
+    if(!done.length&&!iDone.length) h+='<div class="empty">Nada resolvido ainda.</div>';
+    h+=done.map(x=>`<div class="prowcard" style="--c:var(--ok)"><h4>✔ ${esc(x.a.name)}</h4><div class="where">${x.a.code?'Nº '+esc(x.a.code)+' · ':''}${x.pls.map(([,p])=>dayShort(p.day)).join(', ')}</div></div>`).join('');
+    if(iDone.length) h+=`<div class="isscard" style="border-left-color:var(--ok)">${iDone.map(issueRow).join('')}</div>`;
+  }
   return h;
 }
 /* ----- Conflitos e pontos de atenção ----- */
@@ -2842,6 +2866,7 @@ document.addEventListener('click',e=>{
       upd['meta.exp.'+dayKey(nday)+'.'+nid]=Object.assign({d,v:n,k:kk,ts:old.ts||Date.now()},la?{a:la}:{},X.cur!=='BRL'?{cur:X.cur,vo:X.vo,fx:X.fx,sp:X.sp}:{}); if(!(S.meta||{}).expV) upd['meta.expV']=2; closeSheet(); commit(upd); toast((oid?'Despesa atualizada: ':'Despesa lançada: ')+(X.cur!=='BRL'?fmtCur(X.vo,X.cur)+' = ':'')+fmtBRL(n)); break; }
     case 'extraedit': extraSheet(day,id); break;
     case 'xcat': { const r=$('#exform'); if(!r) break; r.querySelectorAll('.xcats button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); r.querySelectorAll('.xsubs label').forEach(l=>{ l.hidden=l.dataset.xc!==v; }); const cur=r.querySelector('[name="exk"]:checked'); if(!cur||cur.closest('label').hidden){ const f=r.querySelector(`.xsubs label[data-xc="${v}"] input`); if(f) f.checked=true; } exLinkSync(); break; }
+    case 'pendtab': UI.pendTab=v; saveUI(); render(); break;
     case 'exview': UI.exV=v; render(); setTimeout(()=>{ const el=$('#despesas'); if(el) el.scrollIntoView({block:'start'}); },30); break;
     case 'exsort': UI.exS=v; render(); setTimeout(()=>{ const el=$('#despesas'); if(el) el.scrollIntoView({block:'start'}); },30); break;
     case 'extraon': { const a=S.acts[id]; if(!a) break; const d=actPlacements(id).some(([,p])=>p.day===UI.day)?UI.day:(firstDay(id)||UI.day); extraSheet(d,null,id); break; }
