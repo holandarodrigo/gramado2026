@@ -731,6 +731,25 @@ nav.nav .fab .ico svg{width:28px;height:28px;stroke-width:2.2}
 .xctl .seg{flex:1 1 100%}
 
 .extop b,.exr b,.exday span,.dsum b,.spent,.xgrp summary b{white-space:nowrap}
+/* ===== v26: rodapé R1 — barra plana encostada, 5 colunas iguais ===== */
+body,:root[data-theme="dark"] body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+nav.nav,:root[data-theme="dark"] nav.nav{left:0;right:0;bottom:0;margin:0;max-width:none;border-radius:0;border:0;border-top:1px solid var(--navline);box-shadow:none;
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;padding:0 4px env(safe-area-inset-bottom);background:var(--navbg)}
+nav.nav button,:root[data-theme="dark"] nav.nav button,nav.nav .fab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:60px;padding:0;margin:0;border-radius:0;background:none!important;font-size:11px;font-weight:600;line-height:1;color:var(--navink);min-width:0}
+nav.nav button>span,nav.nav .fab>span{width:30px;height:30px;margin:0;display:grid;place-items:center;line-height:0;box-shadow:none}
+nav.nav button .ico,nav.nav .fab .ico{width:22px;height:22px;display:grid;place-items:center}
+nav.nav button .ico svg{width:22px;height:22px;stroke-width:1.7}
+nav.nav button.on{color:var(--navonink)}
+:root[data-theme="dark"] nav.nav button.on{color:var(--ink)}
+nav.nav button.on .ico{color:var(--gold)}
+nav.nav button.on:before{content:'';position:absolute;top:0;left:50%;width:28px;margin-left:-14px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+nav.nav .fab{color:var(--headink);font-weight:800}
+nav.nav .fab>span{border-radius:10px;background:var(--gold)}
+nav.nav .fab>span>.ico,nav.nav button>span>.ico{width:22px;height:22px;margin:0;background:none;box-shadow:none;border-radius:0}
+nav.nav .fab .ico{color:#1A1405}
+nav.nav .fab .ico svg{width:20px;height:20px;stroke-width:2.3}
+nav.nav .bdg{top:6px;left:calc(50% + 7px);line-height:1.5}
+.toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
