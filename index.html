@@ -423,8 +423,8 @@ nav.nav .bdg{position:absolute;top:1px;left:calc(50% + 8px);background:var(--gol
 .top h1{font-size:28px!important}
 
 /* ===== v12: filtros, pendências, conflitos, viajantes ===== */
-:root{--c-onibus:#0F766E;--c-trem:#4F46E5;--c-maritimo:#0E6BA8;--must:#C2410C;--mustbg:#FFEDD5;--recc:#6D5BD0;--recbg:#EDE9FE;--issue:#B3263E;--issuebg:#FCE3E7}
-:root[data-theme="dark"]{--c-onibus:#2DD4BF;--c-trem:#818CF8;--c-maritimo:#14A3A1;--must:#FDBA74;--mustbg:#3A2412;--recc:#C4B5FD;--recbg:#2A2347;--issue:#FF8A9B;--issuebg:#3A1A21}
+:root{--c-onibus:#C2416B;--c-trem:#9F1239;--c-metro:#B4637E;--c-maritimo:#1D4ED8;--must:#C2410C;--mustbg:#FFEDD5;--recc:#6D5BD0;--recbg:#EDE9FE;--issue:#B3263E;--issuebg:#FCE3E7}
+:root[data-theme="dark"]{--c-onibus:#F07A98;--c-trem:#E2446C;--c-metro:#F7A8BE;--c-maritimo:#4F8CF7;--must:#FDBA74;--mustbg:#3A2412;--recc:#C4B5FD;--recbg:#2A2347;--issue:#FF8A9B;--issuebg:#3A1A21}
 .dwrap{position:sticky;top:0;z-index:20;background:var(--barbg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .dwrap .days{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding-bottom:6px}
 .dchip.dall b,.dchip.dmulti b{font-size:15px}
@@ -709,6 +709,26 @@ nav.nav .fab .ico svg{width:28px;height:28px;stroke-width:2.2}
 .excat tr.xh td{font-weight:800;padding-top:8px}
 .excat tr.xh td small{font-weight:500;color:var(--muted);margin-left:4px}
 .excat .xic .ico{width:18px;height:18px;vertical-align:-4px}.excat .xic .ico svg{width:16px;height:16px}
+/* ===== v23: extrato com leituras, carro alugado, transporte regular ===== */
+.xleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);margin:-4px 0 10px}
+.xleg span{display:flex;align-items:center;gap:5px}.xleg i{width:9px;height:9px;border-radius:3px}
+.xctl{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.xctl .seg{flex:1;min-width:150px}
+.xgrp{border:1px solid var(--line);border-radius:14px;background:var(--paper);margin:0 0 8px;overflow:hidden}
+.xgrp summary{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer;list-style:none;font-weight:800;font-size:14px}
+.xgrp summary::-webkit-details-marker{display:none}
+.xgrp summary small{font-weight:500;color:var(--muted);font-size:11.5px}
+.xgrp summary .grow small{display:block}
+.xgrp summary b{font-variant-numeric:tabular-nums}
+.xgrp[open] summary{border-bottom:1px solid var(--line)}
+.xgrp .exr{border-radius:0;margin:0}
+.xsub,.xsub2{display:flex;justify-content:space-between;padding:8px 12px 4px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.xsub2{padding-left:24px;font-weight:700;text-transform:none;letter-spacing:0}
+.cat-metro .chead{background:color-mix(in srgb,var(--c) 20%,var(--paper));border-bottom:3px double color-mix(in srgb,var(--c) 70%,transparent)}
+.xgrp summary .grow{flex:1;min-width:0}
+.xgrp summary b,.xgrp .exr b{white-space:nowrap}
+.xgrp .exr{padding:9px 12px;width:100%}
+.xctl .seg{flex:1 1 100%}
 </style>
 </head>
 <body>
@@ -1052,17 +1072,22 @@ const CAT={
   onibus:{label:'Ônibus/Van',icon:'🚌',color:'var(--c-onibus)',svg:'M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M7 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M9 18h5M14 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0'},
   trem:{label:'Trem',icon:'🚆',color:'var(--c-trem)',svg:'M8 3.1V7a4 4 0 0 0 8 0V3.1M9 15l-1-1M15 15l1-1M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5ZM8 19l-2 3M16 19l2 3'},
   maritimo:{label:'Marítimo',icon:'⛴️',color:'var(--c-maritimo)',svg:'M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M19.4 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.9 5.3 2.8 7.8M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3'},
+  metro:{label:'Metrô e transporte público',icon:'🚇',color:'var(--c-metro)',svg:'M4 3h16a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM2 11h20M8 15h.01M16 15h.01M6 19l-2 3M18 19l2 3'},
   outro:{label:'Outro',icon:'📌',color:'var(--c-outro)',svg:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0ZM12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6'}
 };
-const TRANSP=['voo','carro','onibus','trem','maritimo']; const ROUTE=['voo','onibus','trem','maritimo'];
+const TRANSP=['voo','carro','onibus','trem','maritimo','metro']; const ROUTE=['voo','onibus','trem','maritimo','metro'];
+/* Transporte com reserva de horário (pisca no dia até ser feito) × linha regular sem reserva (metrô sempre). */
+const isBooked = a => ROUTE.includes(a.cat) && a.cat!=='metro' && ((a.f||{}).svc!=='regular');
+const SVC=[['reserva','Reserva com horário marcado'],['regular','Linha regular, sem reserva']];
 const IC={shop:'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0',metro:'M8 3h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM4 11h16M8 15h.01M16 15h.01M7 22l2-3M17 22l-2-3',lug:'M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14M10 20h4M6 20v1M18 20v1',brief:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',pack:'M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 10h8M8 18h8M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2',cal:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',pend:'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8',info:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 16v-4M12 8h.01',mais:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',plus:'M12 5v14M5 12h14',msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',map:'M9 3 3 6v15l6-3 6 3 6-3V3l-6 3zM9 3v15M15 6v15',receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM8 8h8M8 12h8M8 16h5',wallet:'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',key:'M2.6 18.4A2 2 0 0 0 2 19.8V22h3v-2h2v-2h2l1.4-1.4a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01',tix:'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2',go:'M9 18l6-6-6-6'};
 const icn = k => `<span class="ico icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IC[k]||''}"/></svg></span>`;
 const ico = k => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${(CAT[k]||CAT.outro).svg}"/></svg></span>`;
 const FIELDS={
   voo:[['pnr','Localizador (código da reserva)'],['airline','Companhia'],['from','Origem (aeroporto)'],['to','Destino (aeroporto)'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['dur','Duração'],['arrDate','Data de chegada (se for outro dia)'],['flightNo','Nº do voo'],['legs','Trechos (ex.: SDU 06:30 → GRU 07:45; GRU 09:10 → POA 11:20)'],['seats','Assentos'],['bagHoldQty','Bagagem de porão: quantidade (família)'],['bagHoldKg','Porão: peso total admitido (kg)'],['bagCabQty','Bagagem de cabine: quantidade (família)'],['bagCabKg','Cabine: peso por pessoa (kg)'],['bagHandQty','Item pessoal: quantidade (família)'],['bagHandKg','Item pessoal: peso por pessoa (kg)']],
-  onibus:[['pnr','Nº da reserva ou bilhete'],['company','Empresa'],['from','Origem (rodoviária ou terminal)'],['to','Destino (rodoviária ou terminal)'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['arrDate','Data de chegada (se for outro dia)'],['dur','Duração'],['number','Linha ou nº do ônibus'],['platform','Plataforma ou box'],['class','Classe (convencional, executivo, leito)'],['seats','Poltronas'],['bags','Bagagem (volumes no bagageiro)']],
-  trem:[['pnr','Localizador ou nº da reserva'],['company','Empresa'],['from','Estação de origem'],['to','Estação de destino'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['arrDate','Data de chegada (se for outro dia)'],['dur','Duração'],['number','Nº do trem'],['class','Classe'],['coach','Carro ou vagão'],['platform','Plataforma'],['seats','Assentos'],['legs','Trechos com conexão (ex.: MIL 08:10 → BOL 09:20; BOL 09:45 → FLR 10:25)']],
-  maritimo:[['pnr','Localizador ou nº da reserva'],['company','Empresa'],['kind','Tipo (balsa, ferry, catamarã, lancha, cruzeiro)'],['from','Porto ou terminal de embarque'],['to','Porto ou terminal de chegada'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['arrDate','Data de chegada (se for outro dia)'],['dur','Duração'],['checkinBy','Embarque até (hh:mm)'],['number','Embarcação'],['cabin','Cabine ou deck'],['seats','Assentos'],['vehicle','Veículo embarcado (placa)'],['docs','Documentos exigidos no embarque']],
+  onibus:[['svc','Tipo de serviço'],['pnr','Nº da reserva ou bilhete'],['company','Empresa'],['from','Origem (rodoviária ou terminal)'],['to','Destino (rodoviária ou terminal)'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['arrDate','Data de chegada (se for outro dia)'],['dur','Duração'],['number','Linha ou nº do ônibus'],['platform','Plataforma ou box'],['class','Classe (convencional, executivo, leito)'],['seats','Poltronas'],['bags','Bagagem (volumes no bagageiro)']],
+  trem:[['svc','Tipo de serviço'],['pnr','Localizador ou nº da reserva'],['company','Empresa'],['from','Estação de origem'],['to','Estação de destino'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['arrDate','Data de chegada (se for outro dia)'],['dur','Duração'],['number','Nº do trem'],['class','Classe'],['coach','Carro ou vagão'],['platform','Plataforma'],['seats','Assentos'],['legs','Trechos com conexão (ex.: MIL 08:10 → BOL 09:20; BOL 09:45 → FLR 10:25)']],
+  maritimo:[['svc','Tipo de serviço'],['pnr','Localizador ou nº da reserva'],['company','Empresa'],['kind','Tipo (balsa, ferry, catamarã, lancha, cruzeiro)'],['from','Porto ou terminal de embarque'],['to','Porto ou terminal de chegada'],['dep','Saída (hh:mm)'],['arr','Chegada (hh:mm)'],['arrDate','Data de chegada (se for outro dia)'],['dur','Duração'],['checkinBy','Embarque até (hh:mm)'],['number','Embarcação'],['cabin','Cabine ou deck'],['seats','Assentos'],['vehicle','Veículo embarcado (placa)'],['docs','Documentos exigidos no embarque']],
+  metro:[['line','Linha'],['from','Embarque (estação ou parada)'],['to','Desembarque (estação ou parada)'],['dep','Horário que pretende pegar'],['dur','Duração aproximada'],['arr','Chegada prevista'],['fare','Tarifa']],
   carro:[['company','Locadora'],['model','Modelo ou categoria'],['price','Valor do aluguel (pagar na retirada)'],['pickup','Retirada (local e horário)'],['dropoff','Devolução (local e horário)'],['plate','Placa'],['phone','Telefone da locadora']],
   hotel:[['kind','Tipo de hospedagem'],['roomNo','Nº do quarto ou apto'],['lockCode','Senha da fechadura (eletrônica)'],['address','Endereço'],['checkin','Check-in'],['checkout','Check-out'],['room','Tipo de quarto ou acomodação'],['phone','Telefone'],['breakfast','Café da manhã (incluso? valor?)'],['breakfastHours','Horário do café da manhã'],['reception','Recepção (horário ou 24h)'],['host','Anfitrião (nome e contato)'],['access','Como entrar (chave, cofre, teclado, portaria)'],['parking','Estacionamento'],['wifi','Wi-Fi (rede e senha)'],['rules','Regras e tarefas do check-out']],
   atracao:[['hours','Horário'],['openDays','Dias de funcionamento'],['price','Preço'],['sector','Setor ou tipo de ingresso'],['address','Endereço ou local']],
@@ -1209,7 +1234,7 @@ function buyWords(cat){
   if(ROUTE.includes(cat)) return ['Passagem a comprar','Passagem comprada'];
   return ['Ingresso a comprar','Ingresso comprado'];
 }
-function buySeg(cat){ return ROUTE.includes(cat)?['A comprar','Comprada']:(cat==='hotel'||cat==='carro')?['A reservar','Reservado']:['A comprar','Comprado']; }
+function buySeg(cat){ if(cat==='metro') return ['A comprar','Comprado']; return ROUTE.includes(cat)?['A comprar','Comprada']:(cat==='hotel'||cat==='carro')?['A reservar','Reservado']:['A comprar','Comprado']; }
 function badges(a,p){
   const out=[]; const rec=a.req==='rec';
   if(a.buy!=='na'){ const [t,d]=buyWords(a.cat); out.push(a.buy==='done'?{c:'ok',t:'✔ '+d}:{c:rec?'rec':'todo',t:'🎟 '+t+(rec?' (recomendado)':'')}); }
@@ -1397,7 +1422,7 @@ function quickHTML(iso,list){
   const passed=t=>{ if(iso<td) return true; if(iso>td) return false; const m=hm(t); return m!=null&&m<nowM(); };
   const push=(o)=>{ (o.event?ev:st).push(o); };
   placements(iso).forEach(([pid,p])=>{ const a=S.acts[p.act]; if(!ROUTE.includes(a.cat)) return; const f=a.f||{}; const ttl=a.cat==='voo'?(f.flightNo?'Voo '+f.flightNo:a.name):a.cat==='maritimo'?((f.kind||'Barco')+(f.company?' · '+f.company:'')):(CAT[a.cat].label.split('/')[0]+(f.number?' '+f.number:f.company?' · '+f.company:''));
-    push({event:true,done:p.done,time:p.time||f.dep,html:(live,tag)=>`<button class="qr ${live}" style="--c:${CAT[a.cat].color}" data-act="qopen" data-pid="${pid}">${ico(a.cat)}<span class="t">${esc(ttl)}${tag}<small>${esc([f.from&&f.to?f.from+' → '+f.to:'',f.pnr?'loc. '+f.pnr:''].filter(Boolean).join(' · ')||a.name)}</small></span><span class="v"><small>${p.done?'feito':'embarque'}</small>${esc(p.time||f.dep||'—')}</span></button>`}); });
+    push({event:isBooked(a),done:p.done,time:p.time||f.dep,html:(live,tag)=>`<button class="qr ${live}" style="--c:${CAT[a.cat].color}" data-act="qopen" data-pid="${pid}">${ico(a.cat)}<span class="t">${esc(ttl)}${tag}<small>${esc([f.from&&f.to?f.from+' → '+f.to:'',f.pnr?'loc. '+f.pnr:''].filter(Boolean).join(' · ')||a.name)}</small></span><span class="v"><small>${p.done?'feito':isBooked(a)?'embarque':'regular'}</small>${esc(p.time||f.dep||'—')}</span></button>`}); });
   stayActs(iso,['hotel']).forEach(x=>{ const f=x.a.f||{}; const e=x.p.day===iso&&x.lab!=='Hospedado';
     push({event:e,done:e&&x.p.done,time:x.p.time,html:(live,tag)=>`<div class="qr qh ${live}" style="--c:${CAT.hotel.color}"><button class="qrb" data-act="qopen" data-pid="${x.pid}">${ico('hotel')}<span class="t">${esc(x.a.name)}${tag}<small>${x.lab}${e&&x.p.time?' · '+esc(x.p.time):f.checkout&&x.lab!=='Check-out'?' · saída '+esc(f.checkout):''}</small></span></button>${roomInline(x.a)}</div>`}); });
   stayActs(iso,['carro']).forEach(x=>{ const f=x.a.f||{}; const e=x.p.day===iso&&x.lab!=='Alugado';
@@ -1435,7 +1460,10 @@ const TKT=['bilhete','embarque','ingresso','voucher'];
 function fileOfCode(a,c){ if(!c.who) return null; return filesOf(a.files).find(x=>x.viajante===c.who&&TKT.includes(x.tipo))||null; }
 function matchTrav(name){ const nm=String(name||'').toLowerCase().trim(); if(!nm) return null; const tv=travelers(); const first=x=>x.nome.toLowerCase().split(' ')[0];
   return tv.find(x=>nm.split(/\s+/).includes(first(x)))||tv.find(x=>nm.includes(x.nome.toLowerCase()))||null; }
-const SEL2={voo:['flightNo','VOO'],trem:['number','TREM'],onibus:['number','LINHA'],maritimo:['number','EMBARCAÇÃO']};
+const durMin = s => { const t=String(s||'').toLowerCase(); let m=0, ok=false; const h=t.match(/(\d+)\s*h/); if(h){ m+=60*h[1]; ok=true; } const mi=t.match(/(\d+)\s*min/)||t.match(/h\s*(\d{1,2})\b/); if(mi){ m+=+mi[1]; ok=true; } return ok?m:null; };
+/* Chegada: a digitada; senão, saída + duração (mostrada com ≈). */
+function arrOf(f){ if(f.arr) return {t:f.arr,est:false}; const d=hm(f.dep), m=durMin(f.dur); if(d==null||m==null) return null; const x=(d+m)%1440; return {t:String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'),est:true,next:d+m>=1440}; }
+const SEL2={voo:['flightNo','VOO'],trem:['number','TREM'],onibus:['number','LINHA'],maritimo:['number','EMBARCAÇÃO'],metro:['line','LINHA']};
 const SEL3={trem:[['coach','CARRO'],['platform','PLATAFORMA']],onibus:[['platform','PLATAFORMA']],maritimo:[['checkinBy','EMBARQUE ATÉ'],['cabin','CABINE']]};
 function pnrHTML(a){ const f=a.f||{}; const lb=a.cat==='voo'?'LOCALIZADOR':'RESERVA';
   const pnr=f.pnr?`<button class="sel1" data-act="copytxt" data-v="${esc(f.pnr)}" aria-label="Copiar"><small>${lb}</small><b>${esc(f.pnr)}</b></button>`:`<label class="sel1 off"><small>${lb}</small><input class="hfld" data-id="${a.id}" data-k="pnr" placeholder="adicionar" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${lb}"></label>`;
@@ -1572,14 +1600,14 @@ async function geoRun(){ if(geoBusy) return; geoBusy=true;
         if(j&&j[0]) r={lat:+j[0].lat,lng:+j[0].lon,src:'osm'}; }catch(e){ console.warn('geo',e); } }
     commit({['acts.'+it.id+'.geo.'+it.k]: r?Object.assign(r,{q:it.q}):{q:it.q,miss:true}}); if(UI.metro&&$('#sheet .metro')) metroSheet(UI.metro,true); }
   geoBusy=false; }
-const MODES=[['pe','A pé'],['carro','Carro'],['onibus','Ônibus'],['aviao','Avião'],['trem','Trem'],['barco','Barco']];
+const MODES=[['pe','A pé'],['carro','Carro'],['onibus','Ônibus'],['metro','Metrô'],['aviao','Avião'],['trem','Trem'],['barco','Barco']];
 const LEGC={};
 function hav(A,B){ const R=6371, r=x=>x*Math.PI/180; const dl=r(B.lat-A.lat), dn=r(B.lng-A.lng); const h=Math.sin(dl/2)**2+Math.cos(r(A.lat))*Math.cos(r(B.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
-function legMode(pa,aa,pb,ab,A,B){ if(pb.mode) return pb.mode; if(aa.cat==='voo'&&ab.cat==='voo') return 'aviao'; if(aa.cat===ab.cat&&({trem:'trem',maritimo:'barco',onibus:'onibus'})[ab.cat]) return ({trem:'trem',maritimo:'barco',onibus:'onibus'})[ab.cat]; if(A&&B&&hav(A,B)<1.2) return 'pe'; return 'carro'; }
+function legMode(pa,aa,pb,ab,A,B){ if(pb.mode) return pb.mode; if(aa.cat==='voo'&&ab.cat==='voo') return 'aviao'; if(({trem:'trem',maritimo:'barco',onibus:'onibus',metro:'metro'})[ab.cat]&&(aa.cat===ab.cat||ab.cat==='metro')) return ({trem:'trem',maritimo:'barco',onibus:'onibus',metro:'metro'})[ab.cat]; if(A&&B&&hav(A,B)<1.2) return 'pe'; return 'carro'; }
 function legGet(A,B,mode){ const k=[A.lat,A.lng,B.lat,B.lng,mode].map(x=>typeof x==='number'?x.toFixed(4):x).join('|');
   if(LEGC[k]) return LEGC[k].km!=null?LEGC[k]:null;
   const line=hav(A,B);
-  if(['aviao','trem','barco'].includes(mode)){ const v={aviao:650,trem:80,barco:25}[mode]; LEGC[k]={km:line,min:line/v*60+(mode==='aviao'?40:0),est:true}; return LEGC[k]; }
+  if(['aviao','trem','barco','metro'].includes(mode)){ const v={aviao:650,trem:80,barco:25,metro:32}[mode]; LEGC[k]={km:line,min:line/v*60+(mode==='aviao'?40:0),est:true}; return LEGC[k]; }
   LEGC[k]={km:null}; const prof=mode==='pe'?'routed-foot/route/v1/foot':'routed-car/route/v1/driving';
   fetch(`https://routing.openstreetmap.de/${prof}/${A.lng},${A.lat};${B.lng},${B.lat}?overview=false`).then(r=>r.json()).then(j=>{
     const rt=j&&j.routes&&j.routes[0]; LEGC[k]= rt?{km:rt.distance/1000,min:rt.duration/60}:{km:line*1.3,min:line*1.3/(mode==='pe'?4.5:45)*60,est:true};
@@ -1689,7 +1717,7 @@ Responda SÓ com JSON neste formato (omita o que não estiver no documento; não
 "f":{ chaves possíveis por categoria (chave = significado): ${Object.entries(FIELDS).map(([c,L])=>c+': '+L.map(x=>x[0]+'='+x[1]).join('; ')).join(' | ')} },
 "codes":[{"t":"título do grupo (ex.: Planetário, Admissão geral, Ida, Volta)","v":"número/localizador/código","traveler":"nome do passageiro ou titular, se houver"}],
 "docType":"um de: bilhete (passagem/e-ticket), embarque (cartão de embarque), ingresso, voucher, reserva, comprovante","seats":[{"traveler":"nome do passageiro","seat":"assento ou poltrona, ex.: 22D"}],"holder":"nome de quem é o documento (passageiro ou titular), só se for UMA pessoa; vazio se valer para várias","paid":"valor total pago em reais, formato 1234,56","age":{"free":idade máxima grátis,"half":idade máxima meia/infantil},"details":[{"k":"rótulo","v":"regra importante: cancelamento, tolerância, o que levar"}]}
-Regras: preencha o máximo de chaves de \"f\" que o documento trouxer; hospedagem: f.kind = \"hotel\" ou \"casa\" (Airbnb, apartamento, casa); f.breakfast diz se o café está incluso; transporte (voo, trem, ônibus, barco): f.pnr é o localizador ou nº da reserva, f.arrDate só se chegar em outro dia; em voo ou trem com conexão, f.legs lista TODOS os trechos separados por ponto e vírgula, no formato \"SDU 06:30 → GRU 07:45; GRU 09:10 → POA 11:20\" (código do aeroporto, hora de saída → código, hora de chegada); datas e horas exatamente como no documento; um item em "codes" para cada número; viajantes cadastrados: ${trav||'nenhum'}.
+Regras: preencha o máximo de chaves de \"f\" que o documento trouxer; hospedagem: f.kind = \"hotel\" ou \"casa\" (Airbnb, apartamento, casa); f.breakfast diz se o café está incluso; transporte (voo, trem, ônibus, barco, metrô): f.dep e f.arr sempre em HH:MM; f.svc = \"regular\" se o bilhete não tem horário marcado (linha regular), senão \"reserva\"; f.pnr é o localizador ou nº da reserva, f.arrDate só se chegar em outro dia; em voo ou trem com conexão, f.legs lista TODOS os trechos separados por ponto e vírgula, no formato \"SDU 06:30 → GRU 07:45; GRU 09:10 → POA 11:20\" (código do aeroporto, hora de saída → código, hora de chegada); datas e horas exatamente como no documento; um item em "codes" para cada número; viajantes cadastrados: ${trav||'nenhum'}.
 ${cat?'Categoria atual do card: '+cat+'.':''} ${known?'Card atual: '+known:''}`;
 }
 function aiWebPrompt(a,need){
@@ -1767,6 +1795,7 @@ async function aiRun(){
     if(web&&base.name){
       const have=new Set(props.map(p=>p.k));
       const WEBF={atracao:['hours','openDays','price','address'],refeicao:['cuisine','rating','priceRange','hours','address','phone'],hotel:['address','phone','checkin','checkout','parking'].concat(hkind(base.f)==='casa'?[]:['breakfast','breakfastHours','reception']),outro:['hours','address']};
+      if(ROUTE.includes(base.cat)&&!isBooked(base)&&!(base.f||{}).dur) WEBF[base.cat]=['dur'];
       const need=(WEBF[base.cat]||[]).slice();
       if(['atracao','refeicao','outro'].includes(base.cat)){ need.push('openWd'); if(base.cat==='atracao') need.push('dur','ageFree','ageHalf'); }
       const need2=[...new Set(need)].filter(k=>!have.has(k));
@@ -1981,7 +2010,7 @@ function chipsHTML(a,p){
 }
 function subHTML(a,p){
   const f=a.f||{};
-  if(ROUTE.includes(a.cat)) return `<div class="route"><div><b>${esc(f.from||'?')}</b><span>${esc(f.dep||'')}</span></div><div class="ln">${esc(f.dur||'')}</div><div style="text-align:right"><b>${esc(f.to||'?')}</b><span>${esc(f.arr||'')}${f.arrDate&&f.arrDate!==p.day&&/^\d{4}-\d{2}-\d{2}$/.test(f.arrDate)?` <em class="plus1">+${Math.round((new Date(f.arrDate+'T12:00')-new Date(p.day+'T12:00'))/864e5)}</em>`:f.arrDate&&!/^\d{4}/.test(f.arrDate)?` <em class="plus1">${esc(f.arrDate)}</em>`:''}</span></div></div>`;
+  if(ROUTE.includes(a.cat)) return `<div class="route"><div><b>${esc(f.from||'?')}</b><span>${esc(f.dep||'')}</span></div><div class="ln">${esc(f.dur||'')}</div><div style="text-align:right"><b>${esc(f.to||'?')}</b><span>${(()=>{ const r=arrOf(f); return r?(r.est?'≈ ':'')+esc(r.t)+(r.next&&!f.arrDate?' <em class="plus1">+1</em>':''):''; })()}${f.arrDate&&f.arrDate!==p.day&&/^\d{4}-\d{2}-\d{2}$/.test(f.arrDate)?` <em class="plus1">+${Math.round((new Date(f.arrDate+'T12:00')-new Date(p.day+'T12:00'))/864e5)}</em>`:f.arrDate&&!/^\d{4}/.test(f.arrDate)?` <em class="plus1">${esc(f.arrDate)}</em>`:''}</span></div></div>`;
   let parts=[];
   if(a.cat==='carro'){ const ret=evOf(a,pidOf(p),p)==='end'; parts=[[f.company||'Locadora a definir',f.model||''].filter(Boolean).join(' · '), (ret?f.dropoff:f.pickup)||(ret?'Local de devolução a definir':'Local de retirada a definir')]; }
   else if(a.cat==='hotel'){ const out=evOf(a,pidOf(p),p)==='end'; const k=hkind(f); parts=[(k?(k==='casa'?'Airbnb ou aluguel':'Hotel')+' · ':'')+(out?'Check-out '+(f.checkout||''):'Check-in '+(f.checkin||'')), out?(f.rules||''):(f.room||''), !out&&k==='hotel'&&f.breakfast?'Café: '+f.breakfast+(f.breakfastHours?' · '+f.breakfastHours:''):'']; }
@@ -2004,7 +2033,7 @@ function codeHTML(a){
   const groups=[]; L.forEach(x=>{ let g=groups.find(y=>y.t===(x.t||'')); if(!g){ g={t:x.t||'',L:[]}; groups.push(g); } g.L.push(x); });
   const titles=[...new Set(L.map(x=>x.t).filter(Boolean))];
   UI.cpt=UI.cpt||{}; const curT=UI.cpt[a.id]!=null?UI.cpt[a.id]:(L.length?L[L.length-1].t||'':'');
-  return `<div class="codeline" data-noexp><label>${lbl}${L.length>1?` · ${L.length}`:''}</label>${ROUTE.includes(a.cat)?pnrHTML(a):''}${ROUTE.includes(a.cat)?paxHTML(a):''}
+  return `<div class="codeline" data-noexp><label>${lbl}${L.length>1?` · ${L.length}`:''}</label>${isBooked(a)?pnrHTML(a):''}${isBooked(a)?paxHTML(a):''}
    ${groups.map(g=>`<div class="cg">${g.t?`<div class="cgt">${esc(g.t)} · ${g.L.length}</div>`:''}<div class="cpills">${g.L.map(x=>`<span class="cpill"><button class="cpv" data-act="cpedit" data-id="${a.id}" data-v="${esc(x.id)}">${codeWho(x)?`<small>${esc(codeWho(x))}</small>`:''}<code>${esc(x.v)}</code></button>${(()=>{ const ff=ROUTE.includes(a.cat)?null:fileOfCode(a,x); return ff?`<a class="cpo" href="${esc(ff.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(tipoInfo(FTIPOS,ff.tipo)[2])}">${tipoInfo(FTIPOS,ff.tipo)[1]}</a>`:''; })()}<button class="cpc" data-act="copytxt" data-v="${esc(x.v)}" aria-label="Copiar">📋</button></span>`).join('')}</div></div>`).join('')}
    ${ticketChipsHTML(a)}
    <div class="cadd"><input class="cpt" data-id="${a.id}" list="cptl-${a.id}" value="${esc(curT)}" placeholder="Título (ex.: Planetário)" autocomplete="off"><input class="cpn" data-id="${a.id}" placeholder="${a.cat==='voo'?'Localizador':'Nº'} e Enter" autocomplete="off" spellcheck="false" enterkeyhint="enter"><button class="btn" data-act="cpadd" data-id="${a.id}" aria-label="Adicionar">＋</button><datalist id="cptl-${a.id}">${titles.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>`;
@@ -2335,9 +2364,9 @@ function spendSheet(id){
 const XCAT=[['alim','Alimentação','refeicao','var(--c-refeicao)'],['transp','Transporte','onibus','var(--c-voo)'],['hosp','Hospedagem','hotel','var(--c-hotel)'],['atr','Atração','atracao','var(--c-atracao)'],['comp','Compras','shop','var(--gold)'],['out','Outros','outro','var(--c-outro)']];
 const EXK=[['rest','alim','Restaurantes'],['refeic','alim','Refeição'],['lanche','alim','Lanche e guloseimas'],['mercado','alim','Mercado'],
  ['aereo','transp','Aéreo'],['carro','transp','Aluguel de carro'],['onibus','transp','Ônibus'],['trem','transp','Trem'],['barco','transp','Barco e navio'],['uber','transp','Uber e táxi'],['comb','transp','Combustível'],['pedagio','transp','Pedágio'],['estac','transp','Estacionamento'],
- ['hosp','hosp','Hospedagem'],['ingresso','atr','Ingressos'],['passeio','atr','Passeio'],['extra','atr','Extras na atração'],
+ ['publico','transp','Metrô e transporte público'],['hosp','hosp','Hospedagem'],['ingresso','atr','Ingressos'],['passeio','atr','Passeio'],['extra','atr','Extras na atração'],
  ['compras','comp','Compras'],['souvenir','comp','Souvenir'],['saude','out','Saúde e farmácia'],['gorjeta','out','Gorjeta e taxas'],['outros','out','Outros']];
-const CARDX={voo:'aereo',carro:'carro',onibus:'onibus',trem:'trem',maritimo:'barco',hotel:'hosp',atracao:'ingresso',refeicao:'rest',outro:'outros'};
+const CARDX={voo:'aereo',carro:'carro',onibus:'onibus',trem:'trem',maritimo:'barco',metro:'publico',hotel:'hosp',atracao:'ingresso',refeicao:'rest',outro:'outros'};
 const exK = k => EXK.find(x=>x[0]===k)||EXK[EXK.length-1];
 const xIco = c => { const x=XCAT.find(y=>y[0]===c)||XCAT[5]; return `<span class="xic" style="--c:${x[3]}">${x[2]==='shop'?icn('shop'):ico(x[2])}</span>`; };
 const nrm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -2358,18 +2387,23 @@ function exGuessLink(iso,d){ const s=' '+nrm(d).replace(/[^a-z0-9]+/g,' ')+' ';
     const keys=w.filter(x=>x.length>=6); for(let i=0;i<w.length-1;i++){ const ph=w[i]+' '+w[i+1]; if(ph.length>=7) keys.push(ph); }
     return keys.some(k=>s.includes(' '+k+' ')); });
   return cands.length===1?cands[0]:''; }
+/* Nunca ligados a atividade; e custos de carro que vão para o carro alugado do período. */
+const NOLINK=['uber','mercado','publico'], CARK=['comb','pedagio','estac'];
+function carOn(iso){ const c=Object.values(S.acts).filter(a=>a.cat==='carro'&&a.active!==false).find(a=>{ const pl=actPlacements(a.id); return pl.length&&pl[0][1].day<=iso&&iso<=pl[pl.length-1][1].day; }); return c?c.id:''; }
+function exLinkSync(){ const r=$('#exform'); if(!r) return; const k=(r.querySelector('[name="exk"]:checked')||{}).value||''; const box=$('#exalink'), sel=$('#exa'); if(!box||!sel) return;
+  box.hidden=NOLINK.includes(k); if(NOLINK.includes(k)) sel.value=''; const car=carOn(r.dataset.day); if(CARK.includes(k)&&car){ sel.value=car; } }
 function exLinked(actId){ let t=0; DAYS.forEach(d=>expExtras(d.iso).forEach(e=>{ if(e.a===actId) t+=e.v; })); return t; }
 function extraSheet(iso,id,link){
   const e=id? ((((S.meta.exp||{})[dayKey(iso)])||{})[id]||{}) : {};
   const k=id? exKind(e) : (link&&S.acts[link]?({refeicao:'lanche',atracao:'extra'})[S.acts[link].cat]||'lanche':'lanche'); const c=exK(k)[1];
-  const lk=id?(e.a||''):(link||''); const opts=[...new Set(placements(iso).map(([,p])=>p.act).concat(lk?[lk]:[]))].filter(x=>S.acts[x]);
+  const car=carOn(iso); const lk=id?(e.a||''):(link||''); const opts=[...new Set(placements(iso).map(([,p])=>p.act).concat(lk?[lk]:[]).concat(car?[car]:[]))].filter(x=>S.acts[x]);
   openSheet(`<h3>${id?'Editar despesa':'Despesa'} · ${dayShort(iso)}</h3><div id="exform" data-day="${iso}" data-id="${id||''}">
   <div class="xcats">${XCAT.map(([x,l])=>`<button type="button" class="${x===c?'on':''}" data-act="xcat" data-v="${x}">${xIco(x)}<span>${l}</span></button>`).join('')}</div>
   <div class="opts xsubs">${EXK.map(([s2,x,l])=>`<label data-xc="${x}" ${x===c?'':'hidden'}><input type="radio" name="exk" value="${s2}" ${s2===k?'checked':''}>${l}</label>`).join('')}</div>
   <div class="field"><label for="exd">Descrição (opcional)</label><input id="exd" type="text" autocomplete="off" value="${esc(e.d||'')}" placeholder="Ex.: Uber até o Serra Park"></div>
   <div class="two"><div class="field"><label for="exv">Valor (R$)</label><input id="exv" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${e.v?fmtNum(+e.v):''}"></div>
   <div class="field"><label for="exday">Dia</label><select id="exday">${DAYS.map(d=>`<option value="${d.iso}" ${d.iso===iso?'selected':''}>${WD[d.wd]} ${d.n}</option>`).join('')}</select></div></div>
-  <div class="field"><label for="exa">Ligar a uma atividade (soma no custo dela)</label><select id="exa"><option value="">Nenhuma</option>${opts.map(x=>`<option value="${x}" ${x===lk?'selected':''}>${esc(S.acts[x].name)}</option>`).join('')}</select></div>
+  <div class="field" id="exalink" ${NOLINK.includes(k)?'hidden':''}><label for="exa">Ligar a uma atividade (soma no custo dela)</label><select id="exa"><option value="">Nenhuma</option>${opts.map(x=>`<option value="${x}" ${x===lk?'selected':''}>${esc(S.acts[x].name)}</option>`).join('')}</select></div>
   <div class="btns"><button class="btn pri" data-ok data-act="extraok">Salvar</button><button class="btn" data-act="sheetclose">Cancelar</button>${id?`<button class="btn danger" data-act="extradel" data-day="${iso}" data-id="${id}">Excluir</button>`:''}</div></div>`);
   setTimeout(()=>{ const i=$('#exv'); if(i){ i.focus(); i.select&&i.select(); } },260);
 }
@@ -2381,6 +2415,7 @@ function moneyMask(el){
 }
 const MONEY_SEL='input.money, #editform input[name="paid"], #editform input[name="est"], input[data-bind$=".paid"], input[data-bind$=".est"]';
 document.addEventListener('input',e=>{ const t=e.target; if(t&&t.matches&&t.matches(MONEY_SEL)) moneyMask(t); },true);
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('xgrp')){ UI.exOpen=UI.exOpen||{}; UI.exOpen[d.dataset.xg]=d.open; } },true);
 function dayExpSheet(iso){
   const {acts,ex,total}=dayExpense(iso);
   let h=`<h3>Gastos de ${dayShort(iso)}</h3><div class="extop"><span>Total do dia</span><b>${fmtBRL(total)}</b></div>`;
@@ -2390,27 +2425,51 @@ function dayExpSheet(iso){
   h+=`<div class="btns"><button class="btn mny" data-act="extra" data-day="${iso}">💸 Outra despesa</button><button class="btn mnyo" data-act="extrato">🧾 Extrato da viagem</button></div>`;
   openSheet(h);
 }
+/* Extrato: três leituras (categoria, atividade, dia) e três ordens (data, maior valor, menor valor). */
+function expItems(){ const L=[];
+  expActs().forEach(x=>L.push({t:'card',id:x.a.id,a:x.a.id,day:x.day||'',v:x.v,k:CARDX[x.a.cat]||'outros',d:x.a.name,ts:0}));
+  DAYS.forEach(d=>expExtras(d.iso).forEach(e=>L.push({t:'ex',id:e.id,a:e.a,day:d.iso,v:e.v,k:e.k,d:e.d,ts:e.ts||1})));
+  return L; }
+const isCarCost = x => x.k==='carro' || (CARK.includes(x.k)&&x.a&&S.acts[x.a]&&S.acts[x.a].cat==='carro');
+function exSorter(){ const s=UI.exS||'data'; return s==='desc'?(a,b)=>b.v-a.v : s==='asc'?(a,b)=>a.v-b.v : (a,b)=>(a.day||'9').localeCompare(b.day||'9')||a.ts-b.ts; }
+function exRow(x,ctx){ const sub=exK(x.k)[2]; const la=x.t==='ex'&&x.a&&S.acts[x.a]&&ctx!=='act'?' · '+esc(S.acts[x.a].name):''; const dd=ctx!=='dia'&&x.day?' · '+dayShort(x.day):'';
+  return x.t==='card'
+    ? `<button class="exr" data-act="spend" data-id="${x.id}"><span class="grow">${esc(x.d)}<small>${ctx==='cat'?'reserva':sub} · roteiro${dd}</small></span><b>${fmtBRL(x.v)}</b></button>`
+    : `<button class="exr" data-act="extraedit" data-day="${x.day}" data-id="${x.id}"><span class="grow">${esc(x.d)}<small>${sub}${la}${dd}</small></span><b>${fmtBRL(x.v)}</b></button>`; }
+const sumV = L => L.reduce((s,x)=>s+x.v,0);
 function despesasHTML(){
-  const T=tripExpense(); const sub={};
-  T.acts.forEach(x=>{ const k=CARDX[x.a.cat]||'outros'; sub[k]=(sub[k]||0)+x.v; });
-  DAYS.forEach(d=>expExtras(d.iso).forEach(e=>{ sub[e.k]=(sub[e.k]||0)+e.v; }));
-  const ct=c=>EXK.filter(x=>x[1]===c).reduce((s2,x)=>s2+(sub[x[0]]||0),0);
-  let h=`<div class="extop"><span>Total realizado na viagem</span><b>${fmtBRL(T.total)}</b></div>`;
-  const C=XCAT.map(x=>[x,ct(x[0])]).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
-  if(C.length) h+=`<div class="xbars">${C.map(([x,v])=>`<i style="flex:${v};background:${x[3]}" title="${x[1]}"></i>`).join('')}</div>`;
-  h+=`<table class="excat">${C.map(([x,v])=>`<tr class="xh"><td>${xIco(x[0])} ${x[1]}</td><td>${fmtBRL(v)} <small>${Math.round(v/T.total*100)}%</small></td></tr>`+EXK.filter(e=>e[1]===x[0]&&sub[e[0]]).map(e=>`<tr><td style="padding-left:30px;color:var(--muted)">${e[2]}</td><td style="color:var(--muted)">${fmtBRL(sub[e[0]])}</td></tr>`).join('')).join('')}</table>`;
-  h+='<p class="help" style="margin-top:8px">Cards do roteiro entram pela categoria do card; despesas avulsas, pela subcategoria escolhida. Avulsos ligados a uma atividade somam no custo dela.</p>';
-  const days=DAYS.map(d=>[d.iso,dayExpense(d.iso)]).filter(([,e])=>e.total>0);
-  const orphan=T.acts.filter(x=>!DAYS.some(d=>d.iso===x.day));
-  if(!days.length&&!orphan.length) return h+'<div class="empty" style="margin-top:10px">Nenhum gasto lançado ainda. Use “＋ Lançar gasto” nos cards ou “Despesa” no topo de cada dia.</div>';
-  const cardRow=x=>`<button class="exr" data-act="spend" data-id="${x.a.id}"><span class="grow">${esc(x.a.name)}<small>${exK(CARDX[x.a.cat]||'outros')[2]} · roteiro</small></span><b>${fmtBRL(x.v)}</b></button>`;
-  days.forEach(([iso,e])=>{
-    h+=`<div class="exday"><span>${dayShort(iso)}</span><span>${fmtBRL(e.total)}</span></div>`;
-    h+=e.acts.map(cardRow).join('');
-    h+=e.ex.map(x=>`<button class="exr" data-act="extraedit" data-day="${iso}" data-id="${x.id}"><span class="grow">${esc(x.d)}<small>${exK(x.k)[2]}${x.a?' · '+esc(S.acts[x.a].name):''}</small></span><b>${fmtBRL(x.v)}</b></button>`).join('');
-  });
-  if(orphan.length){ h+=`<div class="exday"><span>Fora do roteiro</span><span>${fmtBRL(orphan.reduce((s2,x)=>s2+x.v,0))}</span></div>`; h+=orphan.map(cardRow).join(''); }
-  return h;
+  const L=expItems(); const T=sumV(L); const so=exSorter(); const V=UI.exV||'cat'; const byV=(UI.exS==='asc')?(a,b)=>a[1]-b[1]:(a,b)=>b[1]-a[1];
+  const catOf=x=>exK(x.k)[1];
+  const C=XCAT.map(c=>[c,sumV(L.filter(x=>catOf(x)===c[0]))]).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  let h=`<div class="extop"><span>Total realizado na viagem</span><b>${fmtBRL(T)}</b></div>`;
+  if(C.length) h+=`<div class="xbars">${C.map(([c,v])=>`<i style="flex:${v};background:${c[3]}"></i>`).join('')}</div><div class="xleg">${C.map(([c,v])=>`<span><i style="background:${c[3]}"></i>${c[1]} ${Math.round(v/T*100)}%</span>`).join('')}</div>`;
+  h+=`<div class="xctl"><div class="seg">${[['cat','Categoria'],['act','Atividade'],['dia','Dia']].map(([k,l])=>`<button class="${V===k?'on':''}" data-act="exview" data-v="${k}">${l}</button>`).join('')}</div>
+   <div class="seg">${[['data','Data'],['desc','Maior'],['asc','Menor']].map(([k,l])=>`<button class="${(UI.exS||'data')===k?'on':''}" data-act="exsort" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  if(!L.length) return h+'<div class="empty" style="margin-top:10px">Nenhum gasto lançado ainda. Use “＋ Lançar gasto” nos cards ou “Despesa” no topo de cada dia.</div>';
+  if(V==='cat'){
+    const cats=UI.exS==='data'?C:C.slice().sort(byV);
+    cats.forEach(([c,v])=>{ const I=L.filter(x=>catOf(x)===c[0]);
+      let inner='';
+      if(c[0]==='transp'){ const car=I.filter(isCarCost); if(car.length){ inner+=`<div class="xsub"><span>Carro alugado</span><b>${fmtBRL(sumV(car))}</b></div>`;
+          EXK.filter(e=>car.some(x=>x.k===e[0])).forEach(e=>{ const R=car.filter(x=>x.k===e[0]).sort(so); inner+=`<div class="xsub2"><span>${e[0]==='carro'?'Aluguel':e[2]}</span><b>${fmtBRL(sumV(R))}</b></div>`+R.map(x=>exRow(x,'cat')).join(''); }); } }
+      const rest=I.filter(x=>!(c[0]==='transp'&&isCarCost(x)));
+      EXK.filter(e=>e[1]===c[0]).map(e=>[e,rest.filter(x=>x.k===e[0])]).filter(([,R])=>R.length).sort((a,b)=>UI.exS==='data'?0:(UI.exS==='asc'?sumV(a[1])-sumV(b[1]):sumV(b[1])-sumV(a[1])))
+        .forEach(([e,R])=>{ inner+=`<div class="xsub"><span>${e[2]}</span><b>${fmtBRL(sumV(R))}</b></div>`+R.sort(so).map(x=>exRow(x,'cat')).join(''); });
+      h+=`<details class="xgrp" ${UI.exOpen&&UI.exOpen[c[0]]?'open':''} data-xg="${c[0]}"><summary>${xIco(c[0])}<span class="grow">${c[1]}</span><small>${Math.round(v/T*100)}%</small><b>${fmtBRL(v)}</b></summary>${inner}</details>`; });
+  } else if(V==='act'){
+    const G={}; L.forEach(x=>{ const k=x.a&&S.acts[x.a]?x.a:'_'; (G[k]=G[k]||[]).push(x); });
+    let gs=Object.entries(G).map(([k,R])=>[k,sumV(R),R]);
+    gs.sort(UI.exS==='data'?(a,b)=>(a[0]==='_')-(b[0]==='_')||(firstDay(a[0])||'9').localeCompare(firstDay(b[0])||'9'):(a,b)=>(a[0]==='_')-(b[0]==='_')||byV(a,b));
+    gs.forEach(([k,v,R])=>{ const a=S.acts[k]; const pr=R.filter(x=>x.t==='card'), ex=R.filter(x=>x.t==='ex');
+      const sub=k==='_'?'Sem atividade ligada':[pr.length?'reserva '+fmtBRL(sumV(pr)):'',ex.length?ex.length+' extra'+(ex.length>1?'s':'')+' '+fmtBRL(sumV(ex)):''].filter(Boolean).join(' · ');
+      h+=`<details class="xgrp" ${UI.exOpen&&UI.exOpen['a'+k]?'open':''} data-xg="a${k}"><summary>${k==='_'?xIco('out'):`<span class="xic" style="--c:${(CAT[a.cat]||CAT.outro).color}">${ico(a.cat)}</span>`}<span class="grow">${k==='_'?'Avulsos':esc(a.name)}<small>${sub}</small></span><b>${fmtBRL(v)}</b></summary>${R.sort(so).map(x=>exRow(x,'act')).join('')}</details>`; });
+  } else {
+    let days=DAYS.map(d=>[d.iso,sumV(L.filter(x=>x.day===d.iso))]).filter(([,v])=>v>0);
+    if(UI.exS&&UI.exS!=='data') days.sort(byV);
+    days.forEach(([iso,v])=>{ h+=`<div class="exday"><span>${dayShort(iso)}</span><span>${fmtBRL(v)}</span></div>`+L.filter(x=>x.day===iso).sort(so).map(x=>exRow(x,'dia')).join(''); });
+    const orphan=L.filter(x=>!DAYS.some(d=>d.iso===x.day)); if(orphan.length) h+=`<div class="exday"><span>Fora do roteiro</span><span>${fmtBRL(sumV(orphan))}</span></div>`+orphan.sort(so).map(x=>exRow(x,'dia')).join('');
+  }
+  return h+'<p class="help" style="margin-top:8px">Cards do roteiro entram pela categoria do card. Combustível, pedágio e estacionamento vão para o carro alugado enquanto ele estiver com vocês.</p>';
 }
 function goExtrato(){
   closeSheet(); UI.tab='info'; UI.infoOpen.despesas=true; saveUI(); render();
@@ -2485,9 +2544,11 @@ const HK={breakfast:'hotel',breakfastHours:'hotel',reception:'hotel',host:'casa'
 const HKIND=[['hotel','Hotel ou pousada'],['casa','Airbnb, apartamento ou casa']];
 const hkind=f=>{ const v=String((f&&f.kind)||'').toLowerCase(); return v==='casa'||/airbnb|apart|apto|casa|aluguel|flat|loft|chal/.test(v)?'casa':v?'hotel':''; };
 function catFieldsHTML(cat,f){ const pk=(PRICEK[cat]||[])[0]; return (FIELDS[cat]||[]).filter(([k])=>k!==pk).map(([k,l])=>{
+  if(k==='svc') return `<div class="field"><label>${l}</label><select name="f_svc">${SVC.map(([v,t])=>`<option value="${v}" ${(f.svc||'reserva')===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+  if(ROUTE.includes(cat)&&['dep','arr','checkinBy'].includes(k)&&(!f[k]||/^\d{1,2}:\d{2}$/.test(f[k]))) return `<div class="field"><label>${l}</label><input type="time" name="f_${k}" value="${esc(f[k]?String(f[k]).padStart(5,'0'):'')}"></div>`;
   if(cat==='hotel'&&k==='kind') return `<div class="field"><label>${l}</label><select name="f_kind"><option value="">—</option>${HKIND.map(([v,t])=>`<option value="${v}" ${hkind(f)===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
-  return `<div class="field" ${cat==='hotel'&&HK[k]?`data-hk="${HK[k]}"`:''}><label>${l}</label><input type="text" name="f_${k}" value="${esc(f[k]||'')}"></div>`; }).join(''); }
-function syncHK(){ const r=$('#editform'); if(!r) return; const s=r.querySelector('[name="f_kind"]'); const v=s?s.value:''; r.querySelectorAll('[data-hk]').forEach(x=>{ x.style.display=!v||x.dataset.hk===v?'':'none'; }); }
+  return `<div class="field" ${cat==='hotel'&&HK[k]?`data-hk="${HK[k]}"`:''} ${['pnr','seats','coach','cabin','vehicle'].includes(k)&&f.svc!==undefined||['pnr','seats','coach','cabin','vehicle'].includes(k)&&['onibus','trem','maritimo'].includes(cat)?'data-sv="reserva"':''}><label>${l}</label><input type="text" name="f_${k}" value="${esc(f[k]||'')}"></div>`; }).join(''); }
+function syncHK(){ const r=$('#editform'); if(!r) return; const sv=r.querySelector('[name="f_svc"]'); r.querySelectorAll('[data-sv]').forEach(x=>{ x.style.display=sv&&sv.value==='regular'?'none':''; }); const s=r.querySelector('[name="f_kind"]'); const v=s?s.value:''; r.querySelectorAll('[data-hk]').forEach(x=>{ x.style.display=!v||x.dataset.hk===v?'':'none'; }); }
 function priceFieldHTML(cat,f){ const pk=PRICEK[cat]; if(!pk) return ''; return `<div class="field"><label>${pk[1]}</label><input type="text" name="f_${pk[0]}" value="${esc(f[pk[0]]||'')}" placeholder="${esc(pk[2])}"></div>`; }
 function syncCat(){ const r=$('#editform'); if(!r) return; const e=r.querySelector('[name="cat"]:checked'); const c=e?e.value:''; r.querySelectorAll('[data-cats]').forEach(x=>{ x.style.display=x.dataset.cats.split(',').includes(c)?'':'none'; }); syncHK(); }
 const grp=(t,inner,open,cats)=>`<details class="fgroup" ${open?'open':''} ${cats?`data-cats="${cats}"`:''}><summary>${t}</summary>${inner}</details>`;
@@ -2662,12 +2723,14 @@ document.addEventListener('click',e=>{
     case 'extra': extraSheet(day); break;
     case 'extrapick': { const i=$('#exd'); if(i) i.value=v; const j=$('#exv'); if(j) j.focus(); break; }
     case 'extraok': { const r=$('#exform'); const n=parseBRL(($('#exv')||{}).value); if(!n){ toast('Digite o valor'); break; }
-      const kk=(r.querySelector('[name="exk"]:checked')||{}).value||'outros'; const d=(($('#exd')||{}).value||'').trim()||exK(kk)[2]; const la=($('#exa')||{}).value||'';
+      const kk=(r.querySelector('[name="exk"]:checked')||{}).value||'outros'; const d=(($('#exd')||{}).value||'').trim()||exK(kk)[2]; let la=($('#exa')||{}).value||''; if(NOLINK.includes(kk)) la=''; if(CARK.includes(kk)&&carOn(($('#exday')||{}).value||r.dataset.day)) la=carOn(($('#exday')||{}).value||r.dataset.day);
       const oday=r.dataset.day, oid=r.dataset.id, nday=($('#exday')||{}).value||oday; const old=oid? ((((S.meta.exp||{})[dayKey(oday)])||{})[oid]||{}) : {};
       const upd={}; const nid=oid||uid(); if(oid&&nday!==oday) upd['meta.exp.'+dayKey(oday)+'.'+oid]=DEL;
       upd['meta.exp.'+dayKey(nday)+'.'+nid]=Object.assign({d,v:n,k:kk,ts:old.ts||Date.now()},la?{a:la}:{}); if(!(S.meta||{}).expV) upd['meta.expV']=2; closeSheet(); commit(upd); toast((oid?'Despesa atualizada: ':'Despesa lançada: ')+fmtBRL(n)); break; }
     case 'extraedit': extraSheet(day,id); break;
-    case 'xcat': { const r=$('#exform'); if(!r) break; r.querySelectorAll('.xcats button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); r.querySelectorAll('.xsubs label').forEach(l=>{ l.hidden=l.dataset.xc!==v; }); const cur=r.querySelector('[name="exk"]:checked'); if(!cur||cur.closest('label').hidden){ const f=r.querySelector(`.xsubs label[data-xc="${v}"] input`); if(f) f.checked=true; } break; }
+    case 'xcat': { const r=$('#exform'); if(!r) break; r.querySelectorAll('.xcats button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); r.querySelectorAll('.xsubs label').forEach(l=>{ l.hidden=l.dataset.xc!==v; }); const cur=r.querySelector('[name="exk"]:checked'); if(!cur||cur.closest('label').hidden){ const f=r.querySelector(`.xsubs label[data-xc="${v}"] input`); if(f) f.checked=true; } exLinkSync(); break; }
+    case 'exview': UI.exV=v; render(); setTimeout(()=>{ const el=$('#despesas'); if(el) el.scrollIntoView({block:'start'}); },30); break;
+    case 'exsort': UI.exS=v; render(); setTimeout(()=>{ const el=$('#despesas'); if(el) el.scrollIntoView({block:'start'}); },30); break;
     case 'extraon': { const a=S.acts[id]; if(!a) break; const d=actPlacements(id).some(([,p])=>p.day===UI.day)?UI.day:(firstDay(id)||UI.day); extraSheet(d,null,id); break; }
     case 'extradel': if(confirm('Excluir esta despesa?')){ commit({['meta.exp.'+dayKey(day)+'.'+id]:DEL}); dayExpSheet(day); toast('Despesa excluída'); } break;
     case 'dayexp': dayExpSheet(day); break;
@@ -2706,7 +2769,8 @@ document.addEventListener('change',e=>{
   if(el.id==='photofile'){ const fl=el.files[0]; if(fl) photoUpload(fl); return; }
   if((el.name==='sched'||el.name==='schedDone') && el.closest('#editform')){ syncSched(); return; }
   if(el.name==='cat' && el.closest('#editform')){ const cf=$('#catfields'); $('#editform').querySelectorAll('input[name^="f_"],select[name^="f_"]').forEach(i=>{ if(i.value) EDF[i.name.slice(2)]=i.value; else delete EDF[i.name.slice(2)]; }); const cur=EDF; cf.innerHTML=catFieldsHTML(el.value,cur); $('#pricef').innerHTML=priceFieldHTML(el.value,cur); syncCat(); return; }
-  if(el.name==='f_kind'&&el.closest('#editform')){ syncHK(); return; }
+  if((el.name==='f_kind'||el.name==='f_svc')&&el.closest('#editform')){ syncHK(); return; }
+  if(el.name==='exk'&&el.closest('#exform')){ exLinkSync(); return; }
   if(el.classList&&el.classList.contains('mmode')){ commit({['plan.'+el.dataset.pid+'.mode']:el.value}); setTimeout(()=>UI.metro&&metroSheet(UI.metro,true),50); return; }
   if(el.classList&&el.classList.contains('hfld')){ const v=el.dataset.k==='pnr'?el.value.trim().toUpperCase():el.value.trim(); commit({['acts.'+el.dataset.id+'.f.'+el.dataset.k]:v||DEL}); return; }
   if(el.classList&&el.classList.contains('seat')){ const v=el.value.trim().toUpperCase(); commit({['acts.'+el.dataset.id+'.seat.'+el.dataset.t]:v||DEL}); return; }
@@ -2994,10 +3058,21 @@ function migrateV12(upd){
 }
 /* Correções pontuais de dados: cada uma roda uma única vez, só na viagem indicada. */
 const DATA_PATCHES=[
+ {id:'exp-v3-carro',run(){ const u={}; if(!((S.meta&&S.meta.patches)||{})['exp-v2-eventos']) return u; /* quem ainda não rodou a v2 recebe tudo nela */
+   /* combustível, pedágio e estacionamento → carro alugado do período; Uber, mercado e transporte público → sem atividade */
+   Object.entries((S.meta&&S.meta.exp)||{}).forEach(([dk,m])=>{ const iso=dk.slice(1,5)+'-'+dk.slice(5,7)+'-'+dk.slice(7,9); const car=carOn(iso);
+     Object.entries(m||{}).forEach(([id,e])=>{ if(!e) return; const k=exKind(e);
+       if(CARK.includes(k)&&car&&e.a!==car) u['meta.exp.'+dk+'.'+id+'.a']=car;
+       else if(NOLINK.includes(k)&&e.a) u['meta.exp.'+dk+'.'+id+'.a']=DEL; }); });
+   return u; }},
+ {id:'2026-12-12-estac-1835',trip:'gramado-2026',run(){ const u={}; if(!((S.meta&&S.meta.patches)||{})['exp-v2-eventos']) return u; const m=((S.meta&&S.meta.exp)||{}).d20261208||{};
+   Object.entries(m).forEach(([id,e])=>{ if(e&&/1855/.test(e.d||'')) u['meta.exp.d20261208.'+id]=Object.assign({},e,{d:'Estacionamento - 1835 Carne e Brasa',k:'estac'},carOn('2026-12-08')?{a:carOn('2026-12-08')}:{}); });
+   return u; }},
+
  {id:'exp-v2-eventos',run(){ const u={};
    /* despesas: grava a subcategoria nova e liga ao card do dia quando o nome aparece na descrição */
    Object.entries((S.meta&&S.meta.exp)||{}).forEach(([dk,m])=>{ const iso=dk.slice(1,5)+'-'+dk.slice(5,7)+'-'+dk.slice(7,9);
-     Object.entries(m||{}).forEach(([id,e])=>{ if(!e) return; const k=exKind(e); const a=e.a||exGuessLink(iso,e.d); u['meta.exp.'+dk+'.'+id]=Object.assign({},e,{k},a?{a}:{}); }); });
+     Object.entries(m||{}).forEach(([id,e])=>{ if(!e) return; const k=exKind(e); const car=carOn(iso); const a=CARK.includes(k)&&car?car:NOLINK.includes(k)?'':(e.a||exGuessLink(iso,e.d)); const o=Object.assign({},e,{k}); delete o.a; if(a) o.a=a; u['meta.exp.'+dk+'.'+id]=o; }); });
    u['meta.expV']=2;
    /* hospedagem e carro: marca retirada/check-in e devolução/check-out */
    Object.values(S.acts).forEach(a=>{ if(!EVL[a.cat]) return; const pls=actPlacements(a.id); if(pls.length<2) return;
