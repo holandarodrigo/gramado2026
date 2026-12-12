@@ -69,3 +69,14 @@ Use quando o Gemini Developer API acusar "prepayment credits are depleted" (cré
 3. No HTML, `GUIA_CONFIG.ai.provider` = `"agent"` (Agent Platform) ou `"developer"` (Gemini Developer API); `location` = `"global"`.
 4. Se o modelo não existir na localização, a mensagem de erro traz o detalhe técnico; ajuste `model` ou `location`.
 5. A pesquisa na web (Google Search) segue valendo; cumpra as regras de exibição das sugestões de pesquisa.
+
+## 6. Arquivos sem internet e IA lendo arquivos guardados (CORS do Storage)
+
+Para o app baixar os PDFs e as fotos do Storage (cópia sem internet e leitura pela IA), o bucket precisa aceitar pedidos do site do app.
+
+1. Abra o Cloud Shell em https://console.cloud.google.com/?cloudshell=true com a conta dona do projeto `gramado-2026`.
+2. Crie o arquivo com o conteúdo de `firebase/cors.json` deste repositório (ex.: `nano cors.json`, colar, salvar).
+3. Rode: `gcloud storage buckets update gs://gramado-2026.firebasestorage.app --cors-file=cors.json`
+4. Confira: `gcloud storage buckets describe gs://gramado-2026.firebasestorage.app --format="default(cors_config)"`
+
+Sem isso, o botão "Guardar arquivos da viagem" avisa que falhou, e a IA tenta ler o arquivo pelo endereço `gs://` (funciona com o provedor Agent Platform).
